@@ -235,7 +235,7 @@ new entry "OBJ_Barrel_Filled"
 type "Object"
 using "_Thrown"
 data "ValueOverride" "5"
-data "Weight" "140"
+data "Weight" "75"
 data "GameSize" "Medium"
 data "Vitality" "4"
 data "FireResistance" "Vulnerable"
@@ -1762,6 +1762,15 @@ data "ValueOverride" "10"
 data "Weight" "0"
 data "ObjectCategory" "FoodCooked"
 data "SupplyValue" "25"
+
+<!--CHESTS-->
+
+new entry "OBJ_Chest_Wood"
+type "Object"
+using "OBJ_Chest"
+data "RootTemplate" "5f089bb9-1816-43b8-8e44-f2d58804ea23"
+data "Weight" "24"
+data "Vitality" "12"
 
 <!--COATINGS-->
 
