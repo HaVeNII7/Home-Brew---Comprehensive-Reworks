@@ -20,7 +20,7 @@
                     <ls:LSNineSliceImage Style="{StaticResource GenericNotification9Slice}"
                                          MinWidth="736">
                         <StackPanel MaxWidth="640">
-                            <TextBlock ls:TextBlockFormatter.SourceText="{Binding PR_ToastTitle, FallbackValue='Partial Respec Complete'}"
+                            <TextBlock x:Name="HB_LocalizedToastTitle" ls:TextBlockFormatter.SourceText="{Binding PR_ToastTitle, FallbackValue=HB_LocaFallback_ToastTitle}"
                                        Style="{StaticResource NotificationTitleTextStyle}"
                                        HorizontalAlignment="Center"
                                        TextAlignment="Center"/>
@@ -34,6 +34,11 @@
                     </ls:LSNineSliceImage>
                 </Grid>
             </Grid>
+            <ControlTemplate.Triggers>
+                <DataTrigger Binding="{Binding PR_ToastTitle, FallbackValue=HB_LocaFallback_ToastTitle}" Value="HB_LocaFallback_ToastTitle">
+                    <Setter TargetName="HB_LocalizedToastTitle" Property="ls:TextBlockFormatter.SourceText" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00005', Converter={StaticResource TranslatedStringConverter}}"/>
+                </DataTrigger>
+            </ControlTemplate.Triggers>
         </ControlTemplate>
     </ls:UIWidget.Template>
 </ls:UIWidget>

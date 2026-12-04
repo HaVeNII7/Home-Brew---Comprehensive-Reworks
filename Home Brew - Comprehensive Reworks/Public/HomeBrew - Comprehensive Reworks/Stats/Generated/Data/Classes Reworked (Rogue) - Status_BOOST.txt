@@ -122,6 +122,17 @@ data "Icon" "Action_InfiltrationExpertise"
 data "TickType" "EndTurn"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;TickingWithSource"
 
+new entry "MARKEDFORBLOOD_KILL"
+type "StatusData"
+data "StatusType" "BOOST"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+data "TickType" "EndTurn"
+data "StackId" "MARKEDFORBLOOD_KILL"
+data "StackType" "Ignore"
+data "OnApplyFunctors" "ResetCooldowns(OncePerCombat)"
+data "ApplyEffect" "c8db5bfe-06a2-4847-a496-bac8a11453ef"
+data "StatusGroups" "SG_RemoveOnRespec"
+
 <!--GAUNTLET-->
 
 new entry "THESANDSOFTIME"

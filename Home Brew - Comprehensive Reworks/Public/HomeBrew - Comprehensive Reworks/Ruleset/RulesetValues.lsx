@@ -167,9 +167,207 @@
                     <attribute id="Value" type="LSString" value="false"/>
                 </node>
                 <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="3467c109-9fad-487c-a8d6-67d3dfe13464"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="96184e87-fabd-427c-a0d2-0006b7212c0b"/>
+                    <attribute id="Value" type="LSString" value="true"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="cbc6d243-744a-4e2e-96a6-957bfec47c78"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="e3ec394c-9aa0-49cd-91b9-1ef6317e50ba"/>
+                    <attribute id="Value" type="LSString" value="false"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="6b015d54-080a-4e7e-8941-c297c36cd5ab"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D10"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8bbee1b9-8d45-4272-bfc0-ee27774cf7ed"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="7ffb8f59-008b-4633-af10-8f198477de90"/>
+                    <attribute id="Value" type="LSString" value="2"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="67b1ebfa-9a07-43d0-bfc6-a9ea42d39d14"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="46f7f7c7-d9ef-429e-8fbd-32841951797a"/>
+                    <attribute id="Value" type="LSString" value="4"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1abe503f-0945-4da6-b99a-ce69d40f6d8f"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="c831f924-3fb8-4126-bca9-a4023111f393"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="18d52a2a-f29c-449c-955a-7f45444ac797"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="5e55efe8-bf24-4ef8-a5ee-a872470e67d7"/>
+                    <attribute id="Value" type="LSString" value="1"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="c3a4493b-2b64-4a87-86eb-2365453523fd"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="c4c14aca-e2a9-46dc-aee4-37cc3e5ee751"/>
+                    <attribute id="Value" type="LSString" value="250"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="4e042f49-77b2-4664-9f4f-c57594468cf3"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="522938a3-ea24-4ec5-b5a1-8242a32f138e"/>
+                    <attribute id="Value" type="LSString" value="750"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="54500dee-54ff-4ca6-b671-3961cf6d7a40"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="c2e285f6-14c5-4f14-9faf-28dfa0d07227"/>
+                    <attribute id="Value" type="LSString" value="1500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7674e0ef-de98-48f2-b6df-215c5789f46b"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="97a4201e-d264-4153-b3cb-5dad642682b2"/>
+                    <attribute id="Value" type="LSString" value="2500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ba570342-cf2f-4521-9835-f8181e9fca5a"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="f09cf81a-210b-49e9-8d99-27b48c3f176e"/>
+                    <attribute id="Value" type="LSString" value="5000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a102723e-1e32-4fe0-b2a4-4f7131ed8505"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="c16487f8-823f-4738-a393-b82edf28d064"/>
+                    <attribute id="Value" type="LSString" value="7500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="06424c75-19a7-45d6-97d0-5b3281b92fa6"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="f2f1259d-4e68-4542-a07c-77408ddf7bc2"/>
+                    <attribute id="Value" type="LSString" value="10000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42c2ede0-be02-4add-b571-86a6ae215d6a"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="8b88ed1a-d54b-47e6-8aa5-d80be4909d18"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8804da19-acc2-4831-b089-63a8bada41fb"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="ce88433c-c053-4a59-b73c-59862c8800c7"/>
+                    <attribute id="Value" type="LSString" value="15000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ed7253e2-cde3-444f-a5a9-5998a0d79f1a"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="08f0d6c0-f811-4a65-83bb-392d6e320e2d"/>
+                    <attribute id="Value" type="LSString" value="20000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7b11b138-c3d5-4c5d-9904-419037075492"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="818453ef-c1dd-4eb4-b036-00eb7f9ea489"/>
+                    <attribute id="Value" type="LSString" value="25000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="e8f7c778-0ae9-4863-a7f1-d1241cee9d9e"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="11964ac0-6d53-4cec-b910-d5dcfbccfe11"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="af22ae30-f872-4e26-8e56-ddd7bef62023"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="77d9fad7-8850-43f8-8441-1a750b70235c"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="dd2069b9-d958-4c44-95f7-444756ed8f3c"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="e6ebb74e-f4a0-40be-9a23-23fb581e0537"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="99fb4163-d54a-41dd-8685-236bf111f477"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="1a7cfc25-f94d-4b3f-bb90-4dba7761fe64"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="470c9d10-bfc5-4cf6-8d13-f26967280db9"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="d7a1935f-9892-4db9-a227-cc327234dfce"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="559349a7-de9b-4f1a-833d-8bf110e8729d"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="04f7826d-bbcc-466a-964c-93fc88024baf"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="83fe63c3-9f11-4602-9723-9f001a7e210c"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="be294009-01ba-43e5-a87b-191f1674b8bb"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="582c600c-cee7-4e9d-9a64-d27c58bb3929"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="7c751c75-4923-45fe-9e50-bce8518b04e3"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="2661c101-4f1f-46f9-86fd-ac21bc85611c"/>
                     <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
                     <attribute id="UUID" type="guid" value="6b3bca8d-276d-4a12-9ae8-3f64a9000001"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="52bd371b-f21e-4f71-b9a4-530f4073e492"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="3ba0be46-20b3-48e9-baa2-97288acde707"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="f565b072-b127-4f94-976f-256ffa389d9d"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="99e194b2-30ec-4c8d-ab84-48fa322c3e05"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="41b469a6-6efc-4f47-82c4-f2b6fd233a2e"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="4f7625b4-2d6f-4356-a89f-9650c4b085b5"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9e6c371c-1016-4797-bd35-19c0d44e4027"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="077ccce2-bae9-4d77-8d6d-66fde9f0b04f"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ee66ab45-8a8a-40dc-b9c9-ae8aabafd79a"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="b2cd53df-af90-4d21-9696-c8e1f89bb808"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="b5f7c0db-5ff8-47c2-bfff-4d3f6545458c"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="3c585b4b-3c38-4d85-8a84-04b66382d1f8"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1c076a7f-1553-4962-b22b-7f1beabc7020"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="9285f9dd-6a99-4fb7-a492-013e09a66fac"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
@@ -179,9 +377,70 @@
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a05d1a7d-9aa8-4616-a817-d720d54269a0"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="e5c53f86-b303-4c0e-9c9b-321ded36dfa9"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9791d8f7-4b37-4dc5-a728-95bf5bbf0470"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="bb8c4571-5db0-45a6-999f-280272ef9c94"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a7baffa9-bf90-4a02-94ec-4f35d7b10d09"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="583de69d-ef1a-4cec-b3fc-9fd7905aa8f0"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="69c018a6-a20e-4cd2-a18e-d37065097cf9"/>
                     <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
                     <attribute id="UUID" type="guid" value="7662fb9d-9078-4f0a-9c66-3f64a9000001"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="2284f0ca-b1ce-4e82-a45c-480d03489d8e"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="e3e7b855-933e-47bb-b755-e84a8263d50c"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ef2f08b2-0760-4541-a5ea-919e79cd524f"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="083e472b-8dc3-4073-a39f-e12be3931e43"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42065cca-00cd-4dad-abef-3e9e83da4086"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="556c070f-5c7e-426d-bfd9-388be4b000e9"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="348a4949-1baf-4bfc-a076-cf99ae9d1af5"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="5e2a696d-7f29-4e16-8905-91bbd4bf5a80"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="29ee61f4-77fc-4a4c-a433-77ba3960f0f8"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="cf18a11a-1fa3-44a3-922a-66d2350cffb3"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="fc1ef52d-1a0d-4f14-8171-64aafeb1d353"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="24de22d8-cce3-4258-a056-9fd61949f7ee"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="5d6f4554-eade-45e8-bce4-1750ab6d68f3"/>
+                    <attribute id="Ruleset" type="guid" value="993bc2a5-ab96-4cfe-a240-4e991696af6c"/>
+                    <attribute id="UUID" type="guid" value="7927fea6-865e-45d7-84ad-94b445c3afe8"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
@@ -347,21 +606,280 @@
                     <attribute id="Value" type="LSString" value="false"/>
                 </node>
                 <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="3467c109-9fad-487c-a8d6-67d3dfe13464"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="3d1608a5-9c68-4175-bdd1-13485bdcc652"/>
+                    <attribute id="Value" type="LSString" value="false"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="cbc6d243-744a-4e2e-96a6-957bfec47c78"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="ccc8f5a3-1ecf-4675-af36-0e6f47922569"/>
+                    <attribute id="Value" type="LSString" value="false"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="d452fff9-dc42-4ac9-a8fd-ac72ea562a04"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D10"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8bbee1b9-8d45-4272-bfc0-ee27774cf7ed"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="e6e62baf-92fe-47b0-b0d0-6e58d5237ec1"/>
+                    <attribute id="Value" type="LSString" value="2"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="67b1ebfa-9a07-43d0-bfc6-a9ea42d39d14"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="1315d6ec-0106-4507-8b7f-9af1d2359872"/>
+                    <attribute id="Value" type="LSString" value="4"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1abe503f-0945-4da6-b99a-ce69d40f6d8f"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="158a9872-747d-4ebc-a949-3f4880dd714f"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="18d52a2a-f29c-449c-955a-7f45444ac797"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="8160e4d1-7de7-4096-8b76-9acd7316f023"/>
+                    <attribute id="Value" type="LSString" value="1"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="c3a4493b-2b64-4a87-86eb-2365453523fd"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="faada633-0067-494a-8ae2-49ed37f83b1a"/>
+                    <attribute id="Value" type="LSString" value="250"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="4e042f49-77b2-4664-9f4f-c57594468cf3"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="b9c77342-f7e4-4293-bc7d-732a84c77313"/>
+                    <attribute id="Value" type="LSString" value="750"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="54500dee-54ff-4ca6-b671-3961cf6d7a40"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="bf2235e2-01d4-47a6-b551-9e493e1ff0e5"/>
+                    <attribute id="Value" type="LSString" value="1500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7674e0ef-de98-48f2-b6df-215c5789f46b"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="c7cff9d4-1572-42a9-a990-12c4055fa180"/>
+                    <attribute id="Value" type="LSString" value="2500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ba570342-cf2f-4521-9835-f8181e9fca5a"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="a388d121-d2a4-4a57-a797-407c8799eec1"/>
+                    <attribute id="Value" type="LSString" value="5000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a102723e-1e32-4fe0-b2a4-4f7131ed8505"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="1bfb0cfc-ebca-4b3c-b336-d8112d6c296b"/>
+                    <attribute id="Value" type="LSString" value="7500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="06424c75-19a7-45d6-97d0-5b3281b92fa6"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="edd2ed51-ba07-4e97-ba95-07bc223cbd55"/>
+                    <attribute id="Value" type="LSString" value="10000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42c2ede0-be02-4add-b571-86a6ae215d6a"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="3519f6c3-b67e-4e0b-b274-3917104e0282"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8804da19-acc2-4831-b089-63a8bada41fb"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="14092fb5-f625-42d8-be70-3bbb26f9351d"/>
+                    <attribute id="Value" type="LSString" value="15000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ed7253e2-cde3-444f-a5a9-5998a0d79f1a"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="cd647fde-e217-4b1f-951f-7789c3c1003f"/>
+                    <attribute id="Value" type="LSString" value="20000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7b11b138-c3d5-4c5d-9904-419037075492"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="c61c84e8-c62f-498f-910d-b06c093379fe"/>
+                    <attribute id="Value" type="LSString" value="25000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="e8f7c778-0ae9-4863-a7f1-d1241cee9d9e"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="ec3d1c47-85b5-42f4-b46c-52000a269156"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="af22ae30-f872-4e26-8e56-ddd7bef62023"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="806c234d-5135-43e3-a3d5-e5258815bf82"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="dd2069b9-d958-4c44-95f7-444756ed8f3c"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="2b93d47a-0030-465a-8d3a-0011147fe329"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="99fb4163-d54a-41dd-8685-236bf111f477"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="de4c73f8-e01b-4121-8a4e-9d06920e3e55"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="470c9d10-bfc5-4cf6-8d13-f26967280db9"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="9701bf40-902c-4efd-b2f4-e0ebb3a02c4f"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="559349a7-de9b-4f1a-833d-8bf110e8729d"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="c2d2bfbe-f722-4c1a-a2aa-57b8dcf9782f"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="83fe63c3-9f11-4602-9723-9f001a7e210c"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="c148fce1-d048-447f-a6dd-bf64741f9c3d"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="582c600c-cee7-4e9d-9a64-d27c58bb3929"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="a14ef47f-aedf-42a5-8c16-3c17eb67ad3a"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="2661c101-4f1f-46f9-86fd-ac21bc85611c"/>
                     <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
-                    <attribute id="UUID" type="guid" value="6b3bca8d-276d-4a12-9ae8-3f64a9000002"/>
+                    <attribute id="UUID" type="guid" value="168862d2-8f48-4cb9-987a-d127413bb6aa"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="52bd371b-f21e-4f71-b9a4-530f4073e492"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="e65727fd-e774-4399-9709-d809672a8826"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="f565b072-b127-4f94-976f-256ffa389d9d"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="2d907b45-8871-41f9-9922-6b43ef70e39d"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="41b469a6-6efc-4f47-82c4-f2b6fd233a2e"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="db23d6e0-2ea3-4076-a9d3-fced37213b45"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9e6c371c-1016-4797-bd35-19c0d44e4027"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="252aa8c2-1da5-4444-8b67-28a6a4ad9a3a"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ee66ab45-8a8a-40dc-b9c9-ae8aabafd79a"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="148777d4-ea44-430e-8e63-4f9bf775495d"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="b5f7c0db-5ff8-47c2-bfff-4d3f6545458c"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="67268fa5-0ec3-46a1-9d2b-dd153a9d57be"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1c076a7f-1553-4962-b22b-7f1beabc7020"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="04574c00-b5e2-4ba0-bb62-340082b952f6"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="8bfb10d9-de41-4c89-9912-76f22cac71fe"/>
                     <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
-                    <attribute id="UUID" type="guid" value="4c26149e-0921-484b-8cd2-3f64a9000002"/>
+                    <attribute id="UUID" type="guid" value="78cedb1f-2b33-4c4c-8ee7-d4cfbab479fd"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a05d1a7d-9aa8-4616-a817-d720d54269a0"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="91157968-a0c1-4a6c-88ec-6a5e79c365a0"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9791d8f7-4b37-4dc5-a728-95bf5bbf0470"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="d2d9696f-3ebc-4fbf-ba61-2d54b9ab6199"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a7baffa9-bf90-4a02-94ec-4f35d7b10d09"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="511434f3-0c3f-4fb0-a5d9-0af1b4cad471"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="69c018a6-a20e-4cd2-a18e-d37065097cf9"/>
                     <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
-                    <attribute id="UUID" type="guid" value="7662fb9d-9078-4f0a-9c66-3f64a9000002"/>
+                    <attribute id="UUID" type="guid" value="9ab5b221-58b8-4285-b7da-4336e34afaa2"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="2284f0ca-b1ce-4e82-a45c-480d03489d8e"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="90e811f1-824a-481e-9e60-627215f564bc"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ef2f08b2-0760-4541-a5ea-919e79cd524f"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="c568d60c-3725-437a-b581-4d0e897b5d86"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42065cca-00cd-4dad-abef-3e9e83da4086"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="8cca3dde-c9ca-493d-9342-63dc2aa3173a"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="348a4949-1baf-4bfc-a076-cf99ae9d1af5"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="4d0b7b2c-4dec-4c6a-a580-d47e81e62cda"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="29ee61f4-77fc-4a4c-a433-77ba3960f0f8"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="962e66e6-233a-4172-a02c-a958db5d8b94"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="fc1ef52d-1a0d-4f14-8171-64aafeb1d353"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="e9b8705b-ed2a-4ba9-ad8f-5bad8a05538b"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="5d6f4554-eade-45e8-bce4-1750ab6d68f3"/>
+                    <attribute id="Ruleset" type="guid" value="d6522dc4-1d76-462e-9959-e8a0fd76f4ed"/>
+                    <attribute id="UUID" type="guid" value="6337950b-e0f5-42f7-bb2f-46e230ba7e8e"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
@@ -527,21 +1045,280 @@
                     <attribute id="Value" type="LSString" value="false"/>
                 </node>
                 <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="3467c109-9fad-487c-a8d6-67d3dfe13464"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="90a700c6-5883-48c9-8d64-fe908804bd82"/>
+                    <attribute id="Value" type="LSString" value="false"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="cbc6d243-744a-4e2e-96a6-957bfec47c78"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="e047d3db-7873-4fcd-91c6-d4ae5c48c70c"/>
+                    <attribute id="Value" type="LSString" value="false"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="c01086c3-a2d8-4149-9e97-30a7408a2838"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D10"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8bbee1b9-8d45-4272-bfc0-ee27774cf7ed"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="68c58d13-4165-4331-864d-19a0169c868b"/>
+                    <attribute id="Value" type="LSString" value="2"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="67b1ebfa-9a07-43d0-bfc6-a9ea42d39d14"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="adad30f5-e356-465c-aabb-e0fc59b8e101"/>
+                    <attribute id="Value" type="LSString" value="4"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1abe503f-0945-4da6-b99a-ce69d40f6d8f"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="677887d2-5815-43f5-a5e5-ef010f29a9a6"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="18d52a2a-f29c-449c-955a-7f45444ac797"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="1bba7f9e-7c7d-4f53-9aaa-06dd589b2726"/>
+                    <attribute id="Value" type="LSString" value="1"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="c3a4493b-2b64-4a87-86eb-2365453523fd"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="49b9c1c8-a8f9-476e-a4fa-5becd4408dcd"/>
+                    <attribute id="Value" type="LSString" value="250"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="4e042f49-77b2-4664-9f4f-c57594468cf3"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="2bbc0b2f-a323-4847-a476-65fdf3851cf3"/>
+                    <attribute id="Value" type="LSString" value="750"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="54500dee-54ff-4ca6-b671-3961cf6d7a40"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="70d6bb7c-d218-4172-8ba6-09521d762304"/>
+                    <attribute id="Value" type="LSString" value="1500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7674e0ef-de98-48f2-b6df-215c5789f46b"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="342e41ef-1e0a-4e4e-8772-c7682530036a"/>
+                    <attribute id="Value" type="LSString" value="2500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ba570342-cf2f-4521-9835-f8181e9fca5a"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="ad1c09b7-debd-4cec-8575-b34dd0d7a092"/>
+                    <attribute id="Value" type="LSString" value="5000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a102723e-1e32-4fe0-b2a4-4f7131ed8505"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="945f5b5d-e940-4b12-ba0c-f7b66de30196"/>
+                    <attribute id="Value" type="LSString" value="7500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="06424c75-19a7-45d6-97d0-5b3281b92fa6"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="9d672ceb-09b3-44e2-8f31-2366aa25a560"/>
+                    <attribute id="Value" type="LSString" value="10000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42c2ede0-be02-4add-b571-86a6ae215d6a"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="5b6e99f1-2f95-4ef2-897b-354f698061f7"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8804da19-acc2-4831-b089-63a8bada41fb"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="8419d255-d933-4e5a-98dd-453ce3677aaa"/>
+                    <attribute id="Value" type="LSString" value="15000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ed7253e2-cde3-444f-a5a9-5998a0d79f1a"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="f03fa43d-384f-47dd-b7bd-76d20232b18a"/>
+                    <attribute id="Value" type="LSString" value="20000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7b11b138-c3d5-4c5d-9904-419037075492"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="e85bd95e-c827-45c8-a083-4b13d0cee60a"/>
+                    <attribute id="Value" type="LSString" value="25000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="e8f7c778-0ae9-4863-a7f1-d1241cee9d9e"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="a1396c79-0e11-465d-9f01-d4f6f5b4d34f"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="af22ae30-f872-4e26-8e56-ddd7bef62023"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="85e885c2-acef-4327-bf86-768b6c202730"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="dd2069b9-d958-4c44-95f7-444756ed8f3c"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="701607df-d39a-4fad-af69-df60760c76c3"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="99fb4163-d54a-41dd-8685-236bf111f477"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="f0615e1e-54d4-4ae4-97f4-440a1d1c32c2"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="470c9d10-bfc5-4cf6-8d13-f26967280db9"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="c49be1cd-5691-4508-baaf-fb315ec02442"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="559349a7-de9b-4f1a-833d-8bf110e8729d"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="006c3b13-ea43-4566-8f34-af659fead731"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="83fe63c3-9f11-4602-9723-9f001a7e210c"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="f129527e-e5c7-4baf-bcbb-38e40fc5240e"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="582c600c-cee7-4e9d-9a64-d27c58bb3929"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="5ae0a35e-df2e-450e-b550-b1b9ad9c1206"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="2661c101-4f1f-46f9-86fd-ac21bc85611c"/>
                     <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
-                    <attribute id="UUID" type="guid" value="6b3bca8d-276d-4a12-9ae8-5c84c8000003"/>
+                    <attribute id="UUID" type="guid" value="e1dd04d7-66ea-4ae3-811c-d143b1f01b6b"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="52bd371b-f21e-4f71-b9a4-530f4073e492"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="98938258-6f4d-4271-91ab-4d61c9ff6866"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="f565b072-b127-4f94-976f-256ffa389d9d"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="3aacd152-96f3-4f9e-ae2a-fe3bbe8cdff9"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="41b469a6-6efc-4f47-82c4-f2b6fd233a2e"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="3f07fdbd-a6e1-498d-89fc-00f7ded122bc"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9e6c371c-1016-4797-bd35-19c0d44e4027"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="bdb7737b-0e96-499f-a51a-6686f25bef50"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ee66ab45-8a8a-40dc-b9c9-ae8aabafd79a"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="cd60f715-bc2e-4258-b936-1fd85d6c450a"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="b5f7c0db-5ff8-47c2-bfff-4d3f6545458c"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="b1a2883b-5179-4985-b34e-fe0228a36829"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1c076a7f-1553-4962-b22b-7f1beabc7020"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="fe82aebe-a814-43fa-9ba8-6e68368e33e4"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="8bfb10d9-de41-4c89-9912-76f22cac71fe"/>
                     <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
-                    <attribute id="UUID" type="guid" value="4c26149e-0921-484b-8cd2-5c84c8000003"/>
+                    <attribute id="UUID" type="guid" value="a3c8725b-6a7b-409d-9d8d-a6eac36f42e1"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a05d1a7d-9aa8-4616-a817-d720d54269a0"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="0069e6f8-46b7-45dc-bea2-3b290207496b"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9791d8f7-4b37-4dc5-a728-95bf5bbf0470"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="7fe714de-fc1c-4fab-97c5-2d5c40afeb2e"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a7baffa9-bf90-4a02-94ec-4f35d7b10d09"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="627dc076-4e6d-495d-8e6d-291f2cfc7909"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="69c018a6-a20e-4cd2-a18e-d37065097cf9"/>
                     <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
-                    <attribute id="UUID" type="guid" value="7662fb9d-9078-4f0a-9c66-5c84c8000003"/>
+                    <attribute id="UUID" type="guid" value="84b4e7be-be8e-4452-90eb-cf574268187b"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="2284f0ca-b1ce-4e82-a45c-480d03489d8e"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="e153a540-f55f-4c74-b73b-a2088e02c97e"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ef2f08b2-0760-4541-a5ea-919e79cd524f"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="8b55869b-8520-4f0d-a632-3bdd3a906c55"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42065cca-00cd-4dad-abef-3e9e83da4086"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="703c922f-05b6-46c4-b5ca-f6af171fa27b"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="348a4949-1baf-4bfc-a076-cf99ae9d1af5"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="01f05776-fb95-4a0a-b851-b93e65da0d10"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="29ee61f4-77fc-4a4c-a433-77ba3960f0f8"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="1568e4da-f2e7-4adb-8924-183f04cc7ed5"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="fc1ef52d-1a0d-4f14-8171-64aafeb1d353"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="e3f21ea2-86fa-42db-83e1-0fc67fdf7a0a"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="5d6f4554-eade-45e8-bce4-1750ab6d68f3"/>
+                    <attribute id="Ruleset" type="guid" value="3f777143-d1de-4035-b9e5-23763148b1fd"/>
+                    <attribute id="UUID" type="guid" value="48358be0-0e88-40f0-99d6-3187e9148cf6"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
                 <node id="RulesetValue">
@@ -725,21 +1502,280 @@
                     <attribute id="Value" type="LSString" value="true"/>
                 </node>
                 <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="3467c109-9fad-487c-a8d6-67d3dfe13464"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="74e87f4a-07c9-41fc-b4cf-002b79e8f7a8"/>
+                    <attribute id="Value" type="LSString" value="false"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="cbc6d243-744a-4e2e-96a6-957bfec47c78"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="730a208e-27f7-43d4-bb91-90c96610f4ff"/>
+                    <attribute id="Value" type="LSString" value="false"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="f4ed6769-f38f-44ad-acc8-c79aee79467d"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D10"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8bbee1b9-8d45-4272-bfc0-ee27774cf7ed"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="6d7da686-e9b4-4f7a-91b0-9e0cdc3244ae"/>
+                    <attribute id="Value" type="LSString" value="1"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="67b1ebfa-9a07-43d0-bfc6-a9ea42d39d14"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="34688757-42ba-4001-bed1-5848b3f8fc48"/>
+                    <attribute id="Value" type="LSString" value="4"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1abe503f-0945-4da6-b99a-ce69d40f6d8f"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="077b723b-c13a-4fb5-8871-2e167678548c"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="18d52a2a-f29c-449c-955a-7f45444ac797"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="aa614fe4-28fc-4e47-9d85-583ade4e6ec0"/>
+                    <attribute id="Value" type="LSString" value="0.5"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="c3a4493b-2b64-4a87-86eb-2365453523fd"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="ae02b462-7def-45bf-8190-6f328e68af99"/>
+                    <attribute id="Value" type="LSString" value="250"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="4e042f49-77b2-4664-9f4f-c57594468cf3"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="68b4ee2a-0381-4da8-8418-b733a67df32f"/>
+                    <attribute id="Value" type="LSString" value="750"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="54500dee-54ff-4ca6-b671-3961cf6d7a40"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="be900849-83b9-4bb3-b880-f6f612a7378e"/>
+                    <attribute id="Value" type="LSString" value="1500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7674e0ef-de98-48f2-b6df-215c5789f46b"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="9e4999fd-0552-4a2e-b3e6-6d7e15d75794"/>
+                    <attribute id="Value" type="LSString" value="2500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ba570342-cf2f-4521-9835-f8181e9fca5a"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="45ff16b0-6303-4941-9e82-c4bff55d99b1"/>
+                    <attribute id="Value" type="LSString" value="5000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a102723e-1e32-4fe0-b2a4-4f7131ed8505"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="9e33c189-f07f-4f4f-88dc-fff9f23289f3"/>
+                    <attribute id="Value" type="LSString" value="7500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="06424c75-19a7-45d6-97d0-5b3281b92fa6"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="3d4f9009-f077-4783-98ac-47c37ea9af53"/>
+                    <attribute id="Value" type="LSString" value="10000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42c2ede0-be02-4add-b571-86a6ae215d6a"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="4614b987-c297-481f-b6c6-8781b5bc7361"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="8804da19-acc2-4831-b089-63a8bada41fb"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="146c1702-60cf-48a3-8ff5-997f8aa43698"/>
+                    <attribute id="Value" type="LSString" value="15000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ed7253e2-cde3-444f-a5a9-5998a0d79f1a"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="f6b7c5c2-9976-4729-9b64-7096818eb0d5"/>
+                    <attribute id="Value" type="LSString" value="20000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="7b11b138-c3d5-4c5d-9904-419037075492"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="75fc29e2-1a37-4720-8301-96b3a8b03c6a"/>
+                    <attribute id="Value" type="LSString" value="25000"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="e8f7c778-0ae9-4863-a7f1-d1241cee9d9e"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="900a19f1-2d26-4da5-8207-c85d254bb57d"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="af22ae30-f872-4e26-8e56-ddd7bef62023"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="30162782-0f6b-4a00-90b1-8cc6ce5a8e2d"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="dd2069b9-d958-4c44-95f7-444756ed8f3c"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="0c2647d8-fa17-4786-9389-05c002049849"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="99fb4163-d54a-41dd-8685-236bf111f477"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="06ea981d-59bb-45bc-92bd-452cb71041d9"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="470c9d10-bfc5-4cf6-8d13-f26967280db9"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="d8d5b34d-f52b-4daf-84be-5c9262229011"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="559349a7-de9b-4f1a-833d-8bf110e8729d"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="6634b939-9663-4347-a410-f140b11434d4"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="83fe63c3-9f11-4602-9723-9f001a7e210c"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="07a11946-e9db-41fd-90bb-b90327bc46b6"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="582c600c-cee7-4e9d-9a64-d27c58bb3929"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="934f355c-2a80-40db-8fec-de0fa27132e1"/>
+                    <attribute id="Value" type="LSString" value="12500"/>
+                </node>
+                <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="2661c101-4f1f-46f9-86fd-ac21bc85611c"/>
                     <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
-                    <attribute id="UUID" type="guid" value="4ba01b48-e98a-4879-aa6b-250ca16ee24b"/>
+                    <attribute id="UUID" type="guid" value="5f8dfcdb-d615-4e87-9dad-bd97e2d9aa73"/>
+                    <attribute id="Value" type="LSString" value="4"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="52bd371b-f21e-4f71-b9a4-530f4073e492"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="d1310e65-81ae-48ae-9aea-a01b3abe635a"/>
                     <attribute id="Value" type="LSString" value="5"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="f565b072-b127-4f94-976f-256ffa389d9d"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="630ba2d5-327c-478a-9655-9f785d721828"/>
+                    <attribute id="Value" type="LSString" value="5"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="41b469a6-6efc-4f47-82c4-f2b6fd233a2e"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="d1ef721e-f2e9-456e-923a-c4c926864a6c"/>
+                    <attribute id="Value" type="LSString" value="5"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9e6c371c-1016-4797-bd35-19c0d44e4027"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="e6dbe776-a044-4194-ae7b-26ce64cf47f8"/>
+                    <attribute id="Value" type="LSString" value="6"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ee66ab45-8a8a-40dc-b9c9-ae8aabafd79a"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="b6da3069-abb5-4ff2-82f8-d51920b2de7a"/>
+                    <attribute id="Value" type="LSString" value="7"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="b5f7c0db-5ff8-47c2-bfff-4d3f6545458c"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="c3176233-b8c3-4213-b4e7-3fddc41c3619"/>
+                    <attribute id="Value" type="LSString" value="6"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="1c076a7f-1553-4962-b22b-7f1beabc7020"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="9d76352f-37fb-4f2a-bb34-b75dd49e04eb"/>
+                    <attribute id="Value" type="LSString" value="7"/>
                 </node>
                 <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="8bfb10d9-de41-4c89-9912-76f22cac71fe"/>
                     <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
-                    <attribute id="UUID" type="guid" value="d5f87425-974b-4abb-8d85-20ad28601dfd"/>
+                    <attribute id="UUID" type="guid" value="25725169-d70a-4ca9-9319-eec7d0fca236"/>
+                    <attribute id="Value" type="LSString" value="8"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a05d1a7d-9aa8-4616-a817-d720d54269a0"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="63aa5249-617f-40e8-9eaa-adb31c42902f"/>
                     <attribute id="Value" type="LSString" value="9"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="9791d8f7-4b37-4dc5-a728-95bf5bbf0470"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="abf78af6-517d-4525-9b83-58e6843e456b"/>
+                    <attribute id="Value" type="LSString" value="10"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="a7baffa9-bf90-4a02-94ec-4f35d7b10d09"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="a90f7bea-5eca-4cbb-9425-40cb1e6984a9"/>
+                    <attribute id="Value" type="LSString" value="11"/>
                 </node>
                 <node id="RulesetValue">
                     <attribute id="Modifier" type="guid" value="69c018a6-a20e-4cd2-a18e-d37065097cf9"/>
                     <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
-                    <attribute id="UUID" type="guid" value="f6ea66d8-8fe7-403b-91f1-1135455f8aa3"/>
+                    <attribute id="UUID" type="guid" value="8d664e9f-7aa9-4555-aa91-0f9d37007523"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="2284f0ca-b1ce-4e82-a45c-480d03489d8e"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="de75ed93-c728-49dc-8a11-e3af2b274bab"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="ef2f08b2-0760-4541-a5ea-919e79cd524f"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="1a53a57d-a15a-4876-89ec-9143ecdd38c8"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="42065cca-00cd-4dad-abef-3e9e83da4086"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="33005590-1cb7-4a4b-8d76-36a18587c302"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="348a4949-1baf-4bfc-a076-cf99ae9d1af5"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="6900b756-e0b6-46b0-a8bf-ebc739fc0cb2"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="29ee61f4-77fc-4a4c-a433-77ba3960f0f8"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="6bd54aac-a871-4995-ac62-01bcfb28fa0a"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="fc1ef52d-1a0d-4f14-8171-64aafeb1d353"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="128d1448-6046-4c10-b268-230055705223"/>
+                    <attribute id="Value" type="LSString" value="12"/>
+                </node>
+                <node id="RulesetValue">
+                    <attribute id="Modifier" type="guid" value="5d6f4554-eade-45e8-bce4-1750ab6d68f3"/>
+                    <attribute id="Ruleset" type="guid" value="28b5b9de-cef7-4cc2-972c-22f962efe757"/>
+                    <attribute id="UUID" type="guid" value="72ff032a-3bdc-480b-a725-e88c683eecfd"/>
                     <attribute id="Value" type="LSString" value="12"/>
                 </node>
             </children>

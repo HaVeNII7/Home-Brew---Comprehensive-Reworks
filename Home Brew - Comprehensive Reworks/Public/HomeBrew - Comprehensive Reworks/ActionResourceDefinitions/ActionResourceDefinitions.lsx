@@ -36,17 +36,6 @@
                     <attribute id="UUID" type="guid" value="45ff0f48-b210-4024-972f-b64a44dc6985" />
 					</node>
         <node id="ActionResourceDefinition">
-                    <attribute id="Description" type="TranslatedString" handle="a66009651b4143518ce104d0c7de97ff000za" version="3"/>
-                    <attribute id="DisplayName" type="TranslatedString" handle="a66009651b4143518ce104d0c7de97ff000z1" version="3"/>
-                    <attribute id="Error" type="TranslatedString" handle="hea9d4496g788ag4a57gb9degb995324381b7" version="1"/>
-                    <attribute id="MaxLevel" type="uint32" value="0"/>
-                    <attribute id="MaxValue" type="uint32" value="4" />
-                    <attribute id="Name" type="FixedString" value="ArcaneBlowback"/>
-                    <attribute id="ReplenishType" type="FixedString" value="Turn"/>
-                    <attribute id="ShowOnActionResourcePanel" type="bool" value="true"/>
-                    <attribute id="UUID" type="guid" value="60a03cef-c28b-4542-a7cd-059e9d2ec905"/>
-					</node>
-        <node id="ActionResourceDefinition">
                     <attribute id="Description" type="TranslatedString" handle="h7387ca0ag0abag4c7fgaa69ga6b41f39c7de" version="1" />
                     <attribute id="DisplayName" type="TranslatedString" handle="h675a67b7g1cc1g4b9ag9536gf42e0b6a4a17" version="3" />
                     <attribute id="MaxLevel" type="uint32" value="0" />

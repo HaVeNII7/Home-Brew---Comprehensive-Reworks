@@ -19,7 +19,7 @@ data "SpellFlags" "IsLinkedSpellContainer;IgnoreSilence;Stealth;Invisible"
 data "PrepareEffect" "e50b62f4-1821-46bd-bb84-bae3e6213e51"
 data "CastEffect" "ccdad0c8-3b21-4ca9-83ab-5db287597093"
 data "Sheathing" "Ranged"
-data "Cooldown" "OncePerTurn"
+data "Cooldown" "OncePerCombat"
 
 new entry "Shout_Summon_Firearm_Blunderbuss"
 type "SpellData"

@@ -67,7 +67,6 @@ data "InterruptFlags" "InterruptWhileInvisible"
 data "Container" "YesNoDecision"
 data "Conditions" "Self(context.Target,context.Observer) and not Self(context.Source,context.Observer) and Enemy(context.Source,context.Observer) and IsAbleToReact(context.Observer) and IsAttack() and IsHit() and not DistanceToGreaterThan(context.SourcePosition, context.TargetPosition, 18) and not AnyEntityIsItem() and HasLastAttackTriggered()"
 data "Properties" "UseSpell(OBSERVER_SOURCE,Target_WrathOfTheStorm_Lightning,true,true,true)"
-data "Cost" "ChannelDivinity:1"
 data "InterruptDefaultValue" "Ask;Enabled"
 data "Stack" "OnDamage"
 

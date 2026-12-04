@@ -843,7 +843,16 @@ new subtable "1,1"
 object category "I_Boots_NoValue_19",1,0,0,0,0,0,0,0
 new subtable "1,1"
 object category "I_Boots_NoValue_20",1,0,0,0,0,0,0,0
-
+new subtable "1,1"
+object category "I_ARM_Instrument_Drum",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "I_ARM_Instrument_Flute",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "I_ARM_Instrument_Lute",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "I_ARM_Instrument_Lyre",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "I_ARM_Instrument_Violin",1,0,0,0,0,0,0,0
 
 
 

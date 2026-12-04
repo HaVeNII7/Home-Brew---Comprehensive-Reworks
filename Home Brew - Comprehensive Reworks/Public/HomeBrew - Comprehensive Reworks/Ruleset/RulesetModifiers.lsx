@@ -102,6 +102,18 @@
                     <attribute id="UUID" type="guid" value="f6fa6955-80a8-4b26-b8f4-1e39ff4cd9ed"/>
                 </node>
                 <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="2"/>
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fshortrestlimit" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g980shortrestlimit" version="1"/>
+                    <attribute id="Max" type="float" value="4"/>
+                    <attribute id="Min" type="float" value="0"/>
+                    <attribute id="Name" type="LSString" value="SHORT_REST_LIMIT"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="8bbee1b9-8d45-4272-bfc0-ee27774cf7ed"/>
+                </node>
+                <node id="RulesetModifier">
                     <attribute id="Default" type="LSString" value="false"/>
                     <attribute id="Description" type="TranslatedString" handle="h069cb016g2c26g4295g877ag006de81cb0a8" version="1"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h8b66ce44g4417g40a1g8f9fg4e8fa92db1b2" version="3"/>
@@ -243,6 +255,47 @@
                 </node>
                 <node id="RulesetModifier">
                     <attribute id="Default" type="LSString" value="false"/>
+                    <attribute id="Description" type="TranslatedString" handle="ba494b93a92a411eb14635fc729c2multihit" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="ba494b93a92a411eb14635fc729c2f54multi" version="5"/>
+                    <attribute id="EditableDuringGame" type="bool" value="true"/>
+                    <attribute id="Name" type="LSString" value="MULTIHIT_BLOCKER"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="4"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="3467c109-9fad-487c-a8d6-67d3dfe13464"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="false"/>
+                    <attribute id="Description" type="TranslatedString" handle="ba494b93a92a411eb14635fc729c2helladed" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="ba494b93a92a411eb14635fc729c2extraded" version="5"/>
+                    <attribute id="EditableDuringGame" type="bool" value="true"/>
+                    <attribute id="Name" type="LSString" value="PERMA_DEATH"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="4"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="cbc6d243-744a-4e2e-96a6-957bfec47c78"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="INITIATIVE_DICE_D10"/>
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeeinitiative" version="6"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geeinitiative" version="4"/>
+                    <attribute id="Name" type="LSString" value="INITIATIVE_DICE_SIZE"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="3"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="4"/>
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeepartylimit" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geepartylimit" version="1"/>
+                    <attribute id="Max" type="float" value="16"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="PARTY_SIZE_LIMIT"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="67b1ebfa-9a07-43d0-bfc6-a9ea42d39d14"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="false"/>
                     <attribute id="Description" type="TranslatedString" handle="hb80200a7g8e69g4f66gbc18gs6666dcustom" version="1"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h5e2183f0g1d9ag4726g86ffg832d5fcustom" version="5"/>
                     <attribute id="EditableDuringGame" type="bool" value="true"/>
@@ -265,6 +318,30 @@
                 </node>
                 <node id="RulesetModifier">
                     <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcghardlevelcap" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h748905a7g11d7g46a755555ghardlevelcap" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="0"/>
+                    <attribute id="Name" type="LSString" value="LEVEL_CAP_HARD_CAP"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="1abe503f-0945-4da6-b99a-ce69d40f6d8f"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="1"/>
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcg54f1levelcap" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h748905a7g11d7g46a755555g5141levelcap" version="1"/>
+                    <attribute id="Max" type="float" value="1"/>
+                    <attribute id="Min" type="float" value="0"/>
+                    <attribute id="Name" type="LSString" value="LEVEL_CAP_MODIFIER"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="0.1"/>
+                    <attribute id="UUID" type="guid" value="18d52a2a-f29c-449c-955a-7f45444ac797"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
                     <attribute id="Description" type="TranslatedString" handle="hafff5523g8fbag49c3g98fcg54f1levelcap" version="1"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h748905a7g11d7g46a7ga281g5141levelcap" version="1"/>
                     <attribute id="Max" type="float" value="20"/>
@@ -274,6 +351,90 @@
                     <attribute id="ShowInCustom" type="bool" value="true"/>
                     <attribute id="Step" type="float" value="1"/>
                     <attribute id="UUID" type="guid" value="2661c101-4f1f-46f9-86fd-ac21bc85611c"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hf857bfcfg20e7g478fgb7a8gd1600d2eea1d" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hb19cba45g06d4g4a57gbf8bg72fceba0aacb" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_1_PLAINS"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="41b469a6-6efc-4f47-82c4-f2b6fd233a2e"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="h1e006b76gf164g44c2gbd42g04d571744c20" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h5a32e2a1g51d6g4609g867cgad17380141fc" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_1_GOBLIN_CAMP"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="f565b072-b127-4f94-976f-256ffa389d9d"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="h7cd14f70g7c86g4997g8b66g3901bc108ad9" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hcc18baccg7796g4febg87eagc6d22deb8724" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_1_HAG_LAIR"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="52bd371b-f21e-4f71-b9a4-530f4073e492"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="h706fb1f8g92a4g4cd9gabb1g636989eee7e8" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h3d3f0f20g7cb9g44b8ga469ge3eb56f3ecb5" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_1_UNDERDARK"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="9e6c371c-1016-4797-bd35-19c0d44e4027"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8fbag49c3g98fcg54f1levelcab" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h748905a7g11d7g46a7ga281g5141levelcab" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_1.5"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="ee66ab45-8a8a-40dc-b9c9-ae8aabafd79a"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hb5e333dag420eg451cga604g55fdc24e32b4" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h45ec3be8g661ag49deg9bd7ga0ec17757d11" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_1_CRECHE_OUTDOORS"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="b5f7c0db-5ff8-47c2-bfff-4d3f6545458c"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hbdfac9dbgdcb6g44a5g9d28g5f046f61d0bc" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hac3c2711g0f81g4eaaga661g8a74db511b54" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_1_CRECHE_CAMP"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="1c076a7f-1553-4962-b22b-7f1beabc7020"/>
                 </node>
                 <node id="RulesetModifier">
                     <attribute id="Default" type="LSString" value="12"/>
@@ -289,6 +450,42 @@
                 </node>
                 <node id="RulesetModifier">
                     <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="h61b6da2cg60f0g4a73g9de2gabe80940d2c2" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h99e50dc4g3b6cg4749ga312ge6e0cc5c730b" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_2_MOONRISE"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="a05d1a7d-9aa8-4616-a817-d720d54269a0"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8fbag49c3g98fcg54f1levelcaa" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h748905a7g11d7g46a7ga281g5141levelcaa" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_2.5"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="9791d8f7-4b37-4dc5-a728-95bf5bbf0470"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="h10dfdda4g0d89g4762g982egc6123a8f8f07" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h5c7124a4g29a0g43f0gb8e6g0bcf6385598d" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_2_COLONY"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="a7baffa9-bf90-4a02-94ec-4f35d7b10d09"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
                     <attribute id="Description" type="TranslatedString" handle="hafff5523g8fbag49c3g98fcg54f3levelcap" version="1"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h748905a7g11d7g46a7ga281g5143levelcap" version="1"/>
                     <attribute id="Max" type="float" value="20"/>
@@ -298,6 +495,337 @@
                     <attribute id="ShowInCustom" type="bool" value="true"/>
                     <attribute id="Step" type="float" value="1"/>
                     <attribute id="UUID" type="guid" value="69c018a6-a20e-4cd2-a18e-d37065097cf9"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hd67123c0gb67ag48b8g8938g45f98f836231" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hbc8bab7cg738fg4ae9gb400g3a453fdde84c" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_3_MURDER_TRIBUNAL"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="2284f0ca-b1ce-4e82-a45c-480d03489d8e"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="h4e655c12gd15cg4956g9671gc8240124bd66" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hd50a62b1g0bdag456egae60g0e43be4b7a11" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_3_STEEL_WATCH"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="ef2f08b2-0760-4541-a5ea-919e79cd524f"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hd8d82d83g982bg43e3gbdd0gecb95d840c67" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h041b40beg619ag4a7bga733g976bdfebf986" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_3_WYRMS_LAIR"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="42065cca-00cd-4dad-abef-3e9e83da4086"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="ha938a831g5d79g4e67gbe3agdb3415897598" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hbe176addgce93g463bgad2fg391c293063b9" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_3_CAZADOR"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="348a4949-1baf-4bfc-a076-cf99ae9d1af5"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="hbfe93d57gd336g46a4g98a0g163835717ce9" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h51f50d74g65deg4d98ga967ga4118c7e1751" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_3_HOUSE_HOPE"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="29ee61f4-77fc-4a4c-a433-77ba3960f0f8"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="ha58af3c1g2accg4774gb568gfdbc1a289133" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h18381150g10cbg4ef9g93fegb764d17bb979" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_3_SORCEROUS_SUNDRIES"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="fc1ef52d-1a0d-4f14-8171-64aafeb1d353"/>
+                </node>
+                <node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12"/>
+                    <attribute id="Description" type="TranslatedString" handle="h5479bc9eg5c15g4e40ga2fcgc5f21946f607" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="h72dc4cd4g86b9g476cgb7f9g45d718ffb109" version="1"/>
+                    <attribute id="Max" type="float" value="20"/>
+                    <attribute id="Min" type="float" value="1"/>
+                    <attribute id="Name" type="LSString" value="MAX_LEVEL_ACT_3_ENDGAME"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="1"/>
+                    <attribute id="UUID" type="guid" value="5d6f4554-eade-45e8-bce4-1750ab6d68f3"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="250"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba90000a" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900001" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_1"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="c3a4493b-2b64-4a87-86eb-2365453523fd"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="750"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900202" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900102" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_2"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="4e042f49-77b2-4664-9f4f-c57594468cf3"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="1500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900203" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900103" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_3"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="54500dee-54ff-4ca6-b671-3961cf6d7a40"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="2500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900204" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900104" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_4"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="7674e0ef-de98-48f2-b6df-215c5789f46b"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="5000"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900205" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900105" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_5"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="ba570342-cf2f-4521-9835-f8181e9fca5a"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="7500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900206" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900106" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_6"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="a102723e-1e32-4fe0-b2a4-4f7131ed8505"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="10000"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900207" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900107" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_7"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="06424c75-19a7-45d6-97d0-5b3281b92fa6"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900208" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900108" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_8"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="42c2ede0-be02-4add-b571-86a6ae215d6a"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="15000"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900209" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900109" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_9"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="8804da19-acc2-4831-b089-63a8bada41fb"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="20000"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900210" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900110" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_10"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="ed7253e2-cde3-444f-a5a9-5998a0d79f1a"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="25000"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900211" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900111" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_11"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="7b11b138-c3d5-4c5d-9904-419037075492"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900212" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900112" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_12"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="e8f7c778-0ae9-4863-a7f1-d1241cee9d9e"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900213" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900113" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_13"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="af22ae30-f872-4e26-8e56-ddd7bef62023"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900214" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900114" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_14"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="dd2069b9-d958-4c44-95f7-444756ed8f3c"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900215" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900115" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_15"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="99fb4163-d54a-41dd-8685-236bf111f477"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900216" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900116" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_16"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="470c9d10-bfc5-4cf6-8d13-f26967280db9"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900217" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900117" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_17"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="559349a7-de9b-4f1a-833d-8bf110e8729d"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900218" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900118" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_18"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="83fe63c3-9f11-4602-9723-9f001a7e210c"/>
+                </node>
+				<node id="RulesetModifier">
+                    <attribute id="Default" type="LSString" value="12500"/>
+                    <attribute id="Description" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900219" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="f6c593109b374f5794571916131d1ba900119" version="1"/>
+                    <attribute id="EditableDuringGame" type="bool" value="false"/>
+                    <attribute id="Max" type="float" value="25000"/>
+                    <attribute id="Min" type="float" value="50"/>
+                    <attribute id="Name" type="LSString" value="XP_REQUIRED_LEVEL_19"/>
+                    <attribute id="RulesetModifierType" type="uint8" value="2"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="Step" type="float" value="50"/>
+                    <attribute id="UUID" type="guid" value="582c600c-cee7-4e9d-9a64-d27c58bb3929"/>
                 </node>
             </children>
         </node>

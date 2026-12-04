@@ -166,6 +166,60 @@
                     <attribute id="UUID" type="guid" value="c5997f0a-3a64-4153-8548-0ec9883fe7a4"/>
                     <attribute id="Value" type="LSString" value="HARD"/>
                 </node>
+                <node id="RulesetModifierOption">
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeeinitiatid4" version="4"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geeinitiatid4" version="2"/>
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Name" type="LSString" value="INITIATIVE_DICE_D4"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="8ccafba0-bcab-474b-b079-32ed16951720"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D4"/>
+                </node>
+                <node id="RulesetModifierOption">
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeeinitiatid6" version="4"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geeinitiatid6" version="2"/>
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Name" type="LSString" value="INITIATIVE_DICE_D6"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="19730b21-38b5-4f91-93ee-7ad3d4ec7734"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D6"/>
+                </node>
+                <node id="RulesetModifierOption">
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeeinitiatid8" version="4"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geeinitiatid8" version="2"/>
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Name" type="LSString" value="INITIATIVE_DICE_D8"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="71ec6228-e7c2-4c16-8293-244aeaaa4a01"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D8"/>
+                </node>
+                <node id="RulesetModifierOption">
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeeinitiati10" version="4"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geeinitiati10" version="2"/>
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Name" type="LSString" value="INITIATIVE_DICE_D10"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="a0f91e91-2f9e-4f88-b519-cf24e69e01df"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D10"/>
+                </node>
+                <node id="RulesetModifierOption">
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeeinitiati12" version="4"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geeinitiati12" version="2"/>
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Name" type="LSString" value="INITIATIVE_DICE_D12"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="a9df7be6-3629-45b3-b88f-15b669ad84e1"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D12"/>
+                </node>
+                <node id="RulesetModifierOption">
+                    <attribute id="Description" type="TranslatedString" handle="hafff5523g8555559c3g98fcgeeinitiati20" version="4"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="hafff5523g8555559c3g9801geeinitiati20" version="2"/>
+                    <attribute id="Modifier" type="guid" value="ab426e40-cfa7-48bc-80af-5c9d81dcec0b"/>
+                    <attribute id="Name" type="LSString" value="INITIATIVE_DICE_D20"/>
+                    <attribute id="ShowInCustom" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="eef8c0d0-6949-4ee1-815d-5786ee8924f3"/>
+                    <attribute id="Value" type="LSString" value="INITIATIVE_DICE_D20"/>
+                </node>
             </children>
         </node>
     </region>

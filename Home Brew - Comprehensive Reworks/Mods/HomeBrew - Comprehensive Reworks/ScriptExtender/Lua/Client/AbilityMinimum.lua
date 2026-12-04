@@ -1,3 +1,4 @@
+local HB_UILoc = Ext.Require("Shared/HB_UILocalization.lua")
 
 
 local REPORT = "HomeBrew/Diagnostics/HB_AbilityBase_Diagnostics.txt"
@@ -226,35 +227,44 @@ end
 local function Source(page, ui)
     local scope = (page == "CharacterCreation" or page == "CharacterCreation_c") and "Creation" or "Respec"
     local names = scope == "Creation" and { "CCCharacterDefinition" } or { "CCFullRespecDefinition", "CCRespecDefinition" }
-    local found, count, offsets = nil, 0, nil
+    local found, foundEntity = nil, nil
     local seen = {}
     for _, name in ipairs(names) do
         for _, entity in ipairs(Ext.Entity.GetAllEntitiesWithComponent(name)) do
             local component, matches = entity:GetComponent(name), true
             for index = 1, 6 do
-                if component.Definition.Abilities[index + 1] ~= ui.Rows[index].Base - 8 then matches = false end
+                if component.Definition.Abilities[index + 1] ~= ui.Rows[index].Base - 8 then
+                    matches = false
+                    break
+                end
             end
-            if matches and not seen[tostring(entity)] then
-                seen[tostring(entity)] = true
-                local netId = entity:GetNetId()
-                if type(netId) == "number" then
-                    local descriptor = { Source = netId, Scope = scope }
-                    local dummy = entity:GetComponent("ClientCCDummyDefinition")
-                    local preview, adjustments = DummySnapshot(dummy)
-                    descriptor.Preview = preview
-                    found, count, offsets = descriptor, count + 1, adjustments
+            if matches then
+                local identity = tostring(entity)
+                if not seen[identity] then
+                    seen[identity] = true
+                    local netId = entity:GetNetId()
+                    if type(netId) == "number" then
+                        -- A second eligible definition is ambiguous. Never
+                        -- inspect dummy stats or passives until uniqueness is proven.
+                        if found then return nil end
+                        found, foundEntity = { Source = netId, Scope = scope }, entity
+                    end
                 end
             end
         end
     end
-    if count == 1 then return found, offsets end
+    if found then
+        local preview, offsets = DummySnapshot(foundEntity:GetComponent("ClientCCDummyDefinition"))
+        found.Preview = preview
+        return found, offsets
+    end
     return nil
 end
 
 local function Send(key, state, kind, index, value)
     local source = kind == "Close" and state.lastSource or state.source
     if not source then
-        state.status = "The active character definition could not be resolved. No passive was applied."
+        state.status = HB_UILoc("The active character definition could not be resolved. No passive was applied.")
         Log(state.status); return
     end
     request = request + 1
@@ -263,10 +273,10 @@ local function Send(key, state, kind, index, value)
     requests[request], state.request, state.sentAt = key, request, Ext.Timer.MonotonicTime()
     state.timeoutNotified = nil
     for ticket in pairs(requests) do if ticket < request - 100 then requests[ticket] = nil end end
-    state.status = "Waiting for the server..."
+    state.status = HB_UILoc("Waiting for the server...")
     Log("CLIENT PASSIVE " .. Ext.Json.Stringify(message))
     local ok, error = pcall(channel.SendToServer, channel, message)
-    if not ok then state.status = "Passive backend unavailable: " .. tostring(error); Log(state.status) end
+    if not ok then state.status = HB_UILoc("Passive backend unavailable: ") .. tostring(error); Log(state.status) end
     return ok
 end
 
@@ -718,7 +728,7 @@ local function Update(now)
             ProfilePart('names', nameStarted)
             if state.lastSource then sources[state.lastSource.Source] = true end
             if state.sentAt and not state.reply and now - state.sentAt > 3000 then
-                state.status = "No server reply. Check Server/_Init.lua and HB_AbilityBase_ServerPassives.txt."
+                state.status = HB_UILoc("No server reply. Check Server/_Init.lua and HB_AbilityBase_ServerPassives.txt.")
             end
             -- Derived previews traverse the native character's stats and
             -- visual tree. Recompute immediately whenever an input, choice,
@@ -1097,7 +1107,10 @@ local lastSafetyAuditAt, wasMenuOpen = -1, false
 local inputDrivenAvailable = false
 
 local function OnNativeInput(now)
-    if not inputDrivenAvailable then return end
+    -- Only schedule input follow-ups for the actual allocator. The shared
+    -- snapshot fails open before its first sample; a newly opened menu
+    -- independently forces an immediate initial update in Tick below.
+    if not inputDrivenAvailable or not MenuScope.MaybeOpen('Ability') then return end
     if type(now) ~= 'number' then now = Ext.Timer.MonotonicTime() end
     -- No native UI work here. Leave the event time open during key-repeat or
     -- rapid presses, but never keep postponing the first pending refresh.
@@ -1132,7 +1145,8 @@ if Ext.Timer and Ext.Timer.MonotonicTime then
     -- Axis changes can navigate gamepad menus, but are high frequency. Only
     -- meaningful stick/trigger motion is sampled, never every SDL axis frame.
     local axis = InstallInputHook('ControllerAxisInput', function(e)
-        if type(e.Value) == 'number' and math.abs(e.Value) >= 0.60 then
+        if inputDrivenAvailable and MenuScope.MaybeOpen('Ability')
+            and type(e.Value) == 'number' and math.abs(e.Value) >= 0.60 then
             local now = Ext.Timer.MonotonicTime()
             if now - lastInputEventAt >= 175 then OnNativeInput(now) end
         end
@@ -1166,15 +1180,16 @@ Ext.Events.Tick:Subscribe(function()
         local ok, result = pcall(Ext.IO.SaveFile, REPORT, table.concat(reports, "\n") .. "\n")
         if not ok or result == false then Ext.Utils.Print("[HB Ability Base] Could not save client report.") end
     end
-    if not MenuScope.MaybeOpen('Character') then
+    if not MenuScope.MaybeOpen('Ability') then
         wasMenuOpen = false
         lastSection = 'unknown'
         tooltipRefreshFollowupAt = nil
         lastInputPulse, nextIntegrityAt = nil, -1
         lastSafetyAuditAt = -1
         activationWarmupUntil = -1
-        -- Do not drop the input signal; an input can be the one that opened
-        -- the menu just before MenuScope's shallow snapshot becomes visible.
+        -- Keep already queued input follow-ups across short transitions.
+        -- Reentry also forces an initial update even if the opening input
+        -- occurred before the shared snapshot first saw the menu.
         return
     end
     local now = Ext.Timer.MonotonicTime()
@@ -1203,7 +1218,7 @@ Ext.Events.Tick:Subscribe(function()
     local ok, why = pcall(Ext.UI.Defer, function()
         queued = false
         local safe, err = pcall(function()
-            if not MenuScope.IsOpen('Character') then
+            if not MenuScope.IsOpen('Ability') then
                 lastSection = 'unknown'
                 wasMenuOpen = false
                 return

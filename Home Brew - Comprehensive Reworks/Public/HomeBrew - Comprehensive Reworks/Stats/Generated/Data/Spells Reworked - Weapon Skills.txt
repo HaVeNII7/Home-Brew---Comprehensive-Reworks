@@ -742,6 +742,7 @@ data "CastSound" "Action_Cast_Gen_PolearmMasterBonusAttack"
 data "PreviewCursor" "Melee"
 data "CastTextEvent" "Cast"
 data "CycleConditions" "Enemy() and not Dead()"
+data "UseCosts" "BonusActionPoint:1"
 data "SpellAnimation" "e4c33fe4-af36-47b7-9f61-51f2f6924210,,;9a52d1ad-09df-473a-bb0c-039b234a37af,5b75ce41-11c8-47ba-aae1-ff664b1f7096,3056d5e2-ff67-4806-958e-23ee1284fc8c;962fa683-1f5e-46c0-8323-596af00d2954,7a6d2859-3050-4393-b445-3e757856f283,3056d5e2-ff67-4806-958e-23ee1284fc8c;ea68cfbb-960e-409f-a967-fdc27ba36378,8fcf26ea-ff00-449e-806e-6e80fba3eafe,38b610f3-6423-41de-855f-c7914279d2fc;6574bfb9-d601-4760-bd53-867747514006,,;66cf0be9-de93-4821-a755-32fdda2743e8,557df80f-8fcc-4a05-a247-7d7c8b5f9923,0810c910-0d90-4036-960f-24957976edb5;a28c0e11-6dc4-4f40-8e58-14e0d7ae4172,,;,,;,,"
 data "VerbalIntent" "Damage"
 data "WeaponTypes" "Melee"
@@ -751,14 +752,7 @@ data "SpellAnimationIntentType" "Aggressive"
 data "CastEffect" "9a209fc9-6479-4792-9470-f7d88ce93277"
 data "SpellSoundMagnitude" "None"
 data "Sheathing" "Melee"
-data "RequirementConditions" "PlayableRace(context.Source) and not HasStatus('POLEARMMASTER_COOLDOWN')"
-data "Cooldown" "OncePerTurn"
-
-new entry "POLEARMMASTER_COOLDOWN"
-type "StatusData"
-data "StatusType" "BOOST"
-data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
-data "TickType" "EndTurn"
+data "RequirementConditions" "PlayableRace(context.Source)"
 
 <!--POMMEL STRIKE-->
 
@@ -833,7 +827,7 @@ data "DescriptionParams" "DealDamage(max(1,StrengthModifier), MainMeleeWeaponDam
 data "Icon" "statIcons_FullSwing"
 data "StackId" "FULLSWING"
 data "TickType" "EndTurn"
-data "Boosts" "IF(Enemy()):CharacterWeaponDamage(StrengthModifier)"
+data "Boosts" "IF(MeleeCheck() and not Ally() and not HasStatus('MULTIHIT_BLOCKER',context.Target,context.Source) and AbilityGreaterThan('Strength',9, context.Source)):DamageBonus(StrengthModifier)"
 data "StatusEffect" "321a8da6-6f2c-4798-bf0d-34c5562458c8"
 
 <!--RUSH ATTACK-->

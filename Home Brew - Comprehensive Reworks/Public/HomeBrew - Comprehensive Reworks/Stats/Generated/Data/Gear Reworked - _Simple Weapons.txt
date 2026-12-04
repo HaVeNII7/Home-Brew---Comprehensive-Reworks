@@ -17,6 +17,7 @@ data "PersonalStatusImmunities" "SILENCED;SG_Condition;BLEEDING;BURNING"
 data "InventoryTab" "Equipment"
 data "ItemColor" "DefaultGray"
 data "Weapon Group" "SimpleMeleeWeapon"
+data "ComboCategory" "HB_TransmogWeapon"
 
 new entry "WPN_Club"
 type "Weapon"

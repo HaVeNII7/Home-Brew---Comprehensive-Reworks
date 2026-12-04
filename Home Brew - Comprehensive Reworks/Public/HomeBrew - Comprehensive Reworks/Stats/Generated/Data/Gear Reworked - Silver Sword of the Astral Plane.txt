@@ -16,10 +16,11 @@ new entry "MAG_Legendary_PsionicWeapon_Passive"
 type "PassiveData"
 data "Icon" "PassiveFeature_Generic_Tactical"
 using "MAG_Githborn_Mindcrusher_Greatsword_Passive"
+data "DisplayName" "h2a28ef2dg499cg49e8gb971g69f4f1327279;2"
+data "Description" "h96c6417dg449cg4fb9g9878gba97850c14f0;2"
 data "DescriptionParams" "DealDamage(1d8,Psychic)"
 data "Icon" "PassiveFeature_Generic_Tactical"
-data "TooltipConditionalDamage" "DealDamage(1d8,Psychic)"
-data "Boosts" "IF(IsMeleeAttack() and Enemy() and not IsOffHandAttack()):CharacterWeaponDamage(1d8, Psychic)"
+data "Boosts" "IF(IsMeleeWeaponAttack() and not Ally() and not HasStatus('MULTIHIT_BLOCKER',context.Target,context.Source)):DamageBonus(1d8, Psychic)"
 
 <!--ITEM VARIANT - FEAT REWORK-->
 

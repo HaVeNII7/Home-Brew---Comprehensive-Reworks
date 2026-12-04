@@ -132,7 +132,7 @@
                 </node>
                 <node id="Feat">
                     <attribute id="Name" type="FixedString" value="DualWielder"/>
-                    <attribute id="PassivesAdded" type="LSString" value="DualWielder;DualWielder_Resource;DualWielder_Attacks;DualWielder_Attacks_Fixer;DualWielder_Attacked_Fixer;DualWielder_StrengthBonus"/>
+                    <attribute id="PassivesAdded" type="LSString" value="DualWielder;DualWielder_Actual"/>
                     <attribute id="UUID" type="guid" value="0a3b07bf-a806-4c77-9c8f-6e7c0965f9dd"/>
                 </node>
                 <node id="Feat">
@@ -192,7 +192,7 @@
                 </node>
                 <node id="Feat">
                     <attribute id="Name" type="FixedString" value="Multifaceted"/>
-					<attribute id="Selectors" type="LSString" value="SelectPassives(4607f9c7-335c-443f-b075-a3f068c20a0d,1,Archetypes);SelectPassives(15eff335-46df-4268-9eea-aabcb6c13025,1,Traits);SelectSkills(f974ebd6-3725-4b90-bb5c-2b647d41615d,4)" />
+                    <attribute id="PassivesAdded" type="LSString" value="Multifaceted"/>
                     <attribute id="UUID" type="guid" value="be0889d2-f9aa-472d-b942-592bff0f1ef3"/>
                 </node>
                 <node id="Feat">
@@ -603,7 +603,7 @@
                 </node>
 				<node id="Feat">
                     <attribute id="Name" type="FixedString" value="RangerGloomstalker"/>
-                    <attribute id="PassivesAdded" type="LSString" value="GloomstalkersInitiative;GloomstalkersInitiative_Autocrit;GloomstalkersDeceit"/>
+                    <attribute id="PassivesAdded" type="LSString" value="GloomstalkersInitiative;GloomstalkersInitiative_Autocrit;KillersAlacrity"/>
                     <attribute id="Requirements" type="LSString" value="FeatRequirementProficiency(&apos;HB_Ranger&apos;)"/>
                     <attribute id="UUID" type="guid" value="07e4218c-fe07-473a-914a-6e53c4e911a0"/>
                 </node>

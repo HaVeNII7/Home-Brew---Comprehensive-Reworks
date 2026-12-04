@@ -138,6 +138,9 @@
 	<content contentuid="h08483368gb91ag51e8g0077gd5034a2c55hb" version="1">Affected creature can cast a weakened version of &lt;LSTag Type="Spell" Tooltip="Zone_Gilgamesh_Recast_5"&gt;Gilgamesh&lt;/LSTag&gt; as a free action.</content>
 	<content contentuid="h08483368gb91ag51e8g0077gd5034a2c56hb" version="1">Affected creature can cast a weakened version of &lt;LSTag Type="Spell" Tooltip="Zone_Gilgamesh_Recast_6"&gt;Gilgamesh&lt;/LSTag&gt; as a free action.</content>
 
+	<content contentuid="h1a4be4a4gd7e8g072dg746dgfb585d71ba36" version="2">Psionic Assault</content>
+	<content contentuid="h7ae929e0g5779gd321g85e3ga2cad18bef53" version="1">Conjure a psionic weapon and relentlessly assault a target.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Paladins&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
+
 	<content contentuid="ha10a9eddg05ddg85dagbdfbg580e435485hb" version="2">Psionic Lockdown</content>
 	<content contentuid="h46f14972g55a7gccf5g8c53gfa25a40efchb" version="1">Grant a creature &lt;LSTag Type='Status' Tooltip='LOCKDOWN_CONDITION'&gt;Lockdown Immunity&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Fighters&lt;br&gt;Rogues&lt;br&gt;Warlocks&lt;br&gt;Wizards</content>
 

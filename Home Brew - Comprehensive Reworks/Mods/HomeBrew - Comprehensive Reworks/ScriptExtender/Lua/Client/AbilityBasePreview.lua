@@ -350,6 +350,20 @@ function Preview.Update(widget, native, key, state, rows, base, read, walk, obse
         end
     end
     local targets, visited, schemas, identities, count = {}, {}, {}, {}, 0
+    -- Property definitions belong to a native type, not to individual VM
+    -- instances. Reuse the sorted names only inside this deferred update;
+    -- do not retain native metadata or widget references between frames.
+    local propertyLists = {}
+    local function ModelProperties(object)
+        local kind = ObjectType(object)
+        if not kind then return Properties(object) end
+        local fields = propertyLists[kind]
+        if not fields then
+            fields = Properties(object)
+            propertyLists[kind] = fields
+        end
+        return fields
+    end
     local hpDelta
     local function AddHealth(object)
         if hpDelta == nil then return end
@@ -404,7 +418,7 @@ function Preview.Update(widget, native, key, state, rows, base, read, walk, obse
         end
         observe("derived-schema:" .. key .. ":" .. kind,
             "Derived preview model: " .. path .. "; type=" .. kind
-            .. "; fields=" .. table.concat(Properties(object), ",") .. "; values=" .. table.concat(values, ","))
+            .. "; fields=" .. table.concat(ModelProperties(object), ",") .. "; values=" .. table.concat(values, ","))
     end
     local Inspect
     local function InspectModel(object, path, role, index, depth)
@@ -457,7 +471,7 @@ function Preview.Update(widget, native, key, state, rows, base, read, walk, obse
             end
         end
         Schema(object, path)
-        for _, field in ipairs(Properties(object)) do
+        for _, field in ipairs(ModelProperties(object)) do
             local normalized = field:lower():gsub("_", "")
             local child = read(object, field)
             local nextRole, nextIndex = nil, role ~= "health" and index or nil

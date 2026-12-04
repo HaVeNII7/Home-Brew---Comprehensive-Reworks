@@ -42,7 +42,7 @@
 					</node>
                 <node id="TooltipExtraTexts">
                     <attribute id="Text" type="TranslatedString" handle="h53277800gd3a4g4984gbff6g0af5dd211245" version="2"/>
-                    <attribute id="UUID" type="guid" value="bcea19d2-1e37-4422-a040-b49432aff6s9"/>
+                    <attribute id="UUID" type="guid" value="bcea19d2-1e37-4422-a040-b49432aff659"/>
 					</node>
                 <node id="TooltipExtraTexts">
                     <attribute id="Text" type="TranslatedString" handle="hdbfe63deg1c7bg4cd2gac35gdf66a45f2d85" version="2"/>
@@ -74,7 +74,7 @@
 					</node>
                 <node id="TooltipExtraTexts">
                     <attribute id="Text" type="TranslatedString" handle="he3cc38b0g238bg416dg8f89gd44c25e6asd8" version="2"/>
-                    <attribute id="UUID" type="guid" value="ce77f6181-f8c7-417c-b598-62ab42c500f3"/>
+                    <attribute id="UUID" type="guid" value="ce77f618-f8c7-417c-b598-62ab42c500f3"/>
 					</node>
                 <node id="TooltipExtraTexts">
                     <attribute id="Text" type="TranslatedString" handle="he3cc38b0g238bg416dg86s45d6f4s64d485d" version="2"/>

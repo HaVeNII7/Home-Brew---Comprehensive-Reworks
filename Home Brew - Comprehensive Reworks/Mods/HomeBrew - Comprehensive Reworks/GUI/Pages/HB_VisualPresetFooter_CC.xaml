@@ -8,12 +8,12 @@
                 <StackPanel x:Name="HB_PresetFooter" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,250"
                     Visibility="{Binding HB_Visible, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
                     IsEnabled="{Binding HB_FooterEnabled, FallbackValue=True}">
-                    <ls:LSButton Content="Change Equipment" Command="{Binding HB_Gear_Show}"
+                    <ls:LSButton Content="{Binding Source='h055fe476gd9f4g56ddg9168g78dff2495d19', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Gear_Show}"
                         Visibility="{Binding HB_Gear_Visible, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
                         Style="{StaticResource BrownButtonStyle}" MinWidth="440" MinHeight="76" HorizontalAlignment="Center" Margin="0,0,0,14"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <ls:LSButton Content="Save Appearance" Command="{Binding HB_OpenSave}" Style="{StaticResource BrownButtonStyle}" MinWidth="370" MinHeight="82" Margin="2,0"/>
-                        <ls:LSButton Content="Load Appearance" Command="{Binding HB_OpenLoad}" Style="{StaticResource BrownButtonStyle}" MinWidth="370" MinHeight="82" Margin="2,0"/>
+                        <ls:LSButton Content="{Binding Source='h770bb40cg8fa0g52dcga567g5188f0333d06', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_OpenSave}" Style="{StaticResource BrownButtonStyle}" MinWidth="370" MinHeight="82" Margin="2,0"/>
+                        <ls:LSButton Content="{Binding Source='h7362622egd1e7g53c5ga2ddge4d404840798', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_OpenLoad}" Style="{StaticResource BrownButtonStyle}" MinWidth="370" MinHeight="82" Margin="2,0"/>
                     </StackPanel>
 
                 </StackPanel>

@@ -1,3 +1,4 @@
+Ext.Require("Shared/ExperienceRequirements.lua")
 PRPrint(0, "Partial Respec (client) loaded")
 Ext.Require("Client/MenuScope.lua").Start()
 Ext.Require("Client/PartialRespecUI.lua")

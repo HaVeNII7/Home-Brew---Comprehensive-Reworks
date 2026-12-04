@@ -151,7 +151,7 @@ local function PreparedKey(id)
     return table.concat({proto,tostring(id.SourceType or ""),Id(id.ProgressionSource),Id(id.Source)},"|")
 end
 local function SourcesForLevel(saved,startAt,stopAt)
-    local result={Direct={},Passives={}}
+    local result={Direct={},Passives={},PassiveOwners={},UnlockCache={}}
     local buckets=saved.progressions.buckets
     for i=startAt,stopAt do
         local bucket=buckets[i]
@@ -163,7 +163,18 @@ local function SourcesForLevel(saved,startAt,stopAt)
             end
             for _,passive in ipairs(entry.passives and entry.passives.AddPassives or {}) do
                 local s=tostring(passive or "")
-                if s~="" then result.Passives[s]=true end
+                if s~="" then
+                    result.Passives[s]=true
+                    local meta=entry.meta
+                    if type(meta)=="table" then
+                        local kind=tostring(meta.SpellSourceType or "")
+                        local owner=Id(meta.Source)
+                        if owner~=EMPTY and (kind=="ProgressionClass" or kind=="ProgressionSubClass") then
+                            result.PassiveOwners[s]=result.PassiveOwners[s] or {}
+                            result.PassiveOwners[s][kind.."|"..owner]=true
+                        end
+                    end
+                end
             end
         end
         -- The CC selection records are a second exact spell ownership source.
@@ -176,18 +187,6 @@ local function SourcesForLevel(saved,startAt,stopAt)
         end
     end
     return result
-end
-local function Recognized(prototype,inventory)
-    if inventory.Direct[prototype] then return true end
-    for stem in pairs(inventory.Direct) do
-        if prototype:sub(1,#stem+1)==stem.."_" then return true end
-    end
-    -- The engine exposes a different SourceType for unlocked passive spells,
-    -- but class-owned actions are conventionally named Target_PASSIVE etc.
-    -- Require an EXACT passive name after the spell-kind prefix; do not use
-    -- fuzzy substring matching (it would import stale level-one actions).
-    local suffix=prototype:match("^[%w]+_(.+)$")
-    return suffix~=nil and inventory.Passives[suffix]==true
 end
 -- A deliberately narrow set of pre-existing high-level actions whose
 -- progression sources are verified in the captured HB Fighter history.
@@ -660,6 +659,41 @@ local function PassiveUnlocks(definition,prototype)
         end
     end
     return matches==1
+end
+local function Recognized(prototype,inventory,sid)
+    if inventory.Direct[prototype] then return true end
+    for stem in pairs(inventory.Direct) do
+        if prototype:sub(1,#stem+1)==stem.."_" then return true end
+    end
+    -- The engine exposes a different SourceType for unlocked passive spells,
+    -- but class-owned actions are conventionally named Target_PASSIVE etc.
+    -- Require an EXACT passive name after the spell-kind prefix; do not use
+    -- fuzzy substring matching (it would import stale level-one actions).
+    local suffix=prototype:match("^[%w]+_(.+)$")
+    if suffix~=nil and inventory.Passives[suffix]==true then return true end
+    -- Automatic progression passives can grant differently named actions
+    -- (e.g. Bifrost_Rage -> Shout_Rage_Bifrost). Verify the installed
+    -- UnlockSpell boost and recorded class/subclass owner, not a name guess.
+    if type(sid)~="table" or Id(sid.Source)~=EMPTY then return false end
+    local kind=tostring(sid.SourceType or "")
+    local owner=Id(sid.ProgressionSource)
+    if owner==EMPTY or (kind~="ProgressionClass" and kind~="ProgressionSubClass") then
+        return false
+    end
+    local ownerKey=kind.."|"..owner
+    local matches=0
+    for passive,owners in pairs(inventory.PassiveOwners) do
+        if owners[ownerKey] then
+            local cacheKey=passive.."|"..prototype
+            local unlock=inventory.UnlockCache[cacheKey]
+            if unlock==nil then
+                unlock=PassiveUnlocks({PassivesAdded={passive}},prototype)
+                inventory.UnlockCache[cacheKey]=unlock
+            end
+            if unlock then matches=matches+1 end
+        end
+    end
+    return matches==1,matches>1
 end
 -- A feat may unlock executable descendants of a *selected* passive or of an
 -- installed automatic feat passive, without ever recording those child spells
@@ -1983,6 +2017,75 @@ local function VerifiedDisplacedPresetActions(original,edited)
     return result
 end
 
+-- Racial fixed passives are static progression grants, not serialized
+-- selector grants. Let progression replay recreate their UnlockSpell effects.
+local function RacePassiveInventory(snapshot,owner)
+    local buckets=snapshot and snapshot.progressions and snapshot.progressions.buckets
+    if not Dense(buckets) or not Ext or not Ext.StaticData or not Ext.StaticData.Get then return nil end
+    local active,history={},{}
+    local function ReadNames(value)
+        local out={}
+        if value==nil then return out end
+        if type(value)=="string" then
+            for name in value:gmatch("[^;]+") do out[#out+1]=name:match("^%s*(.-)%s*$") end
+        elseif type(value)=="table" or type(value)=="userdata" then
+            for _,name in ipairs(value) do
+                if type(name)~="string" then error("Unsupported racial passive") end
+                out[#out+1]=name
+            end
+        else error("Unsupported racial passive list") end
+        return out
+    end
+    local ok=pcall(function()
+        for level,bucket in ipairs(buckets) do
+            local count=0
+            for _,entry in ipairs(bucket) do
+                local meta=entry.meta
+                if meta and tostring(meta.SpellSourceType)=="ProgressionRace" and Id(meta.Source)==owner then
+                    count=count+1
+                    local uuid=Id(meta.Progression)
+                    if uuid==EMPTY or tonumber(meta.Level)~=level or count~=1 then error("Ambiguous racial history") end
+                    local def=Ext.StaticData.Get(uuid,"Progression")
+                    if not def then error("Missing racial progression") end
+                    local adds=ReadNames(def.PassivesAdded)
+                    local removes=ReadNames(def.PassivesRemoved)
+                    for _,name in ipairs(removes) do active[name]=nil end
+                    for _,name in ipairs(adds) do if name~="" then active[name]=true end end
+                    history[level]=uuid
+                end
+            end
+        end
+    end)
+    if not ok or not history[1] then return nil end
+    return active,history
+end
+local function RacePassiveOwner(snapshot,sid)
+    if not sid or tostring(sid.SourceType)~="ProgressionRace" or Id(sid.Source)~=EMPTY then return nil end
+    local owner=Id(sid.ProgressionSource)
+    local proto=tostring(sid.Prototype or "")
+    if owner==EMPTY or proto=="" or tostring(sid.OriginatorPrototype or "")~=proto then return nil end
+    local active,history=RacePassiveInventory(snapshot,owner)
+    if not active then return nil end
+    local found=nil
+    for passive in pairs(active) do
+        if PassiveUnlocks({PassivesAdded={passive}},proto) then
+            if found then return nil end
+            found=passive
+        end
+    end
+    return found,history
+end
+local function RetainedRacePassiveAction(original,saved,native,sid)
+    local before,oldHistory=RacePassiveOwner(original,sid)
+    local after,newHistory=RacePassiveOwner(saved,sid)
+    if not before or before~=after then return false end
+    local _,firstHistory=RacePassiveInventory(native,Id(sid.ProgressionSource))
+    if not firstHistory or firstHistory[1]~=oldHistory[1] then return false end
+    for level,uuid in pairs(oldHistory) do if newHistory[level]~=uuid then return false end end
+    for level,uuid in pairs(newHistory) do if oldHistory[level]~=uuid then return false end end
+    return true
+end
+
 function Bridge.MergeSpellBook(saved,native,merged,original)
     local oldBook=saved.components.spellBook
     local firstBook=native.components.spellBook
@@ -2284,6 +2387,26 @@ function Bridge.MergeSpellBook(saved,native,merged,original)
     -- Keep stat-verified derived entries only while an exactly owned parent
     -- exists in the final restored book. A child of a REMOVED parent stays
     -- absent. Never treat these as independent selectable grants.
+    local retainedRaceActions,retiredNativeRaceActions={},{}
+    for _,row in ipairs(oldBook.Spells) do
+        local sid=SpellId(row)
+        if RetainedRacePassiveAction(original,saved,native,sid) then
+            retainedRaceActions[SpellKey(sid)]=true
+        end
+    end
+    for _,row in ipairs(firstBook.Spells) do
+        local sid=SpellId(row)
+        local passive=RacePassiveOwner(native,sid)
+        if passive then
+            local active=RacePassiveInventory(saved,Id(sid.ProgressionSource))
+            if active and not active[passive] and not RacePassiveOwner(saved,sid) then
+                retiredNativeRaceActions[SpellKey(sid)]=true
+                transientNativeAutoKeys[SpellKey(sid)]=true
+            end
+        end
+    end
+    merged.hbRetainedRaceActionKeys=retainedRaceActions
+    merged.hbRetiredNativeRaceActionKeys=retiredNativeRaceActions
     local derivedParentByKey,derivedKindByKey={},{}
     local ignoredNumberedKeys={}
     local originalSourceBook=(original and original.components
@@ -2294,7 +2417,9 @@ function Bridge.MergeSpellBook(saved,native,merged,original)
         local key=SpellKey(sid)
         if key then
             local proto=tostring(sid.Prototype or "")
-            if AutoNumberedCastVariant(saved,original,originalSourceBook,sid) then
+            if retainedRaceActions[key] then
+                -- Independently granted racial ranks are not upcasts.
+            elseif AutoNumberedCastVariant(saved,original,originalSourceBook,sid) then
                 ignoredNumberedKeys[key]=true
             elseif not RecordedIndependentSpell(saved,proto) then
                 local parent=VerifiedContainerChild(original or saved,oldBook.Spells,sid)
@@ -2321,7 +2446,8 @@ function Bridge.MergeSpellBook(saved,native,merged,original)
         if not key or seen[key] then return nil,"Native first-level SpellBook has unsupported duplicate IDs" end
         seen[key]=true;nativeKeys[key]=true
         local id=SpellId(row)
-        if AutoNumberedCastVariant(saved,original,originalSourceBook,id) then
+        if not retainedRaceActions[key] and not retiredNativeRaceActions[key]
+            and AutoNumberedCastVariant(saved,original,originalSourceBook,id) then
             ignoredNumberedKeys[key]=true
         end
     end
@@ -2354,6 +2480,8 @@ function Bridge.MergeSpellBook(saved,native,merged,original)
                 -- A portable preset replaced the original exact class spell
                 -- choice. Neither restore nor retain its old casting grant.
                 removed=removed+1
+            elseif retainedRaceActions[key] then
+                -- The unchanged racial passive is replayed by BG3; audit its exact grant.
             elseif retainedFeatActions[key] then
                 -- The original feat remains; BG3 will regrant its action or
                 -- directly selected feat spell. Audit requires the exact ID.
@@ -2367,8 +2495,11 @@ function Bridge.MergeSpellBook(saved,native,merged,original)
             local src=tostring(sid.SourceType or "")
             if src=="ProgressionClass" or src=="ProgressionSubClass" then
                 local proto=tostring(sid.Prototype or sid.OriginatorPrototype)
-                local isOne=Recognized(proto,one)
-                local isLater=Recognized(proto,later)
+                local isOne,ambiguousOne=Recognized(proto,one,sid)
+                local isLater,ambiguousLater=Recognized(proto,later,sid)
+                if ambiguousOne or ambiguousLater then
+                    return nil,"Unknown or overlapping spell ownership: "..proto
+                end
                 if isOne and not isLater then
                     -- Native BG3 already handled this old level-one grant.
                     removed=removed+1
@@ -2909,7 +3040,7 @@ end
 -- as a literal string in a staged snapshot and as an Extender enum userdata
 -- immediately after engine restoration. Compare these exact enum meanings,
 -- not their Lua storage types. Never normalize arbitrary userdata or fields.
-local AUDITED_UPGRADE_ORIGINS={Class=true,SubClass=true,Feat=true}
+local AUDITED_UPGRADE_ORIGINS={Class=true,SubClass=true,Feat=true,Race=true}
 local AUDITED_UPGRADE_ROWS={
     Passives=true,Spells=true,AbilityBonuses=true,
     Skills=true,SkillExpertise=true,
@@ -3130,6 +3261,12 @@ function Bridge.Audit(expected,current,target)
             end
         end
     end
+    for key in pairs(expected.hbRetainedRaceActionKeys or {}) do
+        if not keys[key] then return false,"Retained racial action not regranted by engine: "..key end
+    end
+    for key in pairs(expected.hbRetiredNativeRaceActionKeys or {}) do
+        if keys[key] then return false,"Obsolete racial action survived restoration: "..key end
+    end
     for key in pairs(expected.hbRetainedFeatActionKeys or {}) do
         if not keys[key] then return false,"Retained feat action not regranted by engine: "..key end
     end
@@ -3288,7 +3425,7 @@ function Bridge.PlanEngineOwnedSpellDiff(expected, observed, target, original)
     for _,row in ipairs(proposed.Spells) do
         local sid=SpellId(row);local key=SpellKey(sid)
         if not key or recorded[key] then return nil,"Repeated expected spell identity" end
-        if not KnownIgnoredNumbered(expected,sid) then recorded[key]=sid end
+        if not KnownIgnoredNumbered(expected,sid) and not (expected.hbRetiredNativeRaceActionKeys or {})[key] then recorded[key]=sid end
     end
     for _,row in ipairs(live.Spells) do
         local sid=SpellId(row);local key=SpellKey(sid)

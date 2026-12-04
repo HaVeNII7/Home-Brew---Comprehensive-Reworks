@@ -56,12 +56,15 @@
 	<content contentuid="hdb24b7c0g74dag4e54gb7a3gac62e6a68522" version="1">Arcane Trickery</content>
 	<content contentuid="h25b27b77g4bc8g4944g881bg9f10basdf558" version="1">&lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt; can trigger when casting &lt;LSTag Tooltip="Cantrip"&gt;Cantrips&lt;/LSTag&gt; and Spells. Additionally, casting Cantrips and Spells while &lt;LSTag Type="Spell" Tooltip="Shout_Hide"&gt;Hidden&lt;/LSTag&gt; will not break &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Stealth&lt;/LSTag&gt;.</content>
 	<content contentuid="hd8a8ad84g4f65g46fdgb04dg5b91dafss5f8" version="1">Arcane Sneak Attack</content>
-	<content contentuid="h23701712ge994g40bfga729g36dc38dss354" version="2">Deal an extra [1] to a creature you have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; against. If casting a &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; or Spell, Sneak Attack will instead deal Force damage, and Advantage is not required. You must be unarmed or wielding a &lt;LSTag Tooltip="Finesse"&gt;Finesse Weapon&lt;/LSTag&gt; in order to trigger Sneak Attack.</content>
+	<content contentuid="h23701712ge994g40bfga729g36dc38dss354" version="2">Deal an extra [1] to a creature you have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; against. If casting a &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; or Spell, Advantage is not required. You must be unarmed or wielding a &lt;LSTag Tooltip="Finesse"&gt;Finesse Weapon&lt;/LSTag&gt; in order to trigger Sneak Attack.</content>
 
 	<content contentuid="hae3fe1d9geac1g4c8bga1ceg4c711da0beba" version="1">Blessing of the Trickster</content>
 	<content contentuid="hdb24b7c0g74dag4e54gb7a3gac62ec5ca246" version="1">Grant yourself or another creature &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisibility&lt;/LSTag&gt;. For as long as you maintain &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt;, your target will become Invisible at the start of each of their turns while in combat. They may also become Invisible outside of combat if starting their turn while &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt;.</content>
 	<content contentuid="hbb9315bcgddeag441cga98age71e88bc04ad" version="2">Blessing of the Trickster</content>
 	<content contentuid="h25b27b77g4bc8g4944g881bg9f10bb390cee" version="1">Affected creature will become &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisibility&lt;/LSTag&gt; at the start of each turn while in combat. They may also become Invisible outside of combat if starting their turn while &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt;.</content>
+
+	<content contentuid="hdb24b7c0g74dag4e54gb7a3adsfd3ad512ff" version="1">Ethereal Caster</content>
+	<content contentuid="h25b27b77g4bc8g4944g881bg9f6a9da99898" version="1">Once per turn, casting a Spell while &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; will not consume a &lt;LSTag Tooltip="SpellSlot"&gt;Spell Slot&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hdb24b7c0g74dag4e54gb7a3gac6a6666a248" version="1">Trick of the Light</content>
 	<content contentuid="h25b27b77g4bc8g4944g881bg9f66699a8d21" version="1">&lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; made against you are rolled with &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt;. Upon being damaged, this effect is disabled for three turns.</content>
@@ -70,11 +73,8 @@
 	<content contentuid="hdb24b7c0g74dag4e54gb7a6a6996s668a248" version="1">Trickery Exposed</content>
 	<content contentuid="h25b27b77g4bc8g4944g881123aa3s3558d21" version="1">Affected creature cannot benefit from &lt;LSTag Type="Passive" Tooltip="TrickoftheLight"&gt;Trick of the Light&lt;/LSTag&gt;.</content>
 
-	<content contentuid="hdb24b7c0g74dag4e54gb7a3adsfd3ad512ff" version="1">Ethereal Caster</content>
-	<content contentuid="h25b27b77g4bc8g4944g881bg9f6a9da99898" version="1">Once per turn, casting a Spell while &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; will not consume a &lt;LSTag Tooltip="SpellSlot"&gt;Spell Slot&lt;/LSTag&gt;.</content>
-
 	<content contentuid="h3b2b5d8agc531g4cb9g98b4g63c0e5637811" version="1">Magical Ambush</content>
-	<content contentuid="hc724a06agbd46g40e5gbdb0gbf6721f146a5" version="1">Once per turn, you may teleport as a free action through the use of &lt;LSTag Type="Spell" Tooltip="Target_ArcaneAmbush"&gt;Arcane Ambush&lt;/LSTag&gt;.</content>
+	<content contentuid="hc724a06agbd46g40e5gbdb0gbf6721f146a5" version="1">Once per turn, you may teleport as a free action through the use of &lt;LSTag Type="Spell" Tooltip="Target_ArcaneAmbush"&gt;Arcane Ambush&lt;/LSTag&gt;. In addition, while &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all damage rolls.</content>
 	<content contentuid="h3b2b5d8agc531g4cb9g98b4g63c0e566a978" version="1">Arcane Ambush</content>
 	<content contentuid="hc724a06agbd46g40e5gbdb0gbf6721f6a978" version="2">Surrounded by arcane energy, you teleport to an unoccupied space you can see.</content>
 
@@ -88,7 +88,8 @@
 
 	<content contentuid="h653597fcg1942g4ce1gaefag1ecf2fa01d4b" version="1">Assassinate</content>
 	<content contentuid="h853b555ege835g49e1g9e27g74680e24aef5" version="4">You immediately restore your &lt;LSTag Type="ActionResource" Tooltip="ActionPoint"&gt;Action&lt;/LSTag&gt; and &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; at the beginning of combat and have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; when attacking targets who have not taken a turn yet.&lt;br&gt;&lt;br&gt;Outside of combat, while &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, any successful &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; you make deals an additonal 12 damage multiplied by your levels in Rogue. The type of damage dealt is the same as your main-hand melee weapon.&lt;br&gt;&lt;br&gt;Additionally, you gain the ability to &lt;LSTag Type="Spell" Tooltip="Target_Assassinate"&gt;Assassinate&lt;/LSTag&gt; a target of your choice, once per combat.</content>
-	<content contentuid="hc4558204g2c77g4b58gafb6g0b225255e6f8" version="1">Assassinate</content>
+	<content contentuid="hc4558204g2c77g4b58gafb6g0b225255e6f8" version="1">Assassinate (Melee)</content>
+	<content contentuid="hc4558204g2c77g4b58gafb6g0b225255e6f9" version="1">Assassinate (Ranged)</content>
 	<content contentuid="h098941ccgc4ecg49f2gb22agab6d9d6e8558" version="3">Once per combat, and while &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, deal significantly more damage to a target.</content>
 
 	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6b394a584" version="1">Assassin's Focus</content>
@@ -97,19 +98,16 @@
 	<content contentuid="h098941ccgc4ecg49f2gb22agabed0b066d45" version="3">Affected creature will gain an &lt;LSTag Type="ActionResource" Tooltip="AssassinsMark"&gt;Assassin's Mark&lt;/LSTag&gt; upon accruing three stacks of this condition.</content>
 	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6b3922d64" version="1">Assassination</content>
 	<content contentuid="h098941ccgc4ecg49f2gb22agabed0b0dd898" version="3">Affected creature may trigger &lt;LSTag Type="Status" Tooltip="Tooltip_Assassinate"&gt;Assassinate&lt;/LSTag&gt; when dealing damage with a weapon.</content>
-
-	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6b322d5f4" version="1">Assassin's Quarry</content>
-	<content contentuid="h098941ccgc4ecg49f2gb22agabed0bss6f45" version="3">Each turn while in combat, you have a 33% chance to gain an &lt;LSTag Type="ActionResource" Tooltip="AssassinsMark"&gt;Assassin's Mark&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Expend an Assassin's Mark to trigger &lt;LSTag Type="Status" Tooltip="Tooltip_Assassinate"&gt;Assassinate&lt;/LSTag&gt; on your next instance of damage. This effect can be toggled at any time.</content>
 	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6b3966d54" version="1">Assassin's Mark</content>
 	<content contentuid="h098941ccgc4ecg49f2gb22agabed0b0dd5f8" version="3">Used to trigger &lt;LSTag Type="Status" Tooltip="Tooltip_Assassinate"&gt;Assassinate&lt;/LSTag&gt; when dealing damage.</content>
 
 	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6b399a654" version="1">Marked for Blood</content>
-	<content contentuid="h098941ccgc4ecg49f2gb22agabed0b05a225" version="3">While &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, dealing damage to a target leaves it unable to be &lt;LSTag Type="Status" Tooltip="ALERTED"&gt;Alerted&lt;/LSTag&gt; until the end of your turn.</content>
+	<content contentuid="h098941ccgc4ecg49f2gb22agabed0b05a225" version="3">While &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, dealing damage to a target leaves it unable to be &lt;LSTag Type="Status" Tooltip="ALERTED"&gt;Alerted&lt;/LSTag&gt; until the end of your turn.&lt;br&gt;&lt;br&gt;In addition, once per turn, landing a killing blow will refresh the cooldown of your actions which may only be used once per combat.</content>
 	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6aa685654" version="1">Marked for Blood</content>
 	<content contentuid="h098941ccgc4ecg49f2gb22agabed99a84225" version="3">Affected creature is unable to be &lt;LSTag Type="Status" Tooltip="ALERTED"&gt;Alerted&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hc4558204g2c77g4b58ga69870ba6b394a584" version="1">Critical Shock</content>
-	<content contentuid="h098941ccgc4ecg49f2dfsd68abed0b093kff" version="3">All &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; outside of combat are considered to be &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;.</content>
+	<content contentuid="h098941ccgc4ecg49f2dfsd68abed0b093kff" version="3">All &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; outside of combat are considered to be &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;, and damage dealt outside of combat will always roll the maximum damage possible.</content>
 
 	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6b3948a22" version="1">Hidden Implement</content>
 	<content contentuid="h098941ccgc4ecg49f2gb22agabed0b06a977" version="3">While &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, you have a chance to &lt;LSTag Type="Status" Tooltip="PARALYZED"&gt;Paralyze&lt;/LSTag&gt; your target upon dealing damage in combat. If your target is not currently in combat, they are immediately Paralyzed.</content>
@@ -126,7 +124,7 @@
 	<content contentuid="c84f670f8f044d128fd7132cc2f848b70000a" version="1">Your weapons and unarmed damage may scale using your &lt;LSTag Tooltip="Dexterity"&gt;Dexterity&lt;/LSTag&gt;, rather than your &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt;. This can be toggled at any time.&lt;br&gt;&lt;br&gt;Additionally, while unarmed or dealing damage with a dagger in your main-hand, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.</content>
 	
 	<content contentuid="c84f670f8f044d128fd7132cc2f848b700002" version="1">Get Over Here</content>
-	<content contentuid="c84f670f8f044d128fd7132cc2f848b70000b" version="1">Gain the ability to throw a grappling hook, pulling a creature [1] closer to you and dealing damage equal to your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt; in the process. In addition, when making a melee based unarmed &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against a non-allied target, you deal an additional [2].</content>
+	<content contentuid="c84f670f8f044d128fd7132cc2f848b70000b" version="1">Gain the ability to throw a grappling hook, pulling a creature [1] closer to you and dealing damage equal to your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt; in the process. In addition, when while unarmed or dealing damage with a dagger in your main-hand to a non-allied target, you deal an additional [2].</content>
 	<content contentuid="c84f670f8f044d128fd7132cc2f848b7000z2" version="1">Get Over Here</content>
 	<content contentuid="c84f670f8f044d128fd7132cc2f848b7000zb" version="1">Throw a grapling hook and pull a creature [1] closer to you, dealing damage equal to your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt; in the process.</content>
 
@@ -177,7 +175,7 @@
 	<content contentuid="hf081aa54g2345s4e6f84s6e2f1e87f40005a" version="1">Overstimulate the toxin within your target, &lt;LSTag Type="Status" Tooltip="POISONED"&gt;Poisoning&lt;/LSTag&gt; them.&lt;br&gt;&lt;br&gt;Your target must have at least three stacks of &lt;LSTag Type="Status" Tooltip="TOXICITY"&gt;Cursed Toxicity&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hedbd9f3fgf4d8g4f16gb02we68f4s6500004" version="2">Poisonous Foothold</content>
-	<content contentuid="hf081aa54g2345s4e6f84s6e2f1e87f40000d" version="3">When dealing damage to a non-allied target, you deal additional Poison damage equal to your levels in Rogue. This bonus does not apply to damage dealt with an off-hand weapon.</content>
+	<content contentuid="hf081aa54g2345s4e6f84s6e2f1e87f40000d" version="3">When dealing damage to a non-allied target, you deal additional Poison damage equal to your levels in Rogue.</content>
 
 	<content contentuid="hedbd9f3fgf4d8g4f16gb02we68f4s6500003" version="1">Deepened Toxicity</content>
 	<content contentuid="hf081aa54g2345s4e6f84s6e2f1e87f40000c" version="1">Gain the ability to &lt;LSTag Type="Spell" Tooltip="Shout_DetonateToxicity"&gt;Detonate&lt;/LSTag&gt; five stacks of &lt;LSTag Type="Status" Tooltip="TOXICITY"&gt;Cursed Toxicity&lt;/LSTag&gt; at once in order to trigger one of three new effects.</content>
@@ -201,7 +199,7 @@
 	<content contentuid="hf081aa54g2345s4e6f84s6e2f1e87f40003e" version="1">Cause the toxins within your target to erupt as a poisonous cloud, instantly dealing Poison damage to them and all enemies within [1] of them equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by 12.&lt;br&gt;&lt;br&gt;Your target must have at least seven stacks of &lt;LSTag Type="Status" Tooltip="TOXICITY"&gt;Cursed Toxicity&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hedbd9f3fgf4d8g4f16gb02we68f4s6500006" version="2">Toxic Eruption</content>
-	<content contentuid="hf081aa54g2345s4e6f84s6e2f1e87f40000f" version="3">Upon &lt;LSTag Type="Spell" Tooltip="Shout_DetonateToxicity"&gt;Detonating&lt;/LSTag&gt; a toxin on your target, you now strip them of their &lt;LSTag Type="Status" Tooltip="LOCKDOWN_CONDITION_DESCRIPTION"&gt;Lockdown Immunity&lt;/LSTag&gt;.</content>
+	<content contentuid="hf081aa54g2345s4e6f84s6e2f1e87f40000f" version="3">&lt;LSTag Type="Spell" Tooltip="Shout_DetonateToxicity"&gt;Detonating&lt;/LSTag&gt; seven stacks of toxin will now strip a target of their &lt;LSTag Type="Status" Tooltip="LOCKDOWN_CONDITION_DESCRIPTION"&gt;Lockdown Immunity&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">MERCENARY</content>
 
@@ -258,7 +256,7 @@
 	<content contentuid="h853b555ege835g49e1g9e27g74680e28a744" version="4">Common Actions include &lt;LSTag Type="Spell" Tooltip="Shout_Dash"&gt;Dashing&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Shout_Disengage"&gt;Disengaging&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_Help"&gt;Helping&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Shout_Hide"&gt;Hiding&lt;/LSTag&gt;, making &lt;LSTag Type="Spell" Tooltip="Throw_ImprovisedWeapon"&gt;Improvised Attacks&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Throw_Throw"&gt;Throwing&lt;/LSTag&gt; objects or creatures, &lt;LSTag Type="Spell" Tooltip="Target_Dip"&gt;Dipping&lt;/LSTag&gt; weapons, &lt;LSTag Type="Spell" Tooltip="Projectile_Jump"&gt;Jumping&lt;/LSTag&gt; and &lt;LSTag Type="Spell" Tooltip="Target_Shove"&gt;Shoving&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hc45582046a987g4b58gafb6g0ba6b394a6a8" version="1">Escape Artist</content>
-	<content contentuid="h098941cc6a654g49f2gb22agabed0b02e844" version="3">Gain status immunity to all physical effects which would impede your &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; or sight. Upon &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or becoming &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, you create a small &lt;LSTag Type="Spell" Tooltip="Target_FogCloud"&gt;Fog Cloud&lt;/LSTag&gt; around yourself. This can be toggled at any time.</content>
+	<content contentuid="h098941cc6a654g49f2gb22agabed0b02e844" version="3">Gain status immunity to all physical effects which would impede your &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; or sight. Once per turn, upon &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or becoming &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, you create a small &lt;LSTag Type="Spell" Tooltip="Target_FogCloud"&gt;Fog Cloud&lt;/LSTag&gt; around yourself. This can be toggled at any time.</content>
 
 	<content contentuid="hc4558204g2c77g4b58gafb6g0ba6b394a6a8" version="1">Lucky Draw</content>
 	<content contentuid="h098941ccgc4ecg49f2gb22agabed0b02e844" version="3">When you roll a Critical Miss against an enemy, or when an enemy rolls a Critical Miss against you, all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; you make until ending your turn will be rolled as a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;.</content>
@@ -277,7 +275,7 @@
 	<content contentuid="dfd64ed09bb241db9f6107f73591ee26zzzzz" version="1">A single wound is all you require. What begins as a scratch soon festers into ruin as virulent corruption courses through your victim.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Damage</content>
 
 	<content contentuid="dfd64ed09bb241db9f6107f73591ee2600001" version="1">Virulent Edge</content>
-	<content contentuid="dfd64ed09bb241db9f6107f73591ee260000a" version="1">Your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt; deals Acid damage. In addition, when dealing damage to a non-allied target, you deal additional Acid damage equal to your levels in Rogue. This bonus does not apply to damage dealt with an off-hand weapon.</content>
+	<content contentuid="dfd64ed09bb241db9f6107f73591ee260000a" version="1">Your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt; deals Acid damage. In addition, when dealing damage to a non-allied target, you deal additional Acid damage equal to your levels in Rogue.</content>
 	<content contentuid="dfd64ed09bb241db9f6107f73591ee26000z1" version="1">Virulent Sneak Attack</content>
 	<content contentuid="dfd64ed09bb241db9f6107f73591ee26000za" version="2">Deal an extra [1] damage to a creature you have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; against. You must be unarmed or wielding a &lt;LSTag Tooltip="Finesse"&gt;Finesse Weapon&lt;/LSTag&gt; in order to trigger Sneak Attack.</content>
 
@@ -291,10 +289,10 @@
 	<content contentuid="dfd64ed09bb241db9f6107f73591ee260000d" version="1">Your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt; now deals damage to all enemies in a [1] radius.</content>
 
 	<content contentuid="dfd64ed09bb241db9f6107f73591ee2600005" version="1">Toxic Opportunity</content>
-	<content contentuid="dfd64ed09bb241db9f6107f73591ee260000e" version="1">When targeting a creature coated in &lt;LSTag Type="Status" Tooltip="ACID"&gt;Acid&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="CORRODED"&gt;Corrosion&lt;/LSTag&gt;, you make all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and Damage Rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
+	<content contentuid="dfd64ed09bb241db9f6107f73591ee260000e" version="1">When targeting a creature coated in &lt;LSTag Type="Status" Tooltip="ACID"&gt;Acid&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="CORRODED"&gt;Corrosion&lt;/LSTag&gt;, you make all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 
 	<content contentuid="dfd64ed09bb241db9f6107f73591ee2600006" version="1">Terminal Exposure</content>
-	<content contentuid="dfd64ed09bb241db9f6107f73591ee260000f" version="1">When dealing physical damage with your main-hand weapon to a non-allied target that is &lt;LSTag Type="Status" Tooltip="CORRODED"&gt;Corroded&lt;/LSTag&gt;, you deal additional damage equal to your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt;. Upon dealing this bonus damage, Corrosion is immediately removed from your target.</content>
+	<content contentuid="dfd64ed09bb241db9f6107f73591ee260000f" version="1">When dealing physical damage with a weapon to a non-allied target that is &lt;LSTag Type="Status" Tooltip="CORRODED"&gt;Corroded&lt;/LSTag&gt;, you deal additional damage equal to your &lt;LSTag Type="Spell" Tooltip="Target_SneakAttack"&gt;Sneak Attack&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">PASSIVES</content>
 
@@ -318,7 +316,7 @@
 	<content contentuid="d3e15e63749c4b62b8e7760cc7074120000ze" version="3">Affected creature may &lt;LSTag Type="Spell" Tooltip="Shout_Hide"&gt;Hide&lt;/LSTag&gt; once without expending any resources.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000006" version="1">Fast Hands</content>
-	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000f" version="3">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Dexterity"&gt;Dexterity&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt;.</content>
+	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000f" version="3">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Dexterity"&gt;Dexterity&lt;/LSTag&gt; based &lt;LSTag Tooltip="SkillCheck"&gt;Skill Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000007" version="1">Fatal Manoeuvre</content>
 	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000g" version="3">While &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, the number needed in order to roll a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; is reduced by one.</content>
@@ -337,15 +335,15 @@
 	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000i" version="3">You permanently benefit from the effects of &lt;LSTag Type="Status" Tooltip="FREEDOM_OF_MOVEMENT_ROGUE"&gt;Freedom of Movement&lt;/LSTag&gt;.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000010" version="1">Low Visibility</content>
-	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000j" version="3">While obscured in shadow, your &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt; increases by two.</content>
+	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000j" version="3">While obscured in shadow, your Dexterity increases by four.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000011" version="1">Manipulator</content>
-	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000k" version="3">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Deception"&gt;Deception&lt;/LSTag&gt; and &lt;LSTag Tooltip="Persuasion"&gt;Persuasion&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt;. In addition, each turn you have a 50% chance to recover one &lt;LSTag Type="ActionResource" Tooltip="LuckPoint"&gt;Luck Point&lt;/LSTag&gt;.</content>
+	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000k" version="3">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Deception"&gt;Deception&lt;/LSTag&gt; and &lt;LSTag Tooltip="Persuasion"&gt;Persuasion&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt;. In addition, each turn you recover one &lt;LSTag Type="ActionResource" Tooltip="LuckPoint"&gt;Luck Point&lt;/LSTag&gt;.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000012" version="1">Now You See Me</content>
-	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000l" version="3">When an enemy fails a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against you, you may spend your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; in order to make one against them in retaliation, &lt;LSTag Type="Status" Tooltip="BLINDED"&gt;Blinding&lt;/LSTag&gt; them for the rest of their turn in the process.</content>
+	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000l" version="3">When an enemy fails a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against you, you may spend your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; in order to make one against them in retaliation, &lt;LSTag Type="Status" Tooltip="BLINDED"&gt;Blinding&lt;/LSTag&gt; them for three turns in the process.</content>
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000z12" version="1">Now You Don't</content>
-	<content contentuid="d3e15e63749c4b62b8e7760cc7074120000zl" version="3">When an enemy fails a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against you, make one against them in retaliation, &lt;LSTag Type="Status" Tooltip="BLINDED"&gt;Blinding&lt;/LSTag&gt; them for the rest of their turn in the process.</content>
+	<content contentuid="d3e15e63749c4b62b8e7760cc7074120000zl" version="3">When an enemy fails a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against you, make one against them in retaliation, &lt;LSTag Type="Status" Tooltip="BLINDED"&gt;Blinding&lt;/LSTag&gt; them for three turns in the process.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000013" version="1">Quick Reflexes</content>
 	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000m" version="3">Gain an additional &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;. In addition, when making an &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt;, you inflict &lt;LSTag Type="Status" Tooltip="HAG_STILLBORN"&gt;Hemorrhaged&lt;/LSTag&gt; for three turns.</content>
@@ -354,7 +352,7 @@
 	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000n" version="3">Gain the ability to &lt;LSTag Type="Spell" Tooltip="Shout_Dash"&gt;Dash&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Shout_Disengage"&gt;Disengage&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Shout_Hide"&gt;Hide&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;. This effect can be toggled at any time.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000015" version="1">Sharp Eyes</content>
-	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000o" version="3">When making a &lt;LSTag Tooltip="Perception"&gt;Perception&lt;/LSTag&gt; or &lt;LSTag Tooltip="Insight"&gt;Insight&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Check&lt;/LSTag&gt;, you add a bonus of 20 to the result.</content>
+	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000o" version="3">When making a &lt;LSTag Tooltip="Perception"&gt;Perception&lt;/LSTag&gt; or &lt;LSTag Tooltip="Insight"&gt;Insight&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Check&lt;/LSTag&gt;, you add a bonus of 20 to the result. In addition, your &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt; increases by two.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000016" version="1">Spectre</content>
 	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000p" version="3">While &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, teleport up to [1]. Your ability to warp is not limited by line of sight.</content>
@@ -365,7 +363,7 @@
 	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000q" version="3">Upon damaging an enemy while &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Sneaking&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;, you afflict them with &lt;LSTag Type="Status" Tooltip="HUNTERS_MARK"&gt;Hunter's Mark&lt;/LSTag&gt; for three turns.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000018" version="1">Umbral Sight</content>
-	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000r" version="3">Gain the ability to see normally in darkness, both magical and non-magical, to a distance of [1].</content>
+	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000r" version="3">Gain the ability to see normally in darkness, both magical and non-magical, to a distance of [1]. In addition, starting your turn while obscured in shadow causes you to become &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; until the end of your turn.</content>
 
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412000019" version="1">Vanishing Act</content>
 	<content contentuid="d3e15e63749c4b62b8e7760cc70741200000s" version="3">When an enemy fails an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against you, you may spend your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; in order to become &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; until the end of your next turn.</content>

@@ -1,3 +1,4 @@
+local HB_UILoc = Ext.Require("Shared/HB_UILocalization.lua")
 local HB_GENERIC_FEATS, HB_GENERIC_OPTION_IDS -- cached source contract for historical selectors
 local PR = {}
 local BuildFiles=Ext.Require('Shared/PresetFiles.lua')
@@ -486,10 +487,9 @@ end
 
 ---@return ViewModel|nil
 local function CurrentVM()
-    for _, name in ipairs(CHOICE_WIDGET_NAMES) do
-        local widget = FindWidget(name)
-        if widget then return widget.DataContext end
-    end
+    -- Search both input modes in one traversal, retaining keyboard priority.
+    local widget = FindWidget(CHOICE_WIDGET_NAMES[1], CHOICE_WIDGET_NAMES[2])
+    if widget then return widget.DataContext end
     return nil
 end
 
@@ -508,7 +508,7 @@ local function CurrentToastVM()
 
     local newVM = Ext.UI.Instantiate("se::" .. TOAST_VM_TYPE)
     newVM.PR_ToastMarkup = ""
-    newVM.PR_ToastTitle = "Partial Respec Complete"
+    newVM.PR_ToastTitle = HB_UILoc("Partial Respec Complete")
     newVM.PR_ToastVisible = false
     widget.DataContext = newVM
     return newVM
@@ -742,13 +742,13 @@ local function BuildVM(character, maxLevel, levelSummaries)
     vm.PR_CanHistoricalRespec = (maxLevel>1)
     vm.PR_SelectedLevel = maxLevel
     vm.PR_EditorBusy = false
-    vm.PR_EditorStatus = "Selective Respec edits are validated before your build is restored."
+    vm.PR_EditorStatus = HB_UILoc("Selective Respec edits are validated before your build is restored.")
     local mode = "choose"
     vm.PR_BuildOpen=false
     vm.PR_BuildButtonsVisible=true
     vm.PR_BuildSaveMode=false;vm.PR_BuildLoadMode=false
     vm.PR_BuildName='';vm.PR_BuildSelectedIndex=-1
-    vm.PR_BuildTitle='Build Presets';vm.PR_BuildStatus=''
+    vm.PR_BuildTitle=HB_UILoc("Build Presets");vm.PR_BuildStatus=''
     vm.PR_BuildSaveLabel='Save';vm.PR_BuildCanSave=true
     vm.PR_BuildCanLoad=false;vm.PR_BuildCanDelete=false;vm.PR_BuildBusy=false
     local OpenNativeLevelEditor, CommitNativeLevelRespec
@@ -758,10 +758,6 @@ local function BuildVM(character, maxLevel, levelSummaries)
     local buildEntries={}
     local buildReplacePending=false
     local buildDeletePending=false
-    -- The Noesis Collection has no reliable atomic Reset. Append newly
-    -- discovered entries in the same order as buildEntries, so the ListBox
-    -- SelectedIndex and the backing filename always refer to the same row.
-    -- Called at menu creation and again on Load, including after a Save.
     -- Resolve the installed localization of saved class/subclass UUIDs.
     -- These names are display-only: compatibility and replay use the GUIDs.
     local presetClassNameCache={}
@@ -845,43 +841,67 @@ local function BuildVM(character, maxLevel, levelSummaries)
         if not preset then return false,tostring(why) end
         return BuildData.Compatible(preset,receiver)
     end
-    local buildRowsByFile={}
     local function RefreshBuildEntries(ownerVM)
         local files,why=BuildFiles.Discover(BUILD_DIR)
         if not files then
             NavigationLog('BUILD_PRESET_DISCOVERY_FAILED '..tostring(why)..' '..tostring(BuildFiles.LastDiscoveryReport()))
             return false,why
         end
-        local additions={}
+        local entries,seen={},{}
         for _,file in ipairs(files) do
-            if not buildRowsByFile[file:lower()] then
+            local key=file:lower()
+            if not seen[key] then
+                seen[key]=true
                 local entry=BuildFiles.Read(BUILD_DIR,file)
                 if type(entry)=='table' and entry.Kind=='HomeBrewBuild'
-                    and entry.Deleted~=true then
-                    local valid=BuildData.Validate(entry)
-                    if valid then additions[#additions+1]={Name=entry.Name,
-                        File=file,Level=entry.LevelCount,
-                        StartingClass={Class=entry.Levels[1].Class,
-                            SubClass=entry.Levels[1].SubClass}} end
+                    and entry.Deleted~=true and BuildData.Validate(entry) then
+                    entries[#entries+1]={Name=entry.Name,File=file,Level=entry.LevelCount,
+                        StartingClass={Class=entry.Levels[1].Class,SubClass=entry.Levels[1].SubClass}}
                 end
             end
         end
-        table.sort(additions,function(a,b)
+        table.sort(entries,function(a,b)
+            if a.Name:lower()==b.Name:lower() then return a.File:lower()<b.File:lower() end
             return a.Name:lower()<b.Name:lower()
         end)
-        for _,entry in ipairs(additions) do
-            buildEntries[#buildEntries+1]=entry
-            buildRowsByFile[entry.File:lower()]=true
+        ownerVM.PR_BuildSelectedIndex=-1
+        ownerVM.PR_BuildCanLoad=false;ownerVM.PR_BuildCanDelete=false
+        buildDeletePending=false
+        local rows=ownerVM.PR_BuildRows
+        -- Remove only the tail so either native index convention is safe.
+        -- Keep backing entries synchronized after each confirmed removal.
+        while #rows>0 do
+            local n=#rows
+            local attempts={function() rows:RemoveAt(n) end,
+                function() rows:RemoveAt(n-1) end,
+                function() table.remove(rows,n) end,
+                function() rows[n]=nil end}
+            for _,remove in ipairs(attempts) do
+                pcall(remove)
+                if #rows~=n then break end
+            end
+            if #rows~=n-1 then
+                return false,'Could not refresh preset rows. Reopen Respec.'
+            end
+            buildEntries[n]=nil
+        end
+        buildEntries={}
+        for _,entry in ipairs(entries) do
             local item=Ext.UI.Instantiate(BUILD_ROW_TYPE)
             item.Name=entry.Name
             item.Detail=PresetBuildDetail(entry)
-            ownerVM.PR_BuildRows[#ownerVM.PR_BuildRows+1]=item
+            rows[#rows+1]=item
+            buildEntries[#buildEntries+1]=entry
         end
+        ownerVM.PR_BuildSelectedIndex=-1
+        ownerVM.PR_BuildCanLoad=false;ownerVM.PR_BuildCanDelete=false
         NavigationLog('BUILD_PRESET_DISCOVERY '..tostring(BuildFiles.LastDiscoveryReport())
             ..' listed='..#buildEntries)
         return true
     end
-    RefreshBuildEntries(vm)
+    -- The Load panel discovers files on entry (and after deletion). Save
+    -- checks its exact destination independently; ordinary respec does not
+    -- need to enumerate, read, validate or instantiate any saved build rows.
     local function BuildLive()
         return CurrentVM()
     end
@@ -902,7 +922,7 @@ local function BuildVM(character, maxLevel, levelSummaries)
         active.PR_BuildCanDelete=false
         if mode=='Load' then
             if not discovered then active.PR_BuildStatus=tostring(why)
-            elseif #buildEntries==0 then active.PR_BuildStatus='No builds saved yet.' end
+            elseif #buildEntries==0 then active.PR_BuildStatus=HB_UILoc("No builds saved yet.") end
         end
         active.PR_ModeSelectVisible=false
         active.PR_BuildButtonsVisible=false
@@ -932,7 +952,7 @@ local function BuildVM(character, maxLevel, levelSummaries)
         end
         NavigationLog('BUILD_PRESET_SELECTED index='..tostring(selected)
             ..' compatible='..tostring(compatible)..' reason='..tostring(reason))
-        return compatible==true,reason
+        return compatible==true,reason,entry
     end
     PR.RefreshBuildSelection=function(active)
         return RefreshBuildSelection(active or BuildLive(),false)
@@ -965,28 +985,26 @@ local function BuildVM(character, maxLevel, levelSummaries)
         local existing=BuildFiles.FileFor(clean,'build')
         local exists=Ext.IO.LoadFile(BUILD_DIR..'/'..existing)~=nil
         if exists and not buildReplacePending then
-            buildReplacePending=true;active.PR_BuildSaveLabel='Replace'
-            active.PR_BuildStatus='A preset with this name already exists. Select Replace to overwrite it.'
+            buildReplacePending=true;active.PR_BuildSaveLabel=HB_UILoc("Replace")
+            active.PR_BuildStatus=HB_UILoc("A preset with this name already exists. Select Replace to overwrite it.")
             return
         end
         active.PR_BuildBusy=true;active.PR_BuildCanSave=false
-        active.PR_BuildStatus='Saving historical build…'
+        active.PR_BuildStatus=HB_UILoc("Saving historical build…")
         PartialRespecChannel:SendToServer({Character=character,
             BuildPresetOperation='Save',Name=clean,Replace=buildReplacePending})
     end)
     vm.PR_BuildLoad:SetHandler(function()
         local active=BuildLive()
         if not active or not active.PR_BuildLoadMode or active.PR_BuildBusy then return end
-        local compatible,reason=RefreshBuildSelection(active,false)
+        -- RefreshBuildSelection re-reads the selected JSON on this click and
+        -- Compatible validates it. Do not read/validate it a second time in
+        -- the same handler; the server still independently reads/preflights.
+        local compatible,reason,entry=RefreshBuildSelection(active,false)
         if not compatible then
             active.PR_BuildStatus=BuildLoadIncompatibilityText(reason)
             return
         end
-        local entry=buildEntries[(tonumber(active.PR_BuildSelectedIndex) or -1)+1]
-        local preset,why=BuildFiles.Read(BUILD_DIR,entry.File)
-        if not preset then active.PR_BuildStatus=tostring(why);return end
-        local valid,why=BuildData.Validate(preset)
-        if not valid then active.PR_BuildStatus=tostring(why);return end
         -- A build is applied only by the explicit Load button, never by
         -- selecting a row. Server preflights and assembles it BEFORE the
         -- native level-one Confirm is allowed to execute. Reuse the proven
@@ -1001,7 +1019,7 @@ local function BuildVM(character, maxLevel, levelSummaries)
         active.PR_BuildBusy=true
         active.PR_BuildCanLoad=false
         active.PR_BuildCanDelete=false
-        active.PR_BuildStatus='Validating and applying saved build…'
+        active.PR_BuildStatus=HB_UILoc("Validating and applying saved build…")
         NavigationLog('BUILD_PRESET_DIRECT_APPLY_REQUEST file='..tostring(entry.File)
             ..' id='..partialPendingRequestId)
         PartialRespecChannel:SendToServer({Character=character,
@@ -1012,20 +1030,22 @@ local function BuildVM(character, maxLevel, levelSummaries)
         local active=BuildLive()
         if not active or not active.PR_BuildLoadMode or active.PR_BuildBusy then return end
         local entry=buildEntries[(tonumber(active.PR_BuildSelectedIndex) or -1)+1]
-        if not entry then active.PR_BuildStatus='Select a saved build.';return end
-        if not buildDeletePending then
-            buildDeletePending=true
-            active.PR_BuildStatus='Select Delete again to hide '..entry.Name..'. The JSON file can also be deleted manually.'
+        if not entry then active.PR_BuildStatus=HB_UILoc("Select a saved build.");return end
+        if buildDeletePending~=entry.File then
+            buildDeletePending=entry.File
+            active.PR_BuildStatus=HB_UILoc("Select Delete again to hide [1]. The JSON file can also be deleted manually.", entry.Name)
             return
         end
         local path=BUILD_DIR..'/'..entry.File
         local previous=Ext.IO.LoadFile(path)
         if previous and Ext.IO.SaveFile(path..'.bak',previous)==false then
-            active.PR_BuildStatus='Could not preserve the saved build.';return
+            active.PR_BuildStatus=HB_UILoc("Could not preserve the saved build.");return
         end
         local ok,why=BuildFiles.Tombstone(BUILD_DIR,entry.File)
         if not ok then active.PR_BuildStatus=tostring(why);return end
-        active.PR_BuildStatus='Preset hidden. Reopen Respec to refresh the list.'
+        local refreshed,reason=RefreshBuildEntries(active)
+        active.PR_BuildStatus=refreshed and HB_UILoc("Preset hidden.")
+            or tostring(reason)
         active.PR_BuildCanDelete=false
         active.PR_BuildCanLoad=false
         buildDeletePending=false
@@ -1065,11 +1085,11 @@ local function BuildVM(character, maxLevel, levelSummaries)
         current.PR_EditorViewVisible = false
         current.PR_HasLevelSlider = (nextMode == "partial")
         if nextMode == "partial" then
-            current.PR_ModeTitle = "Partial Respec"
-            current.PR_ModeHelp = "Select the first level to rebuild. Your earlier levels are preserved."
+            current.PR_ModeTitle = HB_UILoc("Partial Respec")
+            current.PR_ModeHelp = HB_UILoc("Select the first level to rebuild. Your earlier levels are preserved.")
         else
-            current.PR_ModeTitle = "Respec"
-            current.PR_ModeHelp = "Choose how you want to rebuild your character."
+            current.PR_ModeTitle = HB_UILoc("Respec")
+            current.PR_ModeHelp = HB_UILoc("Choose how you want to rebuild your character.")
         end
         mode = nextMode
         return true
@@ -1106,7 +1126,7 @@ local function BuildVM(character, maxLevel, levelSummaries)
         local bridge = _G.HB_NativeLevelBridge
         if not bridge or not bridge.ShowPreview then
             SetMode("choose")
-            current.PR_ModeHelp = "The native Selective Respec screen is unavailable. Exit respec and retry; see HB_NativeLevelScreen_Diagnostics.txt."
+            current.PR_ModeHelp = HB_UILoc("The native Selective Respec screen is unavailable. Exit respec and retry; see HB_NativeLevelScreen_Diagnostics.txt.")
             NavigationLog("RESPEC_NATIVE_ENTRY_UNAVAILABLE; legacy editor suppressed")
             return
         end
@@ -1459,48 +1479,7 @@ local function BuildVM(character, maxLevel, levelSummaries)
                     return true,tostring(#after).."/2 Accord cantrips selected"
                 end
                 if type(row)=="table" and row.Kind=="HB_MultifacetedAdd" then
-                    if mode~="editor" then return false,"Selective Respec is not active." end
-                    local section=tostring(row.Section or "")
-                    local caps={Archetype=1,Trait=1,Skills=4}
-                    if not caps[section] then return false,"Unknown Multifaceted selector." end
-                    local feat,stage,n=nil,nil,0
-                    for _,candidate in ipairs(OtherAtLevel(levelSummaries,level)) do
-                        if candidate.Kind=="Feat" then
-                            n=n+1;feat=candidate
-                            stage=stagedOther[level] and stagedOther[level][OtherKey(candidate)]
-                        end
-                    end
-                    if n~=1 or not stage or stage.Kind~="Feat"
-                        or tostring(stage.To or "")~="be0889d2-f9aa-472d-b942-592bff0f1ef3"
-                        or tostring(stage.From or "")~=tostring(feat.From or "") then
-                        return false,"Stage Multifaceted as the replacement feat first."
-                    end
-                    local catalogs={
-                        Archetype={"AT_None","AT_ArcanePrecision","AT_ChaoticFortune","AT_CombatMastery","AT_ControlledAggro","AT_DeepenedResolve","AT_EmpoweredSummons","AT_FortifiedArmour","AT_ImposingWill","AT_IronBreaker","AT_IronFists","AT_MartialBalance","AT_MartialPrecision","AT_MeasuredArcana","AT_QuickReflexes","AT_ReactiveRetribution","AT_RestorativeTouch","AT_TemperedBody","AT_TemperedMind","AT_UncheckedForce","AT_WeaveBreaker"},
-                        Trait={"CT_None","CT_AdrenalineSurge","CT_BlindEmotions","CT_BloodyResults","CT_BorrowedTime","CT_BreatheDeep","CT_ConfidentlyIncorrect","CT_CriticalLoss","CT_Crybaby","CT_DelusionsintheDark","CT_Gambler","CT_GentleGiant","CT_GildedPilfer","CT_GlassCannon","CT_HandsofCalamity","CT_HastyReflexes","CT_Haymaker","CT_HealthyChills","CT_HeavyHanded","CT_Hyperfixation","CT_Ironbourne","CT_ImmovableBoulder","CT_Lefty","CT_LetMeSoloThem","CT_LoneWolf","CT_Narcoleptic","CT_NaturalMedium","CT_Overcharged","CT_OverlyDifficult","CT_Packing","CT_PlanarSkipping","CT_ReactiveLoss","CT_Reckless","CT_SlowRoller","CT_SplitFocus","CT_Stinky","CT_SunlightAversion","CT_Unhinged","CT_UnstableSource","CT_WaningImmortality","CT_Wretch"},
-                        Skills={"Athletics","Acrobatics","SleightOfHand","Stealth","Arcana","History","Investigation","Nature","Religion","AnimalHandling","Insight","Medicine","Perception","Survival","Deception","Intimidation","Performance","Persuasion"}
-                    }
-                    local picked=tostring(newChoice or "")
-                    local legal=false
-                    for _,allowed in ipairs(catalogs[section]) do if allowed==picked then legal=true;break end end
-                    if not legal then return false,"Multifaceted choice is outside its defined list." end
-                    local all=stage.MultifacetedChoices or {Archetype={},Trait={},Skills={}}
-                    local previous=all[section] or {}
-                    local nextPicks,found={},false
-                    for _,id in ipairs(previous) do
-                        if tostring(id)==picked then found=true else nextPicks[#nextPicks+1]=id end
-                    end
-                    if not found then
-                        if #nextPicks>=caps[section] then
-                            return false,"Uncheck an existing choice before choosing a replacement."
-                        end
-                        nextPicks[#nextPicks+1]=picked
-                    end
-                    all[section]=nextPicks
-                    stage.MultifacetedChoices=all
-                    NavigationLog("MULTIFACETED_ADD_SELECTION level="..level
-                        .." section="..section.." ids="..table.concat(nextPicks,","))
-                    return true,tostring(#nextPicks).."/"..caps[section].." Multifaceted "..section.." selected"
+                    return false,"Multifaceted now grants a fixed passive and has no secondary selections."
                 end
                 if type(row)=="table" and row.Kind=="HB_PassiveFeatAdd" then
                     if mode~="editor" then return false,"Selective Respec is not active." end
@@ -1605,7 +1584,7 @@ local function BuildVM(character, maxLevel, levelSummaries)
             NavigationLog("Opened Selective Respec native history view")
         else
             SetMode("choose")
-            current.PR_ModeHelp = "The native Selective Respec screen could not be opened. Exit respec and retry; see HB_NativeLevelScreen_Diagnostics.txt."
+            current.PR_ModeHelp = HB_UILoc("The native Selective Respec screen could not be opened. Exit respec and retry; see HB_NativeLevelScreen_Diagnostics.txt.")
             NavigationLog("RESPEC_NATIVE_ENTRY_FAILED; legacy editor suppressed")
         end
     end
@@ -1856,7 +1835,7 @@ local HB_SOURCE_FEAT_CONTRACTS={
     ["3fe71254-d1b2-44c7-886c-927552fe5f2e"]={s=false,r=false}, -- MartialAdept
     ["019564a0-f136-4139-94ea-040f94bbaf19"]={s=false,r=false}, -- MasonryofChaos
     ["c02f22c9-9a06-4001-b917-4d5cf09be399"]={s=false,r=false}, -- MeleeExpertise
-    ["be0889d2-f9aa-472d-b942-592bff0f1ef3"]={s=true,r=false}, -- Multifaceted
+    ["be0889d2-f9aa-472d-b942-592bff0f1ef3"]={s=false,r=false}, -- Multifaceted
     ["e8d1e7f6-d841-48ff-a83c-f1aaa16597ff"]={s=false,r=false}, -- Performer
     ["ed4e367d-d136-4285-abac-077147e84cf2"]={s=false,r=false}, -- PsionicDominance
     ["b153e75c-27a2-4412-95cd-60b477121679"]={s=false,r=false}, -- ReactiveAssault
@@ -2077,8 +2056,7 @@ local function PreflightOtherChange(level,source,to)
                 and HB_PASSIVE_PAIR_ALLOWED[tostring(source.From or "")]==nil
             local addGeneric=HB_GENERIC_FEATS.PassiveSelectors(to)~=nil
                 and HB_PASSIVE_PAIR_ALLOWED[to]==nil
-            local removeMultifaceted=tostring(source.From or "")
-                =="be0889d2-f9aa-472d-b942-592bff0f1ef3"
+            local removeMultifaceted=false -- fixed-passive feat
             if not removeElementalAdept and not removePair and not removeMultifaceted
                 and not removeAccord and not removeGeneric
                 and HasExpressions(originalFeat,"Selectors",source.From) then
@@ -2088,8 +2066,7 @@ local function PreflightOtherChange(level,source,to)
                 and tostring(source.From or "")~=to
             local addElementalAdept=to=="fdf0be80-cc1e-4501-bd2e-7a1ea737362c"
                 and tostring(source.From or "")~=to
-            local addMultifaceted=to=="be0889d2-f9aa-472d-b942-592bff0f1ef3"
-                and tostring(source.From or "")~=to
+            local addMultifaceted=false -- fixed-passive feat
             local addPair=HB_PASSIVE_PAIR_ALLOWED[to]~=nil
             if not addElementalAdept and not addPair and not addMultifaceted
                 and not addAccord and not addGeneric
@@ -2196,9 +2173,6 @@ local function PreflightOtherChange(level,source,to)
             if source.Kind=="Feat" and to=="cdcbc538-883b-401c-a8ed-1373fb6d1720" then
                 stagedOther[level][key].AccordChoices={}
             end
-            if source.Kind=="Feat" and addMultifaceted then
-                stagedOther[level][key].MultifacetedChoices={Archetype={},Trait={},Skills={}}
-            end
             if source.Kind=="Feat" and HB_PASSIVE_PAIR_ALLOWED[to] then
                 stagedOther[level][key].PassiveFeatChoices={}
             end
@@ -2233,7 +2207,7 @@ local function PreflightOtherChange(level,source,to)
         if not active or not active.PR_BuildOpen or not buildPendingPreset then return end
         if mode~='choose' then return end
         if maxLevel<=1 then
-            active.PR_BuildStatus='This character has no higher-level progression to restore. Starting-level choices must be applied through BG3.'
+            active.PR_BuildStatus=HB_UILoc("This character has no higher-level progression to restore. Starting-level choices must be applied through BG3.")
             buildPendingPreset=nil;buildImportFile=nil
             return
         end
@@ -2258,7 +2232,7 @@ local function PreflightOtherChange(level,source,to)
         local planned,reason=BuildImporter.Plan(buildPendingPreset,levelSummaries)
         buildPendingPreset=nil
         if not planned then
-            active.PR_BuildStatus='Cannot import build: '..tostring(reason)
+            active.PR_BuildStatus=HB_UILoc("Cannot import build: ")..tostring(reason)
             return
         end
         local other,passives,resources={},{},{}
@@ -2299,7 +2273,7 @@ local function PreflightOtherChange(level,source,to)
             partialPendingCharacter=character
             partialAckWaitTicks=0
             current.PR_EditorBusy=true
-            current.PR_ModeHelp="Saving build before native level-one respec..."
+            current.PR_ModeHelp=HB_UILoc("Saving build before native level-one respec...")
             NavigationLog("NATIVE_FIRST_LEVEL_RESTORE_REQUEST id="..partialPendingRequestId)
             PartialRespecChannel:SendToServer({Character=character,
                 NativeFirstLevelRestore=true,RequestId=partialPendingRequestId})
@@ -2316,7 +2290,7 @@ local function PreflightOtherChange(level,source,to)
             partialPendingCharacter=character
             partialAckWaitTicks=0
             current.PR_EditorBusy=true
-            current.PR_ModeHelp="Preparing preserved levels; waiting for character backup..."
+            current.PR_ModeHelp=HB_UILoc("Preparing preserved levels; waiting for character backup...")
             NavigationLog("PARTIAL_COMMIT_SENT id="..partialPendingRequestId
                 .." firstLevel="..firstLevel.." lastKept="..lastKept)
             PRPrint(0,"Partial respec: rebuilding from level %d",firstLevel)
@@ -2334,7 +2308,7 @@ local function PreflightOtherChange(level,source,to)
         -- No edit is a valid Selective Respec: the original build is replayed unchanged.
         current.PR_EditorBusy = true
         current.PR_EditorHasEdits = false
-        current.PR_EditorStatus = "Validating level choices and restoring the build."
+        current.PR_EditorStatus = HB_UILoc("Validating level choices and restoring the build.")
         -- Historical replay always rebuilds through the original max level.
         PartialRespecChannel:SendToServer({Character=character,Level=maxLevel,
             ExperimentalExtraResourceEdits=resources,
@@ -2355,20 +2329,16 @@ local function PreflightOtherChange(level,source,to)
             NavigationLog("RESPEC_CANCEL_REJECT state=not-choosing-or-busy")
             return
         end
-        local native
-        for _,name in ipairs(VANILLA_RESPEC_WIDGET_NAMES) do
-            native=FindWidget(name)
-            if native then break end
-        end
+        local native=FindWidget(VANILLA_RESPEC_WIDGET_NAMES[1], VANILLA_RESPEC_WIDGET_NAMES[2])
         if not native then
             NavigationLog("RESPEC_CANCEL_REJECT state=native-screen-not-mounted")
-            current.PR_ModeHelp="BG3's respec screen is unavailable. Use the game's Cancel/Back control to exit."
+            current.PR_ModeHelp=HB_UILoc("BG3's respec screen is unavailable. Use the game's Cancel/Back control to exit.")
             return
         end
         local ok,gameVM=pcall(function() return native.DataContext end)
         if not ok or not gameVM then
             NavigationLog("RESPEC_CANCEL_REJECT state=native-viewmodel-unavailable")
-            current.PR_ModeHelp="BG3's Cancel control is unavailable here. Use the game's Cancel/Back control to exit."
+            current.PR_ModeHelp=HB_UILoc("BG3's Cancel control is unavailable here. Use the game's Cancel/Back control to exit.")
             return
         end
         -- The native game-owned CharacterRespec screen really exposes these
@@ -2379,7 +2349,7 @@ local function PreflightOtherChange(level,source,to)
         local vmTyped,kind=pcall(function() return gameVM.Type end)
         if not vmTyped or tostring(kind)~="gui::DCCharacterCreation" then
             NavigationLog("RESPEC_CANCEL_REJECT state=non-native-respec-vm kind="..tostring(kind))
-            current.PR_ModeHelp="BG3's original Respec screen is unavailable. Use the game's Cancel/Back control."
+            current.PR_ModeHelp=HB_UILoc("BG3's original Respec screen is unavailable. Use the game's Cancel/Back control.")
             return
         end
         local names={"ExitCharacterRespec","ExitCharacterCreation"}
@@ -2409,7 +2379,7 @@ local function PreflightOtherChange(level,source,to)
             end
         end
         NavigationLog("RESPEC_CANCEL_REJECT state=no-executable-native-exit-command")
-        current.PR_ModeHelp="BG3's native Respec exit command was unavailable. Use Escape or the game's Cancel/Back control."
+        current.PR_ModeHelp=HB_UILoc("BG3's native Respec exit command was unavailable. Use Escape or the game's Cancel/Back control.")
     end)
     vm.PR_FullRespecCommand:SetHandler(function()
         NavigationLog("CLICK Full Respec (original handler)")
@@ -2446,11 +2416,7 @@ end
 ---@param levelSummaries table<integer, table>
 ---@return boolean
 function PR.Show(character, characterLevel, levelSummaries)
-    local widget
-    for _, name in ipairs(CHOICE_WIDGET_NAMES) do
-        widget = FindWidget(name)
-        if widget then break end
-    end
+    local widget = FindWidget(CHOICE_WIDGET_NAMES[1], CHOICE_WIDGET_NAMES[2])
     if not widget then return false end
 
     -- Spell-heavy builds can contain engine-owned C++ proxies that disappear
@@ -2505,7 +2471,7 @@ function PR.ShowToast(classes, levelCount)
     if not vm then return false end
 
     CancelToastTimer()
-    vm.PR_ToastTitle = "Partial Respec Complete"
+    vm.PR_ToastTitle = HB_UILoc("Partial Respec Complete")
     vm.PR_ToastMarkup = BuildToastMarkup(classes, levelCount)
     vm.PR_ToastVisible = true
 
@@ -2631,10 +2597,10 @@ local function AutoConfirmFailed(reason)
                 else
                     vm.PR_BuildCanLoad=false;vm.PR_BuildCanDelete=false
                 end
-                vm.PR_BuildStatus='BG3 could not confirm the build automatically: '
+                vm.PR_BuildStatus=HB_UILoc("BG3 could not confirm the build automatically: ")
                     ..tostring(reason)..'. If native respec completed, reload your original save.'
             else
-                vm.PR_ModeHelp="The game could not complete the initial respec automatically. "
+                vm.PR_ModeHelp=HB_UILoc("The game could not complete the initial respec automatically. ")
                     .."No preserved levels were applied. Use Back or Full Respec. ("..tostring(reason)..")"
             end
         end
@@ -2648,11 +2614,7 @@ end
 ---@param attemptsLeft integer
 local function AutoConfirmVanillaRespec(attemptsLeft)
     if not autoConfirmInProgress then return end
-    local widget
-    for _, name in ipairs(VANILLA_RESPEC_WIDGET_NAMES) do
-        widget = FindWidget(name)
-        if widget then break end
-    end
+    local widget = FindWidget(VANILLA_RESPEC_WIDGET_NAMES[1], VANILLA_RESPEC_WIDGET_NAMES[2])
 
     if not widget then
         if attemptsLeft==MAX_AUTO_CONFIRM_ATTEMPTS then
@@ -2801,46 +2763,77 @@ local function ShowWhenMounted(character, characterLevel, levelSummaries, genera
             .." success="..tostring(shown).." detail="..tostring(successOrError))
         WarnOnceOnBadLoadOrder()
         local ticksPassed = 0
-        local failedAttempts=0
+        local elapsedTicks=0
+        local attempts=0
         local retryQueued=false
+        local stopped=false
+        local retryId
+        -- Stop only this subscription. A queued callback from an earlier
+        -- popup must not cancel a newer popup's retry listener.
+        local function StopRetry()
+            if stopped then return end
+            stopped=true
+            Ext.OnNextTick(function()
+                if popupRetryEventId==retryId then CancelPopupRetry() end
+            end)
+        end
         Ext.OnNextTick(function()
           if generation ~= popupShowGeneration then return end
-          popupRetryEventId = Ext.Events.Tick:Subscribe(function()
-            if generation ~= popupShowGeneration then
-                CancelPopupRetry()
+          retryId = Ext.Events.Tick:Subscribe(function()
+            if stopped then return end
+            if generation ~= popupShowGeneration or popupRetryEventId~=retryId then
+                StopRetry()
+                return
+            end
+            elapsedTicks=elapsedTicks+1
+            -- A stalled deferred callback must not keep this listener alive
+            -- forever. Allow twice the usual retry window for UI scheduling.
+            if elapsedTicks>2*MAX_POPUP_BIND_RETRIES*POPUP_BIND_RETRY_TICKS then
+                StopRetry()
+                NavigationLog("RESPEC_POPUP_RETRY_EXHAUSTED actor="..tostring(character)
+                    .." attempts="..attempts.." reason=deferred UI retry timed out")
                 return
             end
             ticksPassed=ticksPassed+1
             if ticksPassed < POPUP_BIND_RETRY_TICKS or retryQueued then return end
             ticksPassed=0
             retryQueued=true
+            attempts=attempts+1
             if not QueueRespecUI(function()
                 retryQueued=false
-                if generation ~= popupShowGeneration then
-                    Ext.OnNextTick(CancelPopupRetry)
+                if stopped or generation ~= popupShowGeneration or popupRetryEventId~=retryId then
+                    StopRetry()
                     return
                 end
-                failedAttempts=failedAttempts+1
                 local done,result=pcall(PR.Show,character,characterLevel,levelSummaries)
                 if done and result then
-                    NavigationLog("RESPEC_POPUP_RETRY_OK attempt="..failedAttempts)
-                    Ext.OnNextTick(CancelPopupRetry)
-                elseif failedAttempts==1 or failedAttempts%30==0 then
-                    NavigationLog("RESPEC_POPUP_RETRY_FAILED attempt="..failedAttempts
+                    NavigationLog("RESPEC_POPUP_RETRY_OK attempt="..attempts)
+                    StopRetry()
+                    return
+                end
+                if attempts>=MAX_POPUP_BIND_RETRIES then
+                    StopRetry()
+                    NavigationLog("RESPEC_POPUP_RETRY_EXHAUSTED actor="..tostring(character)
+                        .." attempts="..attempts
+                        .." custom="..tostring(FindWidget("PR_RespecChoice")~=nil)
+                        .." native="..tostring(FindWidget("CharacterRespec")~=nil)
+                        .." reason=no mounted respec screen; refusing unbounded retries")
+                elseif attempts==1 or attempts%30==0 then
+                    NavigationLog("RESPEC_POPUP_RETRY_FAILED attempt="..attempts
                         .." widget="..tostring(FindWidget("PR_RespecChoice")~=nil)
                         .." native="..tostring(FindWidget("CharacterRespec")~=nil)
                         .." result="..tostring(result))
                 end
-                if failedAttempts>=MAX_POPUP_BIND_RETRIES then
+            end) then
+                retryQueued=false
+                if attempts>=MAX_POPUP_BIND_RETRIES then
+                    StopRetry()
                     NavigationLog("RESPEC_POPUP_RETRY_EXHAUSTED actor="..tostring(character)
-                        .." attempts="..failedAttempts
-                        .." custom="..tostring(FindWidget("PR_RespecChoice")~=nil)
-                        .." native="..tostring(FindWidget("CharacterRespec")~=nil)
-                        .." reason=no mounted respec screen; refusing unbounded retries")
-                    Ext.OnNextTick(CancelPopupRetry)
+                        .." attempts="..attempts.." reason=UI queue rejected retries")
                 end
-            end) then retryQueued=false end
+            end
           end)
+          popupRetryEventId=retryId
         end)
     end)
 end
@@ -2869,8 +2862,8 @@ Ext.Events.Tick:Subscribe(function()
                 if vm then
                     vm.PR_EditorBusy=false
                     vm.PR_BuildBusy=false
-                    vm.PR_BuildStatus='Build load timed out before confirmation. No automatic respec was started.'
-                    vm.PR_ModeHelp="The server did not acknowledge the backup. No automatic respec was started. You can retry or go Back."
+                    vm.PR_BuildStatus=HB_UILoc("Build load timed out before confirmation. No automatic respec was started.")
+                    vm.PR_ModeHelp=HB_UILoc("The server did not acknowledge the backup. No automatic respec was started. You can retry or go Back.")
                 end
             end)
             if actor then
@@ -2902,13 +2895,21 @@ Ext.Events.Tick:Subscribe(function()
     local ok,native=pcall(function()
         return FindWidget("CharacterRespec", "CharacterRespec_c")
     end)
-    local mounted=false
+    local mounted,activeKind=false,nil
     if ok and native then
-        local valid,context=pcall(function() return native.DataContext end)
-        if valid and context then
-            local typed,kind=pcall(function() return context.Type end)
-            mounted=typed and (kind=="gui::DCCharacterCreation" or
-                tostring(kind):find("HB_HistoricalNativeCommandPilot",1,true)~=nil)
+        -- A hidden but still mounted page is not an active recovery target.
+        -- Unknown visibility retains the existing compatibility fallback.
+        local visibilityOK,visible=pcall(function() return native.IsVisible end)
+        if not visibilityOK or visible~=false then
+            local valid,context=pcall(function() return native.DataContext end)
+            if valid and context then
+                local typed,kind=pcall(function() return context.Type end)
+                if typed then
+                    activeKind=tostring(kind)
+                    mounted=kind=="gui::DCCharacterCreation" or
+                        activeKind:find("HB_HistoricalNativeCommandPilot",1,true)~=nil
+                end
+            end
         end
     end
     recoveryDeepPageMounted=mounted
@@ -2924,14 +2925,7 @@ Ext.Events.Tick:Subscribe(function()
     if respecPopupReceivedThisScreen or respecRecoveryRequested then return end
     -- Do not spawn the popup over an active historical editing session;
     -- allow the fallback only after the native wrapper is gone/closed.
-    local activeKind=nil
-    if ok and native then
-        local readable,ctx=pcall(function() return native.DataContext end)
-        if readable and ctx then
-            local typed,kind=pcall(function() return ctx.Type end)
-            if typed then activeKind=tostring(kind) end
-        end
-    end
+    -- Reuse the type already read during this deferred callback.
     if activeKind and activeKind:find("HB_HistoricalNativeCommandPilot",1,true) then
         respecRecoveryTicks=0
         return
@@ -2996,7 +2990,7 @@ PartialRespecChannel:SetHandler(function(message)
             local ok,err=pcall(PR.BuildValidated)
             if not ok then
                 NavigationLog('BUILD_PRESET_IMPORT_FAILED '..tostring(err))
-                if active then active.PR_BuildStatus='Build import failed: '..tostring(err) end
+                if active then active.PR_BuildStatus=HB_UILoc("Build import failed: ")..tostring(err) end
             end
         end
         return
@@ -3055,7 +3049,7 @@ PartialRespecChannel:SetHandler(function(message)
         if vm then
             vm.PR_EditorBusy = false
             vm.PR_EditorHasEdits = true
-            vm.PR_EditorStatus = "Respec could not be applied: " .. tostring(message.ExperimentalError)
+            vm.PR_EditorStatus = HB_UILoc("Respec could not be applied: ") .. tostring(message.ExperimentalError)
             vm.PR_ModeHelp=vm.PR_EditorStatus
             -- On a rejected direct build import the user is still on the
             -- chooser's Load panel; no native Confirm has been executed.
@@ -3066,7 +3060,7 @@ PartialRespecChannel:SetHandler(function(message)
                 else
                     vm.PR_BuildCanLoad=false;vm.PR_BuildCanDelete=false
                 end
-                vm.PR_BuildStatus='Cannot load build: '..tostring(message.ExperimentalError)
+                vm.PR_BuildStatus=HB_UILoc("Cannot load build: ")..tostring(message.ExperimentalError)
             end
         end
         local bridge=_G.HB_NativeLevelBridge

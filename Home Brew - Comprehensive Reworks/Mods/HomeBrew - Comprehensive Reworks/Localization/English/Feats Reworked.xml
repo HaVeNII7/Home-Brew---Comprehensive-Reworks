@@ -44,11 +44,11 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">CHARGER</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00005" version="2">Charger</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0000e" version="4">Gain the ability to charge toward nearby enemies as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; once per turn, &lt;LSTag Type="Spell" Tooltip="Rush_Charger_Attack"&gt;Attacking&lt;/LSTag&gt; or &lt;LSTag Type="Spell" Tooltip="Rush_Charger_Push"&gt;Shoving&lt;/LSTag&gt; them in the process.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0000e" version="4">Gain the ability to charge toward nearby enemies as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Rush_Charger_Attack"&gt;Attacking&lt;/LSTag&gt; or &lt;LSTag Type="Spell" Tooltip="Rush_Charger_Push"&gt;Shoving&lt;/LSTag&gt; them in the process.</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00055" version="2">Charger: Attack</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000ee" version="4">Charge into nearby enemies, making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against the first you come in contact with.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000ee" version="4">Charge into nearby enemies, making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against each of them.</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00555" version="2">Charger: Shove</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00eee" version="4">Charge into nearby enemies, &lt;LSTag Type="Spell" Tooltip="Target_Shove"&gt;Shoving&lt;/LSTag&gt; the first you come in contact with.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00eee" version="4">Charge into nearby enemies, &lt;LSTag Type="Spell" Tooltip="Target_Shove"&gt;Shoving&lt;/LSTag&gt; each of them.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">CLASS SPECIALIST</content>
 
@@ -112,11 +112,7 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">DUELLISTS INSTICT</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00020" version="2">Duellist's Instinct</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0000t" version="4">While dual-wielding, gain the ability to make an off-hand attack as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;, and &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt; that you make will attack with both weapons.&lt;br&gt;&lt;br&gt;In addition, you gain three &lt;LSTag Type="ActionResource" Tooltip="DualWield"&gt;Duellist Charges&lt;/LSTag&gt;. These charges can be spent to gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;, or to force enemies to attack you with &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt;. Once per turn, landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy will restore one charge.&lt;br&gt;&lt;br&gt;Furthermore, you add your global &lt;LSTag Tooltip="AbilityModifier"&gt;Strength Modifier&lt;/LSTag&gt; to weapon damage dealt while dual-wielding.</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00a20" version="2">Duellist's Instinct</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00a0t" version="4">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;, and force enemies to attack you with &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Once per turn, the first time you deal or take damage will consume one &lt;LSTag Type="ActionResource" Tooltip="DualWield"&gt;Duellist Charge&lt;/LSTag&gt;. You may restore one Duellist Charge per turn by landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy.</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa12354" version="2">Duellist's Assault</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aasdf68" version="4">Add your global &lt;LSTag Tooltip="AbilityModifier"&gt;Strength Modifier&lt;/LSTag&gt; to weapon damage dealt while dual-wielding.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0000t" version="4">While dual-wielding, you gain the ability to make an off-hand attack as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;, &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt; that you make will attack with both weapons, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;, and you are able to add your global &lt;LSTag Tooltip="AbilityModifier"&gt;Strength Modifier&lt;/LSTag&gt; when dealing damage with either weapon.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">DUNESIS</content>
 
@@ -172,7 +168,7 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">GREATER IMPACT</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00024" version="2">Greater Impact</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0000x" version="2">Once per turn, when you land a killing blow with a weapon-based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;, you can make another as a free action.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; This passive effect also applies to any creatures that you summon.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0000x" version="2">Once per turn, when you land a killing blow with a weapon-based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;, you become &lt;LSTag Type="Status" Tooltip="HASTE"&gt;Hastened&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; This passive effect also applies to any creatures that you summon.</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00z24" version="2">Greater Impact: Bonus Attack</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000zx" version="2">Affected creature may make another attack as a free action.</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aazzz24" version="2">Greater Impact: Bonus Attack</content>
@@ -208,7 +204,7 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">MELEE EXPERTISE</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00030" version="2">Melee Expertise</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000d0" version="3">Melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; you make with your main-hand add your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by two when damaging a non-allied target. In addition, you ignore all physical &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt; when dealing damage to a non-allied target.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; This passive effect also applies to any creatures that you summon.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000d0" version="3">Melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; add your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by two when damaging a non-allied target. In addition, you ignore all physical &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt; when dealing damage to a non-allied target.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; This passive effect also applies to any non &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; creatures that you summon.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">PERFORMER</content>
 
@@ -226,7 +222,7 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">RESTRICTED TERRITORY</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00033" version="1">Restricted Territory</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000g0" version="1">Gain the ability to use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; to make a melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against an enemy who enters your weapons range. Additionally, &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attack&lt;/LSTag&gt; you make will roll your &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000g0" version="1">Gain the ability to use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; to make a melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against an enemy who enters your weapons range. Additionally, &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt; you make will roll your &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00z33" version="1">Restricted Territory</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00zg0" version="1">Make a melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against an enemy who enters your range.</content>
 
@@ -247,19 +243,19 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">SHARPSHOOTER</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00036" version="3">Sharpshooter</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000j0" version="3">Your &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt; and ranged Spells do not receive penalties from &lt;LSTag Tooltip="HighGroundRules"&gt;High Ground Rules&lt;/LSTag&gt;, and your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; is added twice when damaging a non-allied target. In addition, you ignore all physical &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt; when dealing damage to a non-allied target.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000j0" version="3">Your &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt; and Spells do not receive penalties from &lt;LSTag Tooltip="HighGroundRules"&gt;High Ground Rules&lt;/LSTag&gt;, and your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; is added twice when damaging a non-allied target. In addition, you ignore all physical &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt; when dealing damage to a non-allied target.</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">SHIELDBEARER</content>
+<content contentuid="0000000000000000000000000000000000000" version="1">SOVEREIGN GUARD</content>
 
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00037" version="3">Shieldbearer</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000k0" version="3">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Dexterity based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while wielding a shield. In addition, you gain a &lt;LSTag Type="ActionResource" Tooltip="Shieldbearer"&gt;Shieldbearer Charge&lt;/LSTag&gt; which can be used to negate an instance of incoming damage or reflect projectiles after performing a &lt;LSTag Type="Spell" Tooltip="Target_ShieldBlow_Riposte"&gt;Shield Bash&lt;/LSTag&gt;. Once per turn, landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy will restore your Shieldbearer Charge.</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0zz37" version="3">Shieldbearer Charge</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0zzk0" version="3">Allows you to utilize your Shield to negate an instance of incoming damage or reflect projectiles.&lt;br&gt;&lt;br&gt;Once per turn, landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy will restore your Shieldbearer Charge.</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aazzz37" version="3">Armoured Fortress</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00037" version="3">Sovereign Guard</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000k0" version="3">Gain the ability to use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; to negate an instance of incoming damage, or reflect an incoming projectile. In addition, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Dexterity based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0zz37" version="3">Sovereign Guard Charge</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa0zzk0" version="3">Allows you to utilize your Shield to negate an instance of incoming damage or reflect projectiles.&lt;br&gt;&lt;br&gt;Once per turn, landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy will restore your Sovereign Guard Charge.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aazzz37" version="3">Sovereign Guard</content>
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aazzzk0" version="3">Negate an instance of incoming damage.</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c3reflect" version="3">Deflective Fortress</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8reflect" version="3">After performing a &lt;LSTag Type="Spell" Tooltip="Target_ShieldBlow_Riposte"&gt;Shield Bash&lt;/LSTag&gt;, reflect all incoming projectiles until the start of your next turn.</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8zzzzz37" version="3">Shieldbearer</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c3reflect" version="3">Sovereign Deflection</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8reflect" version="3">Reflect an incoming projectile.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8zzzzz37" version="3">Sovereign Guard</content>
 	<content contentuid="h893450deg4af3g43f4gad83g7b3589zzzz41" version="6">Affected creature will reflect all projectiles fired at them.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SPELLBREAK</content>
@@ -281,7 +277,7 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">TOUGH</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa00040" version="3">Tough</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000n0" version="4">Increase the amount of &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; you have by 4 per level. Additionally, you ignore all damage taken equal to 2 or less, and cannot be &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; This passive effect also applies to any creatures that you summon.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f6c8aa000n0" version="4">Increase the amount of &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; you have by 4 per level. Additionally, you ignore all damage taken equal to 2 or less, and halve the damage of &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; This passive effect also applies to any creatures that you summon.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">WAR CASTER</content>
 
@@ -355,7 +351,9 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">MULTIFACETED</content>
 
 	<content contentuid="8a87461fd8dd4f5b9098ded714sdf68878d07" version="2">Multifaceted</content>
-	<content contentuid="8a87461fd8dd4f5b9098ded714f60d1fd250g" version="3">Select an archetype, a character trait, and four additional &lt;LSTag Tooltip="SkillCheck"&gt;Skills&lt;/LSTag&gt; to become &lt;LSTag Tooltip="ArmourProficiency"&gt;Proficient&lt;/LSTag&gt; in.</content>
+	<content contentuid="8a87461fd8dd4f5b9098ded714f60d1fd250g" version="3">Gain six additional points of &lt;LSTag Type="ActionResource" Tooltip="Attunement"&gt;Attunement&lt;/LSTag&gt; and three additional points of &lt;LSTag Type="ActionResource" Tooltip="GreaterAttunement"&gt;Greater Attunement&lt;/LSTag&gt;.</content>
+	<content contentuid="8a87461fd8dd4f5b9098dekkdke898fmulti1" version="2">Multifaceted</content>
+	<content contentuid="8a87461fd8dd4f5b9098dekkdke898fmulti0" version="3">Gain six additional points of &lt;LSTag Type="ActionResource" Tooltip="Attunement"&gt;Attunement&lt;/LSTag&gt; and three additional points of &lt;LSTag Type="ActionResource" Tooltip="GreaterAttunement"&gt;Greater Attunement&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">PSIONIC DOMINANCE</content>
 

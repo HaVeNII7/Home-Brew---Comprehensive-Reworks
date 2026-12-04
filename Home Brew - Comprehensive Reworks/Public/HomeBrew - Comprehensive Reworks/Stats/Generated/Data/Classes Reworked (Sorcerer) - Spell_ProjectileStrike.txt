@@ -73,7 +73,7 @@ data "SpellRoll" "not SavingThrow(Ability.Dexterity,CalculateSpellDC(context.Pre
 data "SpellSuccess" "DealDamage(LevelMapValue(D12Cantrip),Fire,Magical)"
 data "SpellFail" "DealDamage((LevelMapValue(D12Cantrip))/2,Fire,Magical)"
 data "TargetConditions" "Self()"
-data "AoEConditions" "not Self() and not Dead()"
+data "AoEConditions" "not Self() and not Dead() and not (HasPassive('SculptSpells', context.Source) and Ally() or HasPassive('Metamagic_Careful', context.Source) and Ally() or HasPassive('Dunesis', context.Source) and Ally() or HasPassive('AT_MeasuredArcana', context.Source) and Ally() or HasPassive('Summon_Dunesis', context.Source) and Ally())"
 data "ProjectileCount" "1"
 data "Angle" "0"
 data "Height" "3"

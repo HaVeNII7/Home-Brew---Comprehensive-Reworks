@@ -357,6 +357,9 @@ function M.Capture(context)
     if subrace then result.SubRace=Descriptor(subrace,'subrace') end
     local heterochromia = M.Read(context,'HeterochromiaEnabled')
     if type(heterochromia)=='boolean' then result.Heterochromia=heterochromia end
+    if heterochromia==true and (not M.Read(context,'SelectedEyeColour') or not M.Read(context,'SelectedHeterochromiaEyeColour')) then
+        error('Eye colours are still loading. Wait a moment and save again.')
+    end
     local hiddenHornColours=M.HornColoursUnavailable(context)
     for _, pair in ipairs(M.Selections) do
         if not (hiddenHornColours and HornColourKey(pair[1])) then
@@ -508,6 +511,63 @@ local function SetEmptyChoice(context,key)
     end
 end
 
+local function EyeKey(key)
+    return key=='SelectedEyeColour' or key=='SelectedHeterochromiaEyeColour'
+end
+
+function M.EyeSubset(preset)
+    local saved=preset.Selections or {}
+    local enabled=preset.Heterochromia
+    -- Older presets may omit the toggle but explicitly contain a second eye.
+    if enabled==nil and saved.SelectedHeterochromiaEyeColour then enabled=true end
+    local selections={SelectedEyeColour=saved.SelectedEyeColour}
+    if enabled~=false then selections.SelectedHeterochromiaEyeColour=saved.SelectedHeterochromiaEyeColour end
+    if enabled==nil and not next(selections) then return nil end
+    return {Version=preset.Version,Race=preset.Race,SubRace=preset.SubRace,Body=preset.Body,
+        ColorSubset=true,Heterochromia=enabled,Selections=selections,Groups={}}
+end
+
+local function ApplyEyes(context,eyes)
+    if not eyes then return end
+    local enabled=eyes.Heterochromia
+    -- The native VM exposes the enable property and a disable command, not
+    -- a separate enable command. Refresh the changed mode before resolving
+    -- the colour options, which may be rebuilt by the engine.
+    if type(enabled)=='boolean' and M.Read(context,'HeterochromiaEnabled')~=enabled then
+        context.HeterochromiaEnabled=enabled
+        if not enabled then Execute(context,'DisableHeterochromia') end
+        Execute(context,'AppearanceValueChanged')
+    end
+    for _,key in ipairs({'SelectedEyeColour','SelectedHeterochromiaEyeColour'}) do
+        local selection=eyes.Selections[key]
+        if selection then
+            if type(selection)~='table' or selection.Source~='SelectableEyeColours'
+                or type(selection.Identity)~='table' or not next(selection.Identity) then
+                error('Invalid saved eye colour.')
+            end
+            local target=M.Find(M.Read(context,'SelectableEyeColours'),selection.Identity,key,selection.Choice)
+            if not target then error('Saved eye colour is unavailable: '..key) end
+            context[key]=target
+        end
+    end
+    Execute(context,'AppearanceValueChanged')
+end
+
+function M.EyeTrace(context,preset)
+    local eyes=M.EyeSubset(preset)
+    if not eyes then return 'no saved eye settings' end
+    local parts={'savedToggle='..tostring(eyes.Heterochromia),
+        'liveToggle='..tostring(M.Read(context,'HeterochromiaEnabled'))}
+    for _,key in ipairs({'SelectedEyeColour','SelectedHeterochromiaEyeColour'}) do
+        local saved=eyes.Selections[key]
+        local expected=saved and saved.Identity or {}
+        local actual=M.Identity(M.Read(context,key)) or {}
+        parts[#parts+1]=key..' saved='..tostring(expected.Guid or expected.Name or 'absent')
+            ..'; live='..tostring(actual.Guid or actual.Name or 'absent')
+    end
+    return table.concat(parts,'; ')
+end
+
 local function ApplyValues(context,preset)
     -- Native tickboxes bind Value one-way: ValueChanged performs the toggle.
     -- Apply palette filters before selecting colours, since a toggle can rebuild them.
@@ -525,10 +585,9 @@ local function ApplyValues(context,preset)
             end
         end
     end
-    if preset.Heterochromia~=nil then context.HeterochromiaEnabled=preset.Heterochromia end
     for _,pair in ipairs(M.Selections) do
         local selection=EmptySelection(preset,pair[1])
-        if selection then
+        if selection and not EyeKey(pair[1]) then
             if M.EmptyChoices[pair[1]] and selection.None==true then
                 SetEmptyChoice(context,pair[1])
             else
@@ -554,7 +613,7 @@ local function ApplyValues(context,preset)
             end
         end
     end
-    if preset.Heterochromia==false then Execute(context,'DisableHeterochromia') end
+    ApplyEyes(context,M.EyeSubset(preset))
     Execute(context,'AppearanceValueChanged')
 end
 
@@ -748,17 +807,11 @@ function M.ApplyAvailable(context,preset)
             end
         end
     end
-    if type(preset.Heterochromia)=='boolean' then
-        Try('HeterochromiaEnabled',{Selections={},Groups={},Heterochromia=preset.Heterochromia},function()
-            context.HeterochromiaEnabled=preset.Heterochromia
-            if preset.Heterochromia==false then Execute(context,'DisableHeterochromia') end
-        end)
-    end
     local hiddenHornColours=M.HornColoursUnavailable(context)
     for _,pair in ipairs(M.Selections) do
         if not (hiddenHornColours and HornColourKey(pair[1])) then
         local selection=EmptySelection(preset,pair[1])
-        if selection~=nil then
+        if selection~=nil and not EyeKey(pair[1]) then
             Try(pair[1],{Selections={[pair[1]]=selection},Groups={}},function()
                 if type(selection)~='table' or selection.Source~=pair[2] then error('Invalid appearance option') end
                 if M.EmptyChoices[pair[1]] and selection.None==true then
@@ -806,6 +859,8 @@ function M.ApplyAvailable(context,preset)
     end
     local ok,err=pcall(Execute,context,'AppearanceValueChanged')
     if not ok then result.Skipped[#result.Skipped+1]='Appearance refresh: '..tostring(err) end
+    local eyes=M.EyeSubset(preset)
+    if eyes then Try('Eye colours',eyes,function() ApplyEyes(context,eyes) end) end
     return result
 end
 

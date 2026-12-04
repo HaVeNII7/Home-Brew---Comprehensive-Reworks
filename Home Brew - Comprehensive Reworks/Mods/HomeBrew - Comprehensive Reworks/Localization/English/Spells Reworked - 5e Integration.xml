@@ -177,7 +177,7 @@
 	<content contentuid="a5sfd4df9s89fd9s8fd45sdfsa5sd0ss0000j" version="1">Spew a [1] line of caustic acid, burning everything in your path.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Fighters&lt;br&gt;Rogues&lt;br&gt;Warlocks&lt;br&gt;Wizards</content>
 
 	<content contentuid="a5sfd4s65asd5fsdf1d45sdfsa5sd0ss00011" version="1">Unseen Servant</content>
-	<content contentuid="a5sfd4df9s89fd9s8fd45sdfsa5sd0ss0000k" version="1">Summon an &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; servant. They will be ignored by other creatures, and are capable of interacting with the environment around you. While standing next to an enemy, the enemy will become &lt;LSTag Type="Status" Tooltip="CRIME_DISTRACTED"&gt;Critically Distracted&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Paladins&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
+	<content contentuid="a5sfd4df9s89fd9s8fd45sdfsa5sd0ss0000k" version="1">Summon an &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; servant. They will be ignored by other creatures, and are capable of interacting with the environment around you. While standing next to an enemy, the enemy will become &lt;LSTag Type="Status" Tooltip="CRIME_DISTRACTED"&gt;Critically Distracted&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Paladins&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
 	<content contentuid="h5f04604fg105cg4281g9fedg0a3ef74343d4" version="1">Unseen Servant</content>
 
 	<content contentuid="a5sfd4s65asd5fsdf1d45sdfsa5sd0ss00012" version="1">Zephyr Movement</content>
@@ -212,7 +212,7 @@
 	<content contentuid="39f18b02804848b18a0b8dbbf2c38613xxxc" version="5">Affected creature is being dealt [1] per turn while remaining in the arcane vortex.</content>
 
 	<content contentuid="39f18b02804848b18a0b8dbbf2c386130004" version="1">Healing Spirit</content>
-	<content contentuid="39f18b02804848b18a0b8dbbf2c38613000d" version="1">Call forth a feline spirit to soothe the wounded in combat. While a creature is within [1] of the spirit, it can heal them for [2] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Druids&lt;br&gt;Paladins&lt;br&gt;Rangers</content>
+	<content contentuid="39f18b02804848b18a0b8dbbf2c38613000d" version="1">Call forth a feline spirit to soothe the wounded in combat. While a creature is within [1] of the spirit, it can heal them for [2] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Druids&lt;br&gt;Paladins&lt;br&gt;Rangers</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2jfkdiejfid" version="1">The feline spirit heals an additional [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; per level.</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2jfkdupcast" version="1">&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; &lt;LSTag Tooltip="SpellSlot"&gt;Upcast Info&lt;/LSTag&gt;:&lt;br&gt;The feline spirit heals an additional [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; per level.</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2ff5d8f454f" version="1">Healing Spirit</content>
@@ -223,9 +223,9 @@
 	<content contentuid="hb391dafa1f8c5314a969b5d561435f05cat" version="1">After landing a killing blow, summon a Fire, Ice, or Lightning based feline familiar. The familiar takes elemental damage at the end of each of its turns, then explodes when it dies.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Druids&lt;br&gt;Rangers&lt;br&gt;Sorcerers</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c386upcast" version="1">&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; &lt;LSTag Tooltip="SpellSlot"&gt;Upcast Info&lt;/LSTag&gt;:&lt;br&gt;Increase the damage of the explosion by [1] per Spell Slot.</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c38613yyye" version="1">Increase the damage of the explosion by [1] per Spell Slot.</content>
-	<content contentuid="39f18b02804848b18a0b8dbbf2ff5s8d5f45" version="1">Elemental Bombadier</content>
+	<content contentuid="39f18b02804848b18a0b8dbbf2ff5s8d5f45" version="1">Elemental Bombardier</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c3861300z5" version="1">Feline Bombardment</content>
-	<content contentuid="39f18b02804848b18a0b8dbbf2c3861300ze" version="1">Call forth an elemental bombadier upon landing a killing blow.</content>
+	<content contentuid="39f18b02804848b18a0b8dbbf2c3861300ze" version="1">Call forth an elemental bombardier upon landing a killing blow.</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c386130zz5" version="1">Feline Bombardment</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c386130zze" version="1">Affected creature is taking [1] per turn. Upon death, it will erupt in an explosion, damaging everything within [2] for [3].</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c38613fire" version="1">Feline Bombardment (Fire)</content>
@@ -241,9 +241,9 @@
 	<content contentuid="39f18b02804848b18a0b8dbbf2c3861light" version="1">Crackling Bombardment</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c386dlight" version="1">Detonate in a burst of uncontrollable lightning.</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c38613cold" version="1">Feline Bombardment (Cold)</content>
-	<content contentuid="39f18b02804848b18a0b8dbbf2c3861dcold" version="1">Upon landing a killing blow, call forth a feline familiar. Upon death, the familiar releases an tundral blast, dealing [1] to all creatures within [2]. At the end of each of its turns, the familiar takes [3].&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Druids&lt;br&gt;Rangers&lt;br&gt;Sorcerers</content>
+	<content contentuid="39f18b02804848b18a0b8dbbf2c3861dcold" version="1">Upon landing a killing blow, call forth a feline familiar. Upon death, the familiar releases a tundral blast, dealing [1] to all creatures within [2]. At the end of each of its turns, the familiar takes [3].&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Druids&lt;br&gt;Rangers&lt;br&gt;Sorcerers</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c3861zcold" version="1">Feline Bombardment (Cold)</content>
-	<content contentuid="39f18b02804848b18a0b8dbbf2c386dzcold" version="1">Affected creature will call forth a feline familiar. Upon death, the familiar releases an tundral blast, dealing [1] to all creatures within [2]. At the end of each of its turns, the familiar takes [3].</content>
+	<content contentuid="39f18b02804848b18a0b8dbbf2c386dzcold" version="1">Affected creature will call forth a feline familiar. Upon death, the familiar releases a tundral blast, dealing [1] to all creatures within [2]. At the end of each of its turns, the familiar takes [3].</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2c3detocold" version="1">Tundral Bombardment</content>
 	<content contentuid="39f18b02804848b18a0b8dbbf2czdetocold" version="1">Detonate in a blast of freezing cold.</content>
 

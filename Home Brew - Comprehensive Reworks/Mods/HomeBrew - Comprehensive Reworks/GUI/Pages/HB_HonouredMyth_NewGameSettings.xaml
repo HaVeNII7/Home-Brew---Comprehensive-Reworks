@@ -270,7 +270,7 @@
                 </Control>
                 <!-- Native-XAML visibility gate. The underlying native cards are never
                      painted in-game before the complete HomeBrew collection is attached. -->
-                <Control x:Name="HB_NativeDifficultyFallback" Tag="Waiting"
+                <Control x:Name="HB_NativeDifficultyFallback" Opacity="1"
                          Width="0" Height="0" Visibility="Collapsed" IsHitTestVisible="False" Focusable="False"/>
                 <Control x:Name="HB_SingleSaveHost" DataContext="{x:Null}"
                          Width="0" Height="0" Visibility="Collapsed" IsHitTestVisible="False" Focusable="False"/>
@@ -474,13 +474,13 @@
                            TextWrapping="Wrap" MaxWidth="1800" IsHitTestVisible="False"/>
 
                 <TextBlock Grid.Row="2" x:Name="HB_CustomDifficultyNotice" Visibility="Collapsed"
-                           Text="Changing to a Custom difficulty is permanent. You cannot return to a preset difficulty once confirmed."
+                           Text="{Binding Source='h5153a496g1cffg51f6g95b6g106658bd63a9', Converter={StaticResource TranslatedStringConverter}}"
                            HorizontalAlignment="Center" Margin="0,-40,0,40"
                            Foreground="{StaticResource LS_accent100TxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}"
                            TextAlignment="Center" TextWrapping="Wrap" MaxWidth="1800" IsHitTestVisible="False"/>
 
                 <TextBlock Grid.Row="2" x:Name="HB_SingleSaveDifficultyNotice" Visibility="Collapsed"
-                           Text="Difficulty is locked while Honour Mode is enabled."
+                           Text="{Binding Source='hfc82670dg278bg50b1g8b3bg2aac50ce55e5', Converter={StaticResource TranslatedStringConverter}}"
                            HorizontalAlignment="Center" Margin="0,-40,0,40"
                            Foreground="{StaticResource LS_accent100TxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}"
                            TextWrapping="Wrap" MaxWidth="1800" IsHitTestVisible="False"/>
@@ -500,7 +500,7 @@
                         
                         <ls:LSButton x:Name="HB_MCMDifficultyButton"
                                      Style="{StaticResource BigBrownButtonStyle}"
-                                     Content="Adjust Difficulty"
+                                     Content="{Binding Source='hb4a8a6e2g3228g50c7g90acgda3c5ef3d8e4', Converter={StaticResource TranslatedStringConverter}}"
                                      Command="{Binding DataContext.HB_OpenMCM, ElementName=HB_DifficultyBrowserHost}"
                                      IsEnabled="{Binding DataContext.HB_AllowMCM, ElementName=HB_DifficultyBrowserHost, FallbackValue=False}"
                                      Visibility="Collapsed"
@@ -512,7 +512,7 @@
                             </b:Interaction.Triggers>
                         </ls:LSButton>
                         <ls:LSButton x:Name="HB_DifficultyDetailsButton"
-                                     Style="{StaticResource BigBrownButtonStyle}" Content="Difficulty Details"
+                                     Style="{StaticResource BigBrownButtonStyle}" Content="{Binding Source='h65a69aa3g4976g5d9bgaeccga3cd46ef462c', Converter={StaticResource TranslatedStringConverter}}"
                                      Command="{Binding DataContext.HB_OpenPresetDetails, ElementName=HB_DifficultyBrowserHost}"
                                      Visibility="{Binding DataContext.HB_ShowPresetDetails, ElementName=HB_DifficultyBrowserHost, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
                                      VerticalAlignment="Center" Margin="8,0,8,0">
@@ -523,7 +523,7 @@
                             </b:Interaction.Triggers>
                         </ls:LSButton>
                         <ls:LSButton x:Name="HB_MCMCustomSettingsButton"
-                                     Style="{StaticResource BigBrownButtonStyle}" Content="Custom Settings"
+                                     Style="{StaticResource BigBrownButtonStyle}" Content="{Binding Source='hf81e4566g881cg5a06gb800g1ce41a60f1d8', Converter={StaticResource TranslatedStringConverter}}"
                                      Command="{Binding DataContext.HB_OpenCustomMCM, ElementName=HB_DifficultyBrowserHost}"
                                      Visibility="{Binding DataContext.HB_ShowCustomMCM, ElementName=HB_DifficultyBrowserHost, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
                                      VerticalAlignment="Center" Margin="8,0,8,0">
@@ -566,7 +566,7 @@
                         <StackPanel x:Name="HB_SingleSaveFooter" Orientation="Horizontal" Margin="8,0,8,0"
                                     Visibility="{Binding DataContext.IsMainMenu, ElementName=DMSettings, Converter={StaticResource BoolToVisibleConverter}}">
                             <ls:LSToggleButton x:Name="HB_SingleSaveToggle"
-                                               Template="{StaticResource BigBrownButtonWithCheckbox}" Content="Honour Mode"
+                                               Template="{StaticResource BigBrownButtonWithCheckbox}" Content="{Binding Source='h8d0297c4g1e7dg52efg9957gba664ddd3dd8', Converter={StaticResource TranslatedStringConverter}}"
                                                IsChecked="{Binding HB_Enabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                IsEnabled="{Binding HB_Ready, FallbackValue=False}"
                                                SoundID="UI_Shared_Accept" VerticalAlignment="Center" Margin="0">
@@ -623,7 +623,7 @@
                             Slices="0,196,0,224" Width="1220" Height="1570"/>
                         <!-- Keep the heading above the frame ornament without moving the
                              centered preset choices or their Confirm/Cancel buttons. -->
-                        <TextBlock Text="Difficulty Preset" HorizontalAlignment="Center"
+                        <TextBlock Text="{Binding Source='h9c80afb6g572dg572cga97fg3a0586fdc2e8', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                    VerticalAlignment="Top" Margin="0,25,0,0"
                                    FontSize="{StaticResource ScaledMassiveFontSize}"
                                    Foreground="{StaticResource LS_tint100}"/>
@@ -631,7 +631,7 @@
                                     Width="1000" Margin="0,110,0,0">
                             <TextBlock Foreground="{StaticResource LS_accent100TxtColor}"
                                        FontSize="{StaticResource ScaledIntermediateFontSize}"
-                                       TextWrapping="Wrap" TextAlignment="Center" Margin="10,0,10,26"><Run Text="Select a difficulty preset."/><LineBreak/><Run Text="Presets fine tune enemy HP, stats, and resources."/></TextBlock>
+                                       TextWrapping="Wrap" TextAlignment="Center" Margin="10,0,10,26"><Run Text="{Binding Source='hd732f7beg8a1cg53bfg9523g8b5262b68d17', Converter={StaticResource TranslatedStringConverter}}"/><LineBreak/><Run Text="{Binding Source='h4b111657geba1g5008g8122g9e002123ae72', Converter={StaticResource TranslatedStringConverter}}"/></TextBlock>
                             <ListBox x:Name="HB_MCMPresetList"
                                      ItemsSource="{Binding DataContext.HB_MCMPresets, ElementName=HB_DifficultyBrowserHost}"
                                      SelectedIndex="{Binding DataContext.HB_MCMSelectedIndex, ElementName=HB_DifficultyBrowserHost, Mode=TwoWay}"
@@ -674,11 +674,11 @@
                                 </ListBox.ItemContainerStyle>
                             </ListBox>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,25,0,0">
-                                <ls:LSButton Content="Cancel" Style="{StaticResource BigBrownButtonStyle}"
+                                <ls:LSButton Content="{Binding Source='hdcb76cf8gb8dcg5deegb1f5ga330e9029288', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BigBrownButtonStyle}"
                                              BoundEvent="UICancel"
                                              Command="{Binding DataContext.HB_MCMCancel, ElementName=HB_DifficultyBrowserHost}"
                                              SoundID="UI_HUD_Options_Close" Margin="0,0,12,0"/>
-                                <ls:LSButton Content="Confirm" Style="{StaticResource BigBlueButtonStyle}"
+                                <ls:LSButton Content="{Binding Source='h0464a8acgf5b9g5faeg94d7g424ed2029f2c', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BigBlueButtonStyle}"
                                              BoundEvent="UIAccept"
                                              Command="{Binding DataContext.HB_MCMConfirm, ElementName=HB_DifficultyBrowserHost}"
                                              SoundID="UI_Shared_Accept" Margin="12,0,0,0"/>
@@ -720,7 +720,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Margin="15,0,40,0">
-                                    <TextBlock Text="Category" Foreground="{StaticResource LS_tint100}"
+                                    <TextBlock Text="{Binding Source='h8a8e2559gfd52g5020gb53bgcc0fc6da2a92', Converter={StaticResource TranslatedStringConverter}}" Foreground="{StaticResource LS_tint100}"
                                                FontSize="{StaticResource ScaledMediumFontSize}" Margin="10,0,0,12"/>
                                     <ListBox x:Name="HB_CustomCategoriesList" Height="720"
                                              ItemsSource="{Binding DataContext.HB_CustomCategories, ElementName=HB_DifficultyBrowserHost}"
@@ -762,7 +762,7 @@
                                     </ListBox>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="20,0,20,0">
-                                    <TextBlock Text="Settings" Foreground="{StaticResource LS_tint100}"
+                                    <TextBlock Text="{Binding Source='hbc04e84cgc8e8g5e1bgabb0g14155f42aba5', Converter={StaticResource TranslatedStringConverter}}" Foreground="{StaticResource LS_tint100}"
                                                FontSize="{StaticResource ScaledMediumFontSize}" Margin="10,0,0,12"/>
                                     <ListBox x:Name="HB_CustomSettingsList" Height="720"
                                              ItemsSource="{Binding DataContext.HB_CustomSettings, ElementName=HB_DifficultyBrowserHost}"
@@ -843,7 +843,7 @@
                                         </b:EventTrigger></b:Interaction.Triggers>
                                     </ls:LSSlider>
                                 </StackPanel>
-                                <ls:LSToggleButton Content="Enabled" Template="{StaticResource BigBrownButtonWithCheckbox}"
+                                <ls:LSToggleButton Content="{Binding Source='hc3435124gaf54g5b13g9af1g5dbd20d91ed5', Converter={StaticResource TranslatedStringConverter}}" Template="{StaticResource BigBrownButtonWithCheckbox}"
                                     HorizontalAlignment="Center"
                                     Visibility="{Binding DataContext.HB_CustomIsCheck, ElementName=HB_DifficultyBrowserHost, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
                                     IsChecked="{Binding DataContext.HB_CustomCheckValue, ElementName=HB_DifficultyBrowserHost, Mode=TwoWay}">
@@ -859,9 +859,9 @@
                                                FontSize="{StaticResource ScaledMediumFontSize}" Foreground="{StaticResource LS_accent100TxtColor}"
                                                TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,18"/>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <ls:LSButton Content="Previous" Style="{StaticResource BrownButtonStyle}"
+                                        <ls:LSButton Content="{Binding Source='hcea357c1g73fbg56e8gacacg2ef2e04e42b7', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BrownButtonStyle}"
                                              Command="{Binding DataContext.HB_CustomEnumPrev, ElementName=HB_DifficultyBrowserHost}" Margin="0,0,30,0"/>
-                                        <ls:LSButton Content="Next" Style="{StaticResource BrownButtonStyle}"
+                                        <ls:LSButton Content="{Binding Source='h000369c5gafe0g556dg8a7dg0df4614dbbc8', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BrownButtonStyle}"
                                              Command="{Binding DataContext.HB_CustomEnumNext, ElementName=HB_DifficultyBrowserHost}"/>
                                     </StackPanel>
                                 </StackPanel>
@@ -871,7 +871,7 @@
                                 <ls:LSButton Content="{Binding DataContext.HB_CustomCloseLabel, ElementName=HB_DifficultyBrowserHost}" Style="{StaticResource BigBrownButtonStyle}"
                                              Command="{Binding DataContext.HB_CustomCancel, ElementName=HB_DifficultyBrowserHost}"
                                              BoundEvent="UICancel" Margin="0,0,22,0"/>
-                                <ls:LSButton Content="Confirm" Style="{StaticResource BigBlueButtonStyle}"
+                                <ls:LSButton Content="{Binding Source='h0464a8acgf5b9g5faeg94d7g424ed2029f2c', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BigBlueButtonStyle}"
                                              Visibility="{Binding DataContext.HB_CustomEditMode, ElementName=HB_DifficultyBrowserHost, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
                                              Command="{Binding DataContext.HB_CustomConfirm, ElementName=HB_DifficultyBrowserHost}"
                                              BoundEvent="UIAccept" Margin="22,0,0,0"/>
@@ -889,21 +889,81 @@
                         <ls:LSNineSliceImage ImageSource="{StaticResource HB_MythicMessageBoxImage}" Slices="0,196,0,224"
                                              Width="1424" Padding="0,160,0,222" VerticalContentAlignment="Center">
                             <StackPanel Margin="0,36,0,66">
-                                <TextBlock Text="Custom Difficulty" HorizontalAlignment="Center" Margin="0,0,0,12"
+                                <TextBlock Text="{Binding Source='h6c5d0a0bg954dg518agb31eg105717a9eab9', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center" Margin="0,0,0,12"
                                            FontSize="{StaticResource ScaledMassiveFontSize}" Foreground="{StaticResource LS_tint100}" TextWrapping="Wrap"/>
-                                <TextBlock x:Name="HB_MythicCustomWarning" Text="Mythic difficulty features cannot be enabled through a Custom difficulty. Continuing will lock you out of Mythic difficulty features for the remainder of your run. Continue?"
+                                <TextBlock x:Name="HB_MythicCustomWarning" Text="{Binding Source='h2b5ecd4fgd357g5728gb1dbg008a11056272', Converter={StaticResource TranslatedStringConverter}}"
                                            TextWrapping="Wrap" TextAlignment="Center" Margin="20,0"
                                            FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}"/>
                             </StackPanel>
                         </ls:LSNineSliceImage>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,154">
-                            <ls:LSButton x:Name="HB_MythicCustomBack" Content="Back" Style="{StaticResource BrownButtonStyle}"
+                            <ls:LSButton x:Name="HB_MythicCustomBack" Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BrownButtonStyle}"
                                          Command="{Binding DataContext.HB_CancelMythicCustom, ElementName=HB_DifficultyBrowserHost}"
                                          BoundEvent="ToggleInGameMenu" SoundID="UI_HUD_Options_Close" Margin="-6,0"/>
-                            <ls:LSButton x:Name="HB_MythicCustomContinue" Content="Continue" Style="{StaticResource BlueButtonStyle}" MinHeight="88" MinWidth="472"
+                            <ls:LSButton x:Name="HB_MythicCustomContinue" Content="{Binding Source='hfcb6e371g1645g5131gae46g2fe0c8062ef1', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BlueButtonStyle}" MinHeight="88" MinWidth="472"
                                          Command="{Binding DataContext.HB_ContinueMythicCustom, ElementName=HB_DifficultyBrowserHost}"
                                          IsEnabled="{Binding DataContext.HB_MythicConfirmationReady, ElementName=HB_DifficultyBrowserHost, FallbackValue=False}"
                                          BoundEvent="UIAccept" OverwriteClickSound="UI_Shared_Accept" Margin="-6,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+                <Grid x:Name="HB_DifficultyPresetOverlay"
+                      Visibility="{Binding DataContext.HB_DPOpen, ElementName=HB_DifficultyBrowserHost, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
+                      Background="{StaticResource LS_PanelBackground}" ls:MoveFocus.IsMoveFocusScope="True"
+                      KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle">
+                    <b:Interaction.Triggers>
+                        <b:DataTrigger Binding="{Binding DataContext.HB_DPLoadMode, ElementName=HB_DifficultyBrowserHost}" Value="True">
+                            <ls:SetMoveFocusAction TargetName="HB_DifficultyPresetList"/>
+                        </b:DataTrigger>
+                    </b:Interaction.Triggers>
+                    <Grid.Resources>
+                        <BitmapImage x:Key="HB_DifficultyPresetDialogImage" UriSource="pack://application:,,,/Core;component/Assets/Messagebox/dialogBox.png"/>
+                    </Grid.Resources>
+                    <Grid Width="1260" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <ls:LSNineSliceImage ImageSource="{StaticResource HB_DifficultyPresetDialogImage}" Slices="0,196,0,224" Width="1260" Height="1220"/>
+                        <StackPanel Margin="110,100" VerticalAlignment="Center" DataContext="{Binding DataContext, ElementName=HB_DifficultyBrowserHost}">
+                            <TextBlock Text="{Binding HB_DPTitle}" FontSize="{StaticResource ScaledMassiveFontSize}" Foreground="{StaticResource LS_tint100}" HorizontalAlignment="Center" Margin="0,0,0,40"/>
+                            <StackPanel Visibility="{Binding HB_DPSaveMode, Converter={StaticResource BoolToVisibleConverter}}">
+                                <TextBlock Text="{Binding Source='hcb74a6bag5329g5f77g8d48g8a2f3e30d7e0', Converter={StaticResource TranslatedStringConverter}}" Foreground="{StaticResource LS_accent100TxtColor}" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                                <ls:LSTextBox x:Name="HB_DifficultyPresetName" Text="{Binding HB_DPName, Mode=TwoWay}" TextImmediateSourceUpdate="True" MaxLength="64" MinHeight="72" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_baseTxtColor}" Background="Black" CaretBrush="#FFF2E4CD" SelectionBrush="#FF66543A" BorderBrush="{StaticResource LS_accent25TxtColor}" BorderThickness="1" Padding="18,8">
+                                    <ls:LSTextBox.Template><ControlTemplate TargetType="ls:LSTextBox"><Border Background="Black" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"><ScrollViewer x:Name="PART_ContentHost" Focusable="False" Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"/></Border></ControlTemplate></ls:LSTextBox.Template>
+                                </ls:LSTextBox>
+                            </StackPanel>
+                            <ListBox x:Name="HB_DifficultyPresetList" Height="540" SelectionMode="Single" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0" ItemsSource="{Binding HB_DPRows}" SelectedIndex="{Binding HB_DPIndex, Mode=TwoWay}" Visibility="{Binding HB_DPLoadMode, Converter={StaticResource BoolToVisibleConverter}}" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}" Margin="16,12" TextWrapping="Wrap"/></DataTemplate></ListBox.ItemTemplate>
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Focusable" Value="True"/>
+                                        <Setter Property="ls:MoveFocus.Focusable" Value="True"/>
+                                        <Setter Property="Padding" Value="20,7"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border x:Name="entry" Padding="{TemplateBinding Padding}" Margin="62,0,60,0"
+                                                            BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter TargetName="entry" Property="Background" Value="#804A3827"/>
+                                                            <Setter TargetName="entry" Property="BorderBrush" Value="{StaticResource LS_accent100TxtColor}"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="entry" Property="Background" Value="#504A3827"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                            <TextBlock Text="{Binding HB_DPStatus}" TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource LS_accent100TxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}" Margin="0,24"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <ls:LSButton Content="{Binding Source='h6e6138efg84c6g5db6ga081ga41c9ff2c4df', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BigBrownButtonStyle}" Command="{Binding HB_DPCancel}" Margin="8,0"/>
+                                <ls:LSButton Content="{Binding Source='hac6b9781g62dcg54bbg9a9aga05744af2c3c', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BigBlueButtonStyle}" Command="{Binding HB_DPSave}" Visibility="{Binding HB_DPSaveMode, Converter={StaticResource BoolToVisibleConverter}}" Margin="8,0"/>
+                                <ls:LSButton Content="{Binding Source='h496269b5g9c40g5eeegb985g39d46fefec8d', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BigBlueButtonStyle}" Command="{Binding HB_DPLoad}" Visibility="{Binding HB_DPLoadMode, Converter={StaticResource BoolToVisibleConverter}}" Margin="8,0"/>
+                            </StackPanel>
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -920,7 +980,7 @@
                     <MultiDataTrigger.Conditions>
                         <Condition Binding="{Binding IsMainMenu}" Value="False"/>
                         <Condition Binding="{Binding DataContext.HB_Ready, ElementName=HB_DifficultyBrowserHost, FallbackValue=False}" Value="False"/>
-                        <Condition Binding="{Binding Tag, ElementName=HB_NativeDifficultyFallback}" Value="Waiting"/>
+                        <Condition Binding="{Binding Opacity, ElementName=HB_NativeDifficultyFallback}" Value="1"/>
                     </MultiDataTrigger.Conditions>
                     <Setter TargetName="carouselClipper" Property="Opacity" Value="0"/>
                     <Setter TargetName="CarouselHeader" Property="Opacity" Value="0"/>
@@ -1118,10 +1178,12 @@
                                             </Style>
 
                                             <Style x:Key="DefaultSliderValueStyle" TargetType="TextBlock">
-                                                <Setter Property="Margin" Value="0,0,-38,0"/>
+                                                <Setter Property="Margin" Value="0,0,0,0"/>
+                                                <Setter Property="Width" Value="100"/>
+                                                <Setter Property="IsHitTestVisible" Value="False"/>
                                                 <Setter Property="VerticalAlignment" Value="Center"/>
                                                 <Setter Property="HorizontalAlignment" Value="Right"/>
-                                                <Setter Property="TextAlignment" Value="Left"/>
+                                                <Setter Property="TextAlignment" Value="Right"/>
                                                 <Setter Property="Text" Value="{Binding Value, StringFormat='{}{0:0.#}'}"/>
                                             </Style>
 
@@ -1130,32 +1192,34 @@
                                                     <ImageSource x:Key="SlideBG">pack://application:,,,/Core;component/Assets/Options/sliderBox_wide_d.png</ImageSource>
                                                 </ControlTemplate.Resources>
 
-                                                <Grid HorizontalAlignment="Center">
-                                                    <b:Interaction.Triggers>
-                                                        <b:PropertyChangedTrigger Binding="{Binding Value, RelativeSource={RelativeSource TemplatedParent}}">
-                                                            <ls:LSPlaySound Sound="UI_HUD_SplitItem_Step"/>
-                                                        </b:PropertyChangedTrigger>
-                                                    </b:Interaction.Triggers>
-                                                    <ls:LSNineSliceImage x:Name="bg" HorizontalAlignment="Center" VerticalAlignment="Center" ImageSource="{StaticResource SlideBG}" Width="{TemplateBinding Width}" Height="80" Slices="106,20"/>
+                                                <Grid HorizontalAlignment="Stretch">
+                                                    <Grid x:Name="HB_SliderTrackHost" Margin="0,0,120,0">
+                                                        <b:Interaction.Triggers>
+                                                            <b:PropertyChangedTrigger Binding="{Binding Value, RelativeSource={RelativeSource TemplatedParent}}">
+                                                                <ls:LSPlaySound Sound="UI_HUD_SplitItem_Step"/>
+                                                            </b:PropertyChangedTrigger>
+                                                        </b:Interaction.Triggers>
+                                                        <ls:LSNineSliceImage x:Name="bg" HorizontalAlignment="Center" VerticalAlignment="Center" ImageSource="{StaticResource SlideBG}" Width="{Binding ActualWidth, ElementName=HB_SliderTrackHost}" Height="80" Slices="106,20"/>
 
-                                                    <ls:LSRepeatButton x:Name="PART_DecreaseRepeatButton" HorizontalAlignment="Left" Template="{StaticResource SliderRepeatButtonTemplate}" SoundID="UI_HUD_Shared_Slider_LeftButton" Command="Slider.DecreaseLarge" />
-                                                    <ls:LSRepeatButton x:Name="PART_IncreaseRepeatButton" HorizontalAlignment="Right" Template="{StaticResource SliderRepeatButtonTemplate}" SoundID="UI_HUD_Shared_Slider_RightButton"  Command="Slider.IncreaseLarge" RenderTransformOrigin="0.5, 0.5">
-                                                        <ls:LSRepeatButton.RenderTransform>
-                                                            <ScaleTransform ScaleX="-1"/>
-                                                        </ls:LSRepeatButton.RenderTransform>
-                                                    </ls:LSRepeatButton>
+                                                        <ls:LSRepeatButton x:Name="PART_DecreaseRepeatButton" HorizontalAlignment="Left" Template="{StaticResource SliderRepeatButtonTemplate}" SoundID="UI_HUD_Shared_Slider_LeftButton" Command="Slider.DecreaseLarge" />
+                                                        <ls:LSRepeatButton x:Name="PART_IncreaseRepeatButton" HorizontalAlignment="Right" Template="{StaticResource SliderRepeatButtonTemplate}" SoundID="UI_HUD_Shared_Slider_RightButton"  Command="Slider.IncreaseLarge" RenderTransformOrigin="0.5, 0.5">
+                                                            <ls:LSRepeatButton.RenderTransform>
+                                                                <ScaleTransform ScaleX="-1"/>
+                                                            </ls:LSRepeatButton.RenderTransform>
+                                                        </ls:LSRepeatButton>
 
-                                                    <Track Name="PART_Track" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="56,0" Height="{TemplateBinding Height}">
-                                                        <Track.DecreaseRepeatButton>
-                                                            <ls:LSRepeatButton x:Name="PART_TrackBefore" Style="{StaticResource Style.Slider.RepeatButton}" Command="Slider.DecreaseLarge"/>
-                                                        </Track.DecreaseRepeatButton>
-                                                        <Track.Thumb>
-                                                            <ls:LSThumb Style="{StaticResource OptionSliderThumbStyle}" />
-                                                        </Track.Thumb>
-                                                        <Track.IncreaseRepeatButton>
-                                                            <ls:LSRepeatButton x:Name="PART_TrackAfter" Style="{StaticResource Style.Slider.RepeatButton}" Command="Slider.IncreaseLarge"/>
-                                                        </Track.IncreaseRepeatButton>
-                                                    </Track>
+                                                        <Track Name="PART_Track" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="56,0" Height="{TemplateBinding Height}">
+                                                            <Track.DecreaseRepeatButton>
+                                                                <ls:LSRepeatButton x:Name="PART_TrackBefore" Style="{StaticResource Style.Slider.RepeatButton}" Command="Slider.DecreaseLarge"/>
+                                                            </Track.DecreaseRepeatButton>
+                                                            <Track.Thumb>
+                                                                <ls:LSThumb Style="{StaticResource OptionSliderThumbStyle}" />
+                                                            </Track.Thumb>
+                                                            <Track.IncreaseRepeatButton>
+                                                                <ls:LSRepeatButton x:Name="PART_TrackAfter" Style="{StaticResource Style.Slider.RepeatButton}" Command="Slider.IncreaseLarge"/>
+                                                            </Track.IncreaseRepeatButton>
+                                                        </Track>
+                                                    </Grid>
                                                     <TextBlock x:Name="PART_ValueLabel" Style="{StaticResource DefaultSliderValueStyle}" Foreground="{StaticResource LS_accent100TxtColor}" FontSize="{StaticResource ScaledMediumFontSize}"/>
                                                 </Grid>
                                             </ControlTemplate>
@@ -1221,6 +1285,7 @@
                                              ItemsSource="{Binding CustomSettings}" 
                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
                                              SelectionMode="Single">
+                                        <ListBox.Tag><System:Boolean>False</System:Boolean></ListBox.Tag>
                                         <ListBox.Template>
                                             <ControlTemplate>
                                                 <ScrollViewer x:Name="ScrollViewer"
@@ -1231,6 +1296,7 @@
                                                               Width="Auto" 
                                                               Template="{StaticResource ScrollViewerTemplate}" 
                                                               Background="Transparent">
+                                                    <ScrollViewer.Tag><System:Boolean>False</System:Boolean></ScrollViewer.Tag>
                                                     <ScrollViewer.Resources>
                                                         <Style x:Key="ScrollBarStyle" TargetType="ScrollBar" BasedOn="{StaticResource DecorativeGoldScrollBar}"/>
                                                         <GridLength x:Key="Top">0</GridLength>
@@ -1254,6 +1320,38 @@
                                         </ListBox.Template>
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
+                                                <StackPanel x:Name="HB_AreaRowRoot">
+                                                <ls:LSToggleButton x:Name="HB_XPRequirementsToggle" Visibility="Collapsed" Width="1800"
+                                                       IsChecked="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}, Mode=TwoWay, FallbackValue=False}" IsThreeState="False" Height="76" Margin="0,0,0,4"
+                                                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                                       SoundID="UI_Shared_Accept"
+                                                       Content="{Binding Source='f6c593109b374f5794571916131d1ba900300', Converter={StaticResource TranslatedStringConverter}, FallbackValue='Experience Requirements (19)'}">
+                                        <ls:LSToggleButton.Template>
+                                            <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                <Grid Background="Transparent">
+                                                    <Image x:Name="HB_XPHeaderBG" Source="{StaticResource ItemBG}" Stretch="Fill"/>
+                                                    <StackPanel Orientation="Horizontal" Margin="40,0" VerticalAlignment="Center">
+                                                        <Image x:Name="HB_XPHeaderArrow" Width="32" Height="24" Margin="0,0,20,0" Stretch="Uniform"
+                                                               Source="pack://application:,,,/Core;component/Assets/SaveLoad/ico_expander_d.png" RenderTransformOrigin="0.5,0.5">
+                                                            <Image.RenderTransform><RotateTransform Angle="-90"/></Image.RenderTransform>
+                                                        </Image>
+                                                        <TextBlock Text="{Binding Content, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                                                   Foreground="{StaticResource LS_accent100TxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="HB_XPHeaderArrow" Property="RenderTransform">
+                                                            <Setter.Value><RotateTransform Angle="0"/></Setter.Value>
+                                                        </Setter>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="HB_XPHeaderBG" Property="Source" Value="{StaticResource ItemBGHL}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ls:LSToggleButton.Template>
+                                    </ls:LSToggleButton>
                                                 <Grid x:Name="Container" MaxWidth="1800" HorizontalAlignment="Center">
 
                                                     <ls:AttachedProperties.AutomationId>
@@ -1277,8 +1375,79 @@
                                                         </b:EventTrigger>
                                                     </b:Interaction.Triggers>
                                                 </Grid>
+                                                <ls:LSToggleButton x:Name="HB_AreaLevelCapsToggle" Visibility="Collapsed"
+                                                       IsChecked="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}, Mode=TwoWay, FallbackValue=False}" IsThreeState="False" Height="76" Margin="0,0,0,4"
+                                                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                                       SoundID="UI_Shared_Accept"
+                                                       Content="{Binding Source='hf4a35e55g70dag4ff9g96cbg4561c4c95f09', Converter={StaticResource TranslatedStringConverter}, FallbackValue='Area Level Caps (20)'}">
+                                        <ls:LSToggleButton.Template>
+                                            <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                <Grid Background="Transparent">
+                                                    <Image x:Name="HB_AreaHeaderBG" Source="{StaticResource ItemBG}" Stretch="Fill"/>
+                                                    <StackPanel Orientation="Horizontal" Margin="40,0" VerticalAlignment="Center">
+                                                        <Image x:Name="HB_AreaHeaderArrow" Width="32" Height="24" Margin="0,0,20,0" Stretch="Uniform"
+                                                               Source="pack://application:,,,/Core;component/Assets/SaveLoad/ico_expander_d.png" RenderTransformOrigin="0.5,0.5">
+                                                            <Image.RenderTransform><RotateTransform Angle="-90"/></Image.RenderTransform>
+                                                        </Image>
+                                                        <TextBlock Text="{Binding Content, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                                                   Foreground="{StaticResource LS_accent100TxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="HB_AreaHeaderArrow" Property="RenderTransform">
+                                                            <Setter.Value><RotateTransform Angle="0"/></Setter.Value>
+                                                        </Setter>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="HB_AreaHeaderBG" Property="Source" Value="{StaticResource ItemBGHL}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ls:LSToggleButton.Template>
+                                    </ls:LSToggleButton>
+                                                </StackPanel>
 
                                                 <DataTemplate.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ListItemType}" Value="Slider"/>
+                                                            <Condition Binding="{Binding Min}" Value="50"/>
+                                                            <Condition Binding="{Binding Max}" Value="25000"/>
+                                                            <Condition Binding="{Binding Step}" Value="50"/>
+                                                            <Condition Binding="{Binding DefaultValue}" Value="250"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter TargetName="HB_XPRequirementsToggle" Property="Visibility" Value="Visible"/>
+                                                    </MultiDataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ListItemType}" Value="Slider"/>
+                                                            <Condition Binding="{Binding Min}" Value="50"/>
+                                                            <Condition Binding="{Binding Max}" Value="25000"/>
+                                                            <Condition Binding="{Binding Step}" Value="50"/>
+                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}, FallbackValue=True}" Value="False"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter TargetName="Container" Property="Visibility" Value="Collapsed"/>
+                                                    </MultiDataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ListItemType}" Value="Slider"/>
+                                                            <Condition Binding="{Binding Min}" Value="0"/>
+                                                            <Condition Binding="{Binding Max}" Value="1"/>
+                                                            <Condition Binding="{Binding Step}" Value="0.1"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter TargetName="HB_AreaLevelCapsToggle" Property="Visibility" Value="Visible"/>
+                                                    </MultiDataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ListItemType}" Value="Slider"/>
+                                                            <Condition Binding="{Binding Min}" Value="1"/>
+                                                            <Condition Binding="{Binding Max}" Value="20"/>
+                                                            <Condition Binding="{Binding Step}" Value="1"/>
+                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}, FallbackValue=True}" Value="False"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter TargetName="HB_AreaRowRoot" Property="Visibility" Value="Collapsed"/>
+                                                    </MultiDataTrigger>
                                                     <DataTrigger Binding="{Binding ListItemType}" Value="TickBox">
                                                         <Setter Property="Template" Value="{StaticResource TickBoxTemplate}" TargetName="content"/>
                                                     </DataTrigger>
@@ -1308,11 +1477,13 @@
                                                     <!-- 16:10+ ratio-->
                                                     <DataTrigger  Binding="{Binding DataContext.Data.AspectRatio, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}} , Converter={StaticResource GreaterThanConverter}, ConverterParameter=0.62}" Value="True">
                                                         <Setter TargetName="Container" Property="Width" Value="1400"/>
+                                                        <Setter TargetName="HB_XPRequirementsToggle" Property="Width" Value="1400"/>
                                                     </DataTrigger>
 
                                                     <!-- 4:3+ ratio -->
                                                     <DataTrigger  Binding="{Binding DataContext.Data.AspectRatio, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}} , Converter={StaticResource GreaterThanConverter}, ConverterParameter=0.74}" Value="True">
                                                         <Setter TargetName="Container" Property="Width" Value="1200"/>
+                                                        <Setter TargetName="HB_XPRequirementsToggle" Property="Width" Value="1200"/>
                                                     </DataTrigger>
 
                                                     <Trigger Property="IsMouseOver" Value="True">
@@ -1342,6 +1513,43 @@
                                                 <Setter Property="HorizontalContentAlignment" Value="Center"/>
 
                                                 <Style.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ListItemType}" Value="Slider"/>
+                                                            <Condition Binding="{Binding Min}" Value="50"/>
+                                                            <Condition Binding="{Binding Max}" Value="25000"/>
+                                                            <Condition Binding="{Binding Step}" Value="50"/>
+                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}, FallbackValue=True}" Value="False"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Setter Property="Focusable" Value="False"/>
+                                                        <Setter Property="IsHitTestVisible" Value="False"/>
+                                                    </MultiDataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ListItemType}" Value="Slider"/>
+                                                            <Condition Binding="{Binding Min}" Value="50"/>
+                                                            <Condition Binding="{Binding Max}" Value="25000"/>
+                                                            <Condition Binding="{Binding Step}" Value="50"/>
+                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}, FallbackValue=True}" Value="False"/>
+                                                            <Condition Binding="{Binding DefaultValue}" Value="250"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                        <Setter Property="Focusable" Value="True"/>
+                                                        <Setter Property="IsHitTestVisible" Value="True"/>
+                                                    </MultiDataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ListItemType}" Value="Slider"/>
+                                                            <Condition Binding="{Binding Min}" Value="1"/>
+                                                            <Condition Binding="{Binding Max}" Value="20"/>
+                                                            <Condition Binding="{Binding Step}" Value="1"/>
+                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}, FallbackValue=True}" Value="False"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Setter Property="Focusable" Value="False"/>
+                                                        <Setter Property="IsHitTestVisible" Value="False"/>
+                                                    </MultiDataTrigger>
                                                     <Trigger Property="IsMouseOver" Value="True">
                                                         <Setter Property="IsSelected" Value="True"/>
                                                         <Setter Property="BorderBrush" Value="Transparent" />
@@ -1356,6 +1564,24 @@
                                             </Style>
                                         </ListBox.ItemContainerStyle>
                                     </ListBox>
+
+                                    <StackPanel x:Name="HB_DifficultyPresetButtons" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,48" Panel.ZIndex="2"
+                                                Visibility="{Binding DataContext.HB_Ready, ElementName=HB_DifficultyBrowserHost, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
+                                                >
+                                        <StackPanel.Style><Style TargetType="StackPanel">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding DataContext.IsHost, ElementName=DMSettings}" Value="True"><Setter Property="IsEnabled" Value="True"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding DataContext.IsMainMenu, ElementName=DMSettings}" Value="True"><Setter Property="IsEnabled" Value="True"/></DataTrigger>
+                                            </Style.Triggers>
+                                        </Style></StackPanel.Style>
+                                        <ls:LSButton Style="{StaticResource BigBrownButtonStyle}" MinWidth="420" Margin="0,0,0,20"
+                                                     Content="{Binding DataContext.HB_DPSaveLabel, ElementName=HB_DifficultyBrowserHost}"
+                                                     Command="{Binding DataContext.HB_DPOpenSave, ElementName=HB_DifficultyBrowserHost}"/>
+                                        <ls:LSButton Style="{StaticResource BigBrownButtonStyle}" MinWidth="420"
+                                                     Content="{Binding DataContext.HB_DPLoadLabel, ElementName=HB_DifficultyBrowserHost}"
+                                                     Command="{Binding DataContext.HB_DPOpenLoad, ElementName=HB_DifficultyBrowserHost}"/>
+                                    </StackPanel>
 
                                     <StackPanel x:Name="SelectedItemDescription" Grid.Column="2" Margin="80, 40,80,0" Orientation="Vertical" DataContext="{Binding SelectedItem, ElementName=Options}">
                                         <TextBlock ls:TextBlockFormatter.SourceText="{Binding Text}" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource LS_tint100}" FontSize="{StaticResource ScaledLargeFontSize}"/>
@@ -1727,6 +1953,11 @@
                     <Setter TargetName="HB_MythicCustomConfirmation" Property="Visibility" Value="Visible"/>
                     <Setter TargetName="GridRoot" Property="IsEnabled" Value="False"/>
                 </MultiDataTrigger>
+                <DataTrigger Binding="{Binding DataContext.HB_DPOpen, ElementName=HB_DifficultyBrowserHost}" Value="True">
+                    <Setter TargetName="CustomSettingsHolder" Property="IsHitTestVisible" Value="False"/>
+                    <Setter TargetName="ConfirmBtn" Property="IsEnabled" Value="False"/>
+                    <Setter TargetName="CancelBtn" Property="IsEnabled" Value="False"/>
+                </DataTrigger>
             </ControlTemplate.Triggers>
         </ControlTemplate>
     </ls:UIWidget.Template>

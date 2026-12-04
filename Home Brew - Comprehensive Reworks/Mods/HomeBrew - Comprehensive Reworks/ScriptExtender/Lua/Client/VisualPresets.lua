@@ -1,3 +1,4 @@
+local HB_UILoc = Ext.Require("Shared/HB_UILocalization.lua")
 local Data=Ext.Require('Shared/VisualPresetData.lua')
 local Gear=Ext.Require('Client/StartingGearMenu.lua')
 local Files=Ext.Require('Shared/PresetFiles.lua')
@@ -44,6 +45,11 @@ end
 
 local function HornLog(label,context,preset)
     local ok,result=pcall(Data.HornTrace,context,preset)
+    Log(label..' '..tostring(ok and result or ('unavailable: '..result)))
+end
+
+local function EyeLog(label,context,preset)
+    local ok,result=pcall(Data.EyeTrace,context,preset)
     Log(label..' '..tostring(ok and result or ('unavailable: '..result)))
 end
 
@@ -211,13 +217,19 @@ local function Walk(root)
     return pages[1],hosts[1],footers[1]
 end
 
+-- Preset collections are replaced atomically by LoadIndividual/Persist;
+-- the names and IDs used for ordering are not mutated in place. Cache only
+-- ordinary Lua tables, never Noesis objects.
+local sortedSource,sortedList
 local function Sorted()
+    if sortedSource==presets then return sortedList end
     local list={}
     for _,entry in ipairs(presets) do list[#list+1]=entry end
     table.sort(list,function(a,b)
         if a.Name:lower()==b.Name:lower() then return a.Id<b.Id end
         return a.Name:lower()<b.Name:lower()
     end)
+    sortedSource,sortedList=presets,list
     return list
 end
 
@@ -275,7 +287,7 @@ local function QueueWrite(context)
     local old=Named(name)
     if old and (not state.Confirm or state.ConfirmId~=old.Id or state.ConfirmName~=name) then
         state.Confirm=true;state.ConfirmId=old.Id;state.ConfirmName=name
-        state.Status='Replace the saved preset named '..name..'?';return
+        state.Status=HB_UILoc("Replace the saved preset named [1]?", name);return
     end
     if not old and #presets>=200 then error('The preset list is full.') end
     local id=old and old.Id or 1
@@ -289,7 +301,7 @@ local function QueueWrite(context)
     for _,existing in ipairs(presets) do if existing.Id~=id then nextList[#nextList+1]=existing end end
     nextList[#nextList+1]=entry
     pendingWrite={Presets=nextList,Name=name,NextNumber=following,Kind='Save',Entry=entry,File=old and old.File or Files.FileFor(name,'appearance')}
-    state.Confirm=false;state.Status='Saving preset…'
+    state.Confirm=false;state.Status=HB_UILoc("Saving preset…")
 end
 
 local function Act(action,page,context)
@@ -309,7 +321,7 @@ local function Act(action,page,context)
             if not refreshed then error(why) end
             revision=revision+1
             state.Selected=#presets>0 and 0 or -1
-            if #presets==0 and state.Mode=='Load' then state.Status='No presets saved yet.' end
+            if #presets==0 and state.Mode=='Load' then state.Status=HB_UILoc("No presets saved yet.") end
             Log('PRESET_DISCOVERY '..tostring(Files.LastDiscoveryReport()))
         end
         return
@@ -320,12 +332,12 @@ local function Act(action,page,context)
         local entry=PresetSelected()
         if not entry then error('Choose a saved preset.') end
         if state.DeleteId~=entry.Id then
-            state.DeleteId=entry.Id;state.Status='Delete "'..entry.Name..'"?';return
+            state.DeleteId=entry.Id;state.Status=HB_UILoc("Delete \"[1]\"?", entry.Name);return
         end
         local remaining={}
         for _,existing in ipairs(presets) do if existing.Id~=entry.Id then remaining[#remaining+1]=existing end end
         pendingWrite={Presets=remaining,Name=entry.Name,NextNumber=nextNumber,Kind='Delete',Entry=entry,File=entry.File}
-        state.DeleteId=nil;state.Status='Deleting preset…'
+        state.DeleteId=nil;state.Status=HB_UILoc("Deleting preset…")
     elseif action=='Load' and state.Mode=='Load' then
         if state.DeleteId then return end
         local entry=PresetSelected()
@@ -337,13 +349,15 @@ local function Act(action,page,context)
             (savedChin.None==true and 'None' or 'identity'))..'; '..ChinTrace(context))
         LipLog('LIP_PRELOAD',context,entry.Appearance)
         HornLog('HORN_PRELOAD',context,entry.Appearance)
+        EyeLog('EYE_PRELOAD',context,entry.Appearance)
         local applied=Data.ApplyAvailable(context,entry.Appearance)
+        EyeLog('EYE_POSTAPPLY',context,entry.Appearance)
         Log('CHIN_POSTAPPLY '..ChinTrace(context))
         LipLog('LIP_POSTAPPLY',context,entry.Appearance)
         HornLog('HORN_POSTAPPLY',context,entry.Appearance)
         verification={Owner=tostring(page),Result=applied,Name=entry.Name,
             Preset=entry.Appearance,Due=Ext.Timer.MonotonicTime()+750}
-        state.Status='Applying preset...'
+        state.Status=HB_UILoc("Applying preset...")
     end
 end
 
@@ -380,6 +394,38 @@ local function NewVM()
     return vm
 end
 
+-- Only the visible Load dialog consumes these eligibility fields. Do not
+-- validate the selected preset repeatedly while editing appearance, saving,
+-- or using starting equipment. ApplyAvailable still validates at click time.
+local function UpdateLoadEligibility(vm,visible,context)
+    local entry=nil
+    if visible and state.Mode=='Load' and not storageError
+        and not pendingWrite and not verification then
+        entry=PresetSelected()
+    end
+    vm.HB_CanDelete=entry~=nil
+    local canLoad=false
+    local incompatibility=nil
+    if entry and not state.DeleteId then
+        local ok,err=pcall(Data.ValidateAvailable,context,entry.Appearance)
+        canLoad=ok
+        if not ok then
+            incompatibility=tostring(err):gsub('^.-:%d+: ','')
+            local summary='PRESET_LOAD_UNAVAILABLE name='..tostring(entry.Name)
+                ..'; reason='..incompatibility..'; '..Data.CompatibilityTrace(context,entry.Appearance)
+            if state.LastCompatibilityLog~=summary then
+                state.LastCompatibilityLog=summary;Log(summary)
+            end
+        else
+            state.LastCompatibilityLog=nil
+        end
+    else
+        state.LastCompatibilityLog=nil
+    end
+    vm.HB_CanLoad=canLoad
+    return incompatibility
+end
+
 local function Update()
     local page,host,footer=Walk(Ext.UI.GetRoot())
     presetPageActive=(page~=nil)
@@ -409,6 +455,7 @@ local function Update()
         if pending.Owner==tostring(page) then
             local lip=Data.LipSubset(pending.Preset)
             local horn=Data.HornSubset(pending.Preset)
+            local eyes=Data.EyeSubset(pending.Preset)
             local function Check(subset)
                 if not subset then return true,nil end
                 local ok,matched,reason=pcall(Data.Matches,context,subset)
@@ -440,6 +487,25 @@ local function Update()
                     Log('HORN_RETRY_FAILED '..tostring(why))
                 end
             end
+            local eyeMatch,eyeReason=Check(eyes)
+            if eyes and not retried and not eyeMatch and not pending.EyeRetried then
+                pending.EyeRetried=true
+                EyeLog('EYE_DELAYED_RETRY '..tostring(eyeReason),context,pending.Preset)
+                local reapplied,result=pcall(Data.ApplyAvailable,context,eyes)
+                if reapplied then
+                    -- Replace only stale eye checks/errors, leaving unrelated
+                    -- verification and its original diagnostics untouched.
+                    for i=#pending.Result.Checks,1,-1 do
+                        if pending.Result.Checks[i].Label=='Eye colours' then table.remove(pending.Result.Checks,i) end
+                    end
+                    for i=#pending.Result.Skipped,1,-1 do
+                        if pending.Result.Skipped[i]:match('^Eye colours:') then table.remove(pending.Result.Skipped,i) end
+                    end
+                    for _,check in ipairs(result.Checks) do pending.Result.Checks[#pending.Result.Checks+1]=check end
+                    for _,reason in ipairs(result.Skipped) do pending.Result.Skipped[#pending.Result.Skipped+1]=reason end
+                    retried=true
+                else Log('EYE_RETRY_FAILED '..tostring(result)) end
+            end
             if retried then
                 pending.Due=Ext.Timer.MonotonicTime()+750
                 verification=pending
@@ -447,6 +513,9 @@ local function Update()
             end
             lipMatch,lipReason=Check(lip)
             hornMatch,hornReason=Check(horn)
+            eyeMatch,eyeReason=Check(eyes)
+            EyeLog('EYE_DELAYED_VERIFY matched='..tostring(eyeMatch)..'; reason='..tostring(eyeReason),context,pending.Preset)
+            if not eyeMatch then Log('EYE_UNRESTORED '..tostring(eyeReason)) end
             local success,retained,skipped=pcall(Data.VerifyAvailable,context,pending.Result)
             Log('CHIN_DELAYED_VERIFY '..ChinTrace(context))
             LipLog('LIP_DELAYED_VERIFY matched='..tostring(lipMatch)
@@ -467,7 +536,7 @@ local function Update()
             else
                 -- A genuinely unverifiable load still reports a failure;
                 -- do not claim success when nothing can be confirmed.
-                state.Status='No saved appearance settings could be verified. Available changes were kept.'
+                state.Status=HB_UILoc("No saved appearance settings could be verified. Available changes were kept.")
                 Log('Preset verification: '..tostring(success and table.concat(skipped,'; ') or retained),context)
             end
             pcall(Ext.IO.SaveFile,'HomeBrew/Diagnostics/HB_VisualPresets_LastLoad.txt',table.concat(messages,'\n'))
@@ -560,9 +629,9 @@ local function Update()
     if state.VisibilityLog~=visibility then state.VisibilityLog=visibility;Log(visibility) end
     if state.ClearName then vm.HB_Name='';state.ClearName=false end
     if Ext.Timer.MonotonicTime()>=state.NoticeUntil then state.Notice='' end
-    vm.HB_Notice=state.Notice
+    vm.HB_Notice=HB_UILoc(state.Notice)
     vm.HB_DeleteConfirm=state.DeleteId~=nil
-    vm.HB_DeleteLabel=state.DeleteId and 'Confirm Delete' or 'Delete'
+    vm.HB_DeleteLabel=HB_UILoc(state.DeleteId and 'Confirm Delete' or 'Delete')
     vm.HB_Open=visible and state.Mode~=''
     vm.HB_Visible=visible
     vm.HB_Gear_Visible=gearVisible
@@ -583,30 +652,10 @@ local function Update()
     vm.HB_SaveMode=state.Mode=='Save';vm.HB_LoadMode=state.Mode=='Load'
     vm.HB_Confirm=state.Confirm;vm.HB_Busy=pendingWrite~=nil or verification~=nil
     vm.HB_CanSave=not storageError and not pendingWrite and not verification
-    vm.HB_CanDelete=not storageError and not pendingWrite and not verification and PresetSelected()~=nil
-    local canLoad=false
-    local incompatibility=nil
-    if vm.HB_CanDelete and not state.DeleteId then
-        local entry=PresetSelected()
-        local ok,err=pcall(Data.ValidateAvailable,context,entry.Appearance)
-        canLoad=ok
-        if not ok then
-            incompatibility=tostring(err):gsub('^.-:%d+: ','')
-            local summary='PRESET_LOAD_UNAVAILABLE name='..tostring(entry.Name)
-                ..'; reason='..incompatibility..'; '..Data.CompatibilityTrace(context,entry.Appearance)
-            if state.LastCompatibilityLog~=summary then
-                state.LastCompatibilityLog=summary;Log(summary)
-            end
-        else
-            state.LastCompatibilityLog=nil
-        end
-    else
-        state.LastCompatibilityLog=nil
-    end
-    vm.HB_CanLoad=canLoad
-    vm.HB_Status=storageError or (state.Status~='' and state.Status or
-        (state.Mode=='Load' and incompatibility or ''))
-    vm.HB_Title=state.Mode=='Save' and 'Save Character Appearance' or 'Load Character Appearance'
+    local incompatibility=UpdateLoadEligibility(vm,visible,context)
+    vm.HB_Status=HB_UILoc(storageError or (state.Status~="" and state.Status or
+        (state.Mode=='Load' and incompatibility or '')))
+    vm.HB_Title=HB_UILoc(state.Mode=='Save' and 'Save Character Appearance' or 'Load Character Appearance')
 end
 
 local function Persist()
@@ -638,7 +687,7 @@ local function Persist()
         state.Name='';state.ClearName=true;state.Status=''
         if write.Kind=='Delete' then
             state.Selected=#presets>0 and 0 or -1
-            if #presets==0 then state.Status='No presets saved yet.' end
+            if #presets==0 then state.Status=HB_UILoc("No presets saved yet.") end
         else state.Mode='';Notice('Preset Saved') end
         Log(write.Kind..' completed: '..write.Name)
     else
@@ -660,13 +709,26 @@ local scopeWorkQueued=false
 local nextScopeWork=0
 Ext.Events.Tick:Subscribe(function()
     Persist()
+    -- Use the shared, main-thread-safe boolean snapshot rather than scheduling
+    -- a second shallow Noesis scan every 950 ms in ordinary gameplay. An active
+    -- editor still gets its original close/cleanup pass; an unknown snapshot
+    -- remains fail-open. Persistence and pending reports are independent.
+    local mayBeOpen=presetPageActive or MenuScope.MaybeOpen('Presets')
+    if not mayBeOpen then
+        if scopeOpen or nextScopeWork~=0 then
+            scopeOpen=false
+            lastScopePoll=-100000
+            nextScopeWork=0
+        end
+        if not reportDirty then return end
+    end
     local now=Ext.Timer.MonotonicTime()
     if reportDirty and now>=nextReportWrite then
         nextReportWrite=now+1000
         local ok,saved=pcall(Ext.IO.SaveFile,REPORT,table.concat(messages,'\n'))
         reportDirty=not ok or saved==false
     end
-    if scopeWorkQueued or now<nextScopeWork or not defer then return end
+    if not mayBeOpen or scopeWorkQueued or now<nextScopeWork or not defer then return end
     nextScopeWork=now+(presetPageActive and 150 or scopeOpen and 250 or 950)
     scopeWorkQueued=true
     local ok,err=pcall(defer,function()

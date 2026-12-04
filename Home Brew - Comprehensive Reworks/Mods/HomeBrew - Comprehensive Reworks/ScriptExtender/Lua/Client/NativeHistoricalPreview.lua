@@ -97,6 +97,8 @@ local previewResources, previewOther = {}, {}
 -- staging callbacks. A named HB table avoids exceeding the large editor's
 -- Lua top-level local-variable limit; it is cleared on each respec session.
 HB_MULTIFACETED_UI={Unchecked={}}
+-- Cached UI-only localization lookup; no new Lua locals in this large script.
+HB_MULTIFACETED_UI.UIText=Ext.Require("Shared/HB_UILocalization.lua")
 -- Class/SubClass SelectSpells with multiple slots is one BG3 selector.
 -- Virtual empty slots are UI-only until a valid replacement is staged.
 HB_CLASS_SPELL_UI={Unchecked={}}
@@ -235,9 +237,9 @@ local HB_PASSIVE_PAIR_FEATS = {
         Ids={"AdaptivePlating","ArcaneCalibrationMatrix","AutomatedArcaneSuppression","CastleDefense","DeadZoneCalibration","ElementalPayload","EmergencyPowerCell","FailsafeInjection","IncendiaryRounds","KineticFeedbackLoop","LikeClockwork","ModularAugmentation","NaniteDispersionField","Overclocked","PrecisionRifling","RecoilCompensation","Safeguard","SpeedLoader","SyntheticActionEconomy","VitalAim"}},
 }
 
--- A new Multifaceted uses separate native choices but only one staged feat
--- transaction. These source catalogs are the exact HB PassiveLists.lsx rows.
-HB_MULTIFACETED_NEW={Feat="be0889d2-f9aa-472d-b942-592bff0f1ef3"}
+-- Legacy Multifaceted selector helpers are inactive for the fixed-passive feat.
+-- Accord and shared historical UI helpers still use this namespace.
+HB_MULTIFACETED_NEW={}
 HB_MULTIFACETED_NEW.Catalog={
     Archetype={"AT_None","AT_ArcanePrecision","AT_ChaoticFortune","AT_CombatMastery","AT_ControlledAggro","AT_DeepenedResolve","AT_EmpoweredSummons","AT_FortifiedArmour","AT_ImposingWill","AT_IronBreaker","AT_IronFists","AT_MartialBalance","AT_MartialPrecision","AT_MeasuredArcana","AT_QuickReflexes","AT_ReactiveRetribution","AT_RestorativeTouch","AT_TemperedBody","AT_TemperedMind","AT_UncheckedForce","AT_WeaveBreaker"},
     Trait={"CT_None","CT_AdrenalineSurge","CT_BlindEmotions","CT_BloodyResults","CT_BorrowedTime","CT_BreatheDeep","CT_ConfidentlyIncorrect","CT_CriticalLoss","CT_Crybaby","CT_DelusionsintheDark","CT_Gambler","CT_GentleGiant","CT_GildedPilfer","CT_GlassCannon","CT_HandsofCalamity","CT_HastyReflexes","CT_Haymaker","CT_HealthyChills","CT_HeavyHanded","CT_Hyperfixation","CT_Ironbourne","CT_ImmovableBoulder","CT_Lefty","CT_LetMeSoloThem","CT_LoneWolf","CT_Narcoleptic","CT_NaturalMedium","CT_Overcharged","CT_OverlyDifficult","CT_Packing","CT_PlanarSkipping","CT_ReactiveLoss","CT_Reckless","CT_SlowRoller","CT_SplitFocus","CT_Stinky","CT_SunlightAversion","CT_Unhinged","CT_UnstableSource","CT_WaningImmortality","CT_Wretch"},
@@ -506,7 +508,6 @@ local HB_FEAT_XML_RULES = {
     ["8a87461fd8dd4f5b9098ded714f6c8aa00017"]={Kind="PassiveChoices",Choices="two class passives"}, -- Class Specialist: Wizard
     ["8a87461fd8dd4f5b9098ded714f6c8aa00023"]={Kind="ElementChoices",Choices="two selected elemental damage types"}, -- Elemental Adept
     ["8a87461fd8dd4f5b9098ded714f6c8aa2d1f2"]={Kind="PassiveChoices",Choices="two class passives"}, -- Class Specialist: Zetherist
-    ["8a87461fd8dd4f5b9098ded714sdf68878d07"]={Kind="MixedChoices",Choices="an archetype, a character trait, and four skill proficiencies"}, -- Multifaceted
     ["9280d9ee-964f-4d64-bed7-4f12394c4546"]={Kind="SubclassGrant",Choices="a chosen subclass feature package and a base-class prerequisite"}, -- Yokebreaker: Way of the Arcane
     ["94c029af-fb65-4fbe-b723-613f9b0d233e"]={Kind="SubclassGrant",Choices="a chosen subclass feature package and a base-class prerequisite"}, -- Yokebreaker: College of Moriendi
     ["97d0cd5c-578a-4801-8d05-b8abd2eb0370"]={Kind="SubclassGrant",Choices="a chosen subclass feature package and a base-class prerequisite"}, -- Yokebreaker: Circle of the Totemic
@@ -1542,11 +1543,11 @@ local function BuildPassiveRows(vm)
     passiveRows={}
     local panel,panels=ActivePanel()
     vm.HB_PassiveAvailable=(panel~=nil)
-    vm.HB_PassiveGroupName=panel and (panel.Title.."  ("..passiveGroupIndex.."/"..#panels..")")
+    vm.HB_PassiveGroupName=panel and HB_MULTIFACETED_UI.UIText("[1] ([2]/[3])", HB_MULTIFACETED_UI.UIText(panel.Title), passiveGroupIndex, #panels)
         or "No editable historical selections at this level"
     vm.HB_PassiveCanPrevious=panel~=nil and #panels>1
     vm.HB_PassiveCanNext=panel~=nil and #panels>1
-    vm.HB_NativePanelTitle=panel and panel.Title or "Class Progression"
+    vm.HB_NativePanelTitle=panel and HB_MULTIFACETED_UI.UIText(panel.Title) or HB_MULTIFACETED_UI.UIText("Class Progression")
     if not panel then
         vm.HB_PassiveGuide="Move the level slider to review your historical choices."
         return
@@ -1655,7 +1656,7 @@ local HB_SOURCE_FEAT_CONTRACTS={
     ["3fe71254-d1b2-44c7-886c-927552fe5f2e"]={s=false,r=false}, -- MartialAdept
     ["019564a0-f136-4139-94ea-040f94bbaf19"]={s=false,r=false}, -- MasonryofChaos
     ["c02f22c9-9a06-4001-b917-4d5cf09be399"]={s=false,r=false}, -- MeleeExpertise
-    ["be0889d2-f9aa-472d-b942-592bff0f1ef3"]={s=true,r=false}, -- Multifaceted
+    ["be0889d2-f9aa-472d-b942-592bff0f1ef3"]={s=false,r=false}, -- Multifaceted
     ["e8d1e7f6-d841-48ff-a83c-f1aaa16597ff"]={s=false,r=false}, -- Performer
     ["ed4e367d-d136-4285-abac-077147e84cf2"]={s=false,r=false}, -- PsionicDominance
     ["b153e75c-27a2-4412-95cd-60b477121679"]={s=false,r=false}, -- ReactiveAssault
@@ -2140,14 +2141,24 @@ function HB_NATIVE_L1_SLIDER.OriginalFirstPassiveFreed(id)
     return found
 end
 
-local function HistoricalPassiveTakenOnOtherLevel(id,excludedLevel)
+-- Optional renderIndex collects the first eligible owner of every ID in one pass.
+local function HistoricalPassiveTakenOnOtherLevel(id,excludedLevel,renderIndex)
     id=tostring(id or "")
-    if id=="" then return nil end
+    if id=="" and not renderIndex then return nil end
     -- Exact native L1 selections take priority over the original saved
     -- L1 choice: a displaced later row may not reselect its conflict.
-    if excludedLevel~=1 and (HB_NATIVE_L1_SLIDER.LiveFirstPassiveIds or {})[id]
-        and not HB_NATIVE_L1_SLIDER.OriginalFirstPassiveFreed(id) then
-        return 1
+    local live=HB_NATIVE_L1_SLIDER.LiveFirstPassiveIds or {}
+    if excludedLevel~=1 then
+        if renderIndex then
+            for candidate,selected in pairs(live) do
+                if type(candidate)=="string" and candidate~="" and selected
+                    and not HB_NATIVE_L1_SLIDER.OriginalFirstPassiveFreed(candidate) then
+                    renderIndex[candidate]=1
+                end
+            end
+        elseif live[id] and not HB_NATIVE_L1_SLIDER.OriginalFirstPassiveFreed(id) then
+            return 1
+        end
     end
     for level=1,maximum do
         if level~=excludedLevel then
@@ -2159,9 +2170,11 @@ local function HistoricalPassiveTakenOnOtherLevel(id,excludedLevel)
                     local key=tostring(group.SelectorId).."|"..tostring(group.PassiveList).."|"..original
                     local empty=level>=2
                         and ((HB_NATIVE_L1_SLIDER.DisplacedPassiveSlots or {})[level] or {})[key]
-                    if not empty and tostring(stages[key] or original)==id
-                        and not (level==1 and HB_NATIVE_L1_SLIDER.OriginalFirstPassiveFreed(id)) then
-                        return level
+                    local effective=tostring(stages[key] or original)
+                    if not empty and (renderIndex and effective~="" and renderIndex[effective]==nil
+                            or not renderIndex and effective==id)
+                        and not (level==1 and HB_NATIVE_L1_SLIDER.OriginalFirstPassiveFreed(effective)) then
+                        if renderIndex then renderIndex[effective]=level else return level end
                     end
                 end
             end
@@ -2790,25 +2803,25 @@ local function UpdateVM()
     vm.HB_NativeMaxLevel = maximum
     vm.HB_NativeSelectedLevel = currentLevel
     vm.HB_NativeTitle = HB_NATIVE_L1_SLIDER.FullRespecChanged
-        and "Class/Subclass Changed - Switching to Full Respec"
-        or ("Level: %d/%d"):format(currentLevel, maximum)
+        and HB_MULTIFACETED_UI.UIText("Class/Subclass Changed - Switching to Full Respec")
+        or HB_MULTIFACETED_UI.UIText("Level: [1]/[2]", currentLevel, maximum)
     vm.HB_NativeSliderEnabled = not HB_NATIVE_L1_SLIDER.FullRespecChanged
     vm.HB_NativeFullRespecChanged = HB_NATIVE_L1_SLIDER.FullRespecChanged
     vm.HB_NativeNormalLevelLabelVisible = not HB_NATIVE_L1_SLIDER.FullRespecChanged
     local levelChoices=(snapshot[currentLevel] or {}).LevelChoices or {}
     local cls=levelChoices.Class and Label(levelChoices.Class) or "Not recorded"
-    vm.HB_NativeLevelSummary="Recorded class at this level: "..tostring(cls)
+    vm.HB_NativeLevelSummary=HB_MULTIFACETED_UI.UIText("Recorded class at this level: [1]", tostring(cls))
     if levelChoices.HistoryAvailable==false then
         local present={}
         for _,entry in ipairs(levelChoices.CurrentClasses or {}) do
             present[#present+1]=Label(entry.Name).." "..tostring(entry.Level or "?")
         end
-        vm.HB_NativeLevelSummary="Level-up history unavailable"
-            ..(#present>0 and (" · Current build: "..table.concat(present,", ")) or "")
+        vm.HB_NativeLevelSummary=HB_MULTIFACETED_UI.UIText("Level-up history unavailable")
+            ..(#present>0 and HB_MULTIFACETED_UI.UIText(" · Current build: [1]", table.concat(present,", ")) or "")
     end
-    vm.HB_NativeChoices = DescribeLevel(currentLevel)
-    vm.HB_NativeHelp = "Historical selections are staged here; apply them together in Edit Build."
-    vm.HB_NativeReadout = nativeReadout
+    vm.HB_NativeChoices = HB_MULTIFACETED_UI.UIText(DescribeLevel(currentLevel))
+    vm.HB_NativeHelp = HB_MULTIFACETED_UI.UIText("Historical selections are staged here; apply them together in Edit Build.")
+    vm.HB_NativeReadout = HB_MULTIFACETED_UI.UIText(nativeReadout)
     vm.HB_NativeHostTestActive = nativePilotActive or HB_NATIVE_L1_SLIDER.Screen
         or HB_NATIVE_L1_SLIDER.Pending or (previewOpen and nativeCancelAwaitingDecision)
     vm.HB_NativeLevelOneChoicesPending = HB_NATIVE_L1_SLIDER.NativeLevelOneChoicesPending()
@@ -2816,23 +2829,23 @@ local function UpdateVM()
     -- One warning for every recorded choice family, including maneuvers and
     -- metamagic. Multiple unresolved levels share the same concise message.
     vm.HB_NativeLevelOnePendingWarning = conflictLevel
-        and "Choices Pending at Later Level" or ""
+        and HB_MULTIFACETED_UI.UIText("Choices Pending at Later Level") or ""
     vm.HB_NativeCommitErrorVisible = (nativeCommitError~="")
     vm.HB_NativeCommitError = nativeCommitError
     vm.HB_NativeHostTestReport = nativePilotReport
     vm.HB_PassiveFeedback = passiveFeedback
     local panel,panels=ActivePanel()
     local countStaged=LocalHistoricalStageCount()
-    vm.HB_NativePendingSummary = ("%d pending edits · Review before applying"):format(countStaged)
+    vm.HB_NativePendingSummary = HB_MULTIFACETED_UI.UIText("[1] pending edits · Review before applying", countStaged)
     vm.HB_NativeCanRevertGroup=(StagedCountForPanel(panel)>0 or armedFrom~=nil)
-    vm.HB_NativeModeNotice = CurrentNativeModeNotice(panel)
+    vm.HB_NativeModeNotice = HB_MULTIFACETED_UI.UIText(CurrentNativeModeNotice(panel))
     vm.HB_NativeCanPreviousLevel = currentLevel>1
     vm.HB_NativeCanNextLevel = currentLevel<maximum
     vm.HB_NativeCanPreviousChoiceLevel = NearestChoiceLevel(-1)~=nil
     vm.HB_NativeCanNextChoiceLevel = NearestChoiceLevel(1)~=nil
     vm.HB_NativeChoiceLevelMap = ChoiceLevelMap()
     vm.HB_NativeFeatPreviewAvailable=nativePilotActive and IsRecordedFeatPanel(panel)
-    vm.HB_NativeFeatPreviewText=nativeFeatPreview and "Use Tested Checkbox Menu" or "Preview BG3 Feat Menu"
+    vm.HB_NativeFeatPreviewText=HB_MULTIFACETED_UI.UIText(nativeFeatPreview and "Use Tested Checkbox Menu" or "Preview BG3 Feat Menu")
     -- Exact CCLevelUp spell choices render directly in the original BG3
     -- native spell selector. Unverified spellbook/progression observations
     -- remain read-only; no developer-only activation controls are displayed.
@@ -2842,12 +2855,12 @@ local function UpdateVM()
     vm.HB_NativeSpellEditText=""
     local count=#panels
     vm.HB_NativeGroupNavVisible=false -- every group is a native left-side subtab
-    vm.HB_PassiveGroupName=panel and (panel.Title.." ("..passiveGroupIndex.."/"..count..")")
+    vm.HB_PassiveGroupName=panel and HB_MULTIFACETED_UI.UIText("[1] ([2]/[3])", HB_MULTIFACETED_UI.UIText(panel.Title), passiveGroupIndex, count)
         or (levelChoices.HistoryAvailable==false and "Original level-up history unavailable"
             or "No editable historical selections at this level")
     vm.HB_PassiveCanPrevious=count>1 and passiveGroupIndex>1
     vm.HB_PassiveCanNext=count>1 and passiveGroupIndex<count
-    vm.HB_NativePanelTitle=panel and panel.Title
+    vm.HB_NativePanelTitle=panel and HB_MULTIFACETED_UI.UIText(panel.Title)
         or (levelChoices.HistoryAvailable==false and "History unavailable" or "No editable selections")
 end
 local function Register()
@@ -2963,18 +2976,18 @@ local function Bind()
     vm.HB_NativeCanPreviousChoiceLevel = NearestChoiceLevel(-1)~=nil
     vm.HB_NativeCanNextChoiceLevel = NearestChoiceLevel(1)~=nil
     vm.HB_NativeChoiceLevelMap = ChoiceLevelMap()
-    vm.HB_NativePendingSummary = "0 pending edits · Review before applying"
+    vm.HB_NativePendingSummary = HB_MULTIFACETED_UI.UIText("[1] pending edits · Review before applying", 0)
     vm.HB_NativeCanRevertGroup = false
-    vm.HB_NativeModeNotice = "Recorded historical selections"
-    vm.HB_NativeTitle = "Level: 1/1"
+    vm.HB_NativeModeNotice = HB_MULTIFACETED_UI.UIText("Recorded historical selections")
+    vm.HB_NativeTitle = HB_MULTIFACETED_UI.UIText("Level: 1/1")
     vm.HB_NativeSliderEnabled = true
     vm.HB_NativeFullRespecChanged = false
     vm.HB_NativeNormalLevelLabelVisible = true
     vm.HB_NativeLevelSummary=""
     vm.HB_NativeChoices = ""
     vm.HB_NativeHelp = ""
-    vm.HB_NativePanelTitle = "Class Progression"
-    vm.HB_NativeReadout = nativeReadout
+    vm.HB_NativePanelTitle = HB_MULTIFACETED_UI.UIText("Class Progression")
+    vm.HB_NativeReadout = HB_MULTIFACETED_UI.UIText(nativeReadout)
     vm.HB_NativeHostTestActive = nativePilotActive or HB_NATIVE_L1_SLIDER.Screen
         or HB_NATIVE_L1_SLIDER.Pending or (previewOpen and nativeCancelAwaitingDecision)
     vm.HB_NativeLevelOneChoicesPending=false
@@ -4430,16 +4443,18 @@ end
 -- already a player-recorded historical choice elsewhere. Never scan the
 -- current spellbook for this: its acquisition level may be unprovable.
 -- Edits staged at another level are included in the effective history.
-local function SpellChosenAtOtherHistoricalLevel(id,excludedLevel)
+-- Optional renderIndex is a per-build display index, never a validation cache.
+local function SpellChosenAtOtherHistoricalLevel(id,excludedLevel,renderIndex)
     id=tostring(id or "")
-    if id=="" then return nil end
+    if id=="" and not renderIndex then return nil end
     for level=1,maximum do
         if level~=excludedLevel then
             local choices=(snapshot[level] or {}).LevelChoices or {}
             for _,row in ipairs(choices.OtherChoices or {}) do
                 if row.Kind=="Spell" or row.Kind=="Cantrip" then
                     local replacements=previewOther[level] or {}
-                    local effective=tostring(replacements[ChoiceKey(row)] or row.From or "")
+                    local key=ChoiceKey(row)
+                    local effective=tostring(replacements[key] or row.From or "")
                     -- Only a verified live native first-level spell may
                     -- replace its original historical identity in the UI.
                     -- The authoritative server still rechecks BG3's commit.
@@ -4448,9 +4463,12 @@ local function SpellChosenAtOtherHistoricalLevel(id,excludedLevel)
                         and tostring(row.From)==live.From then effective=live.To end
                     -- A cleared historical slot has no selected spell.
                     local cleared=HB_NATIVE_L1_SLIDER.DisplacedSpellSlots or {}
-                    if not (level>=2 and cleared[level] and cleared[level][ChoiceKey(row)])
-                        and effective==id then
-                        return level
+                    if not (level>=2 and cleared[level] and cleared[level][key]) then
+                        if renderIndex then
+                            if type(effective)=="string" and effective~="" and renderIndex[effective]==nil then
+                                renderIndex[effective]=level
+                            end
+                        elseif effective==id then return level end
                     end
                 end
             end
@@ -4932,7 +4950,7 @@ function HB_MULTIFACETED_UI.SelectorDescription(panel)
     return ""
 end
 
-local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelIndex,displayRefs,displayScanned,modelGeneration)
+local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelIndex,displayRefs,displayScanned,modelGeneration,renderCache)
     local root=Ext.UI.Instantiate("se::"..historicalSpellRootType)
     if not root then error("Historical spell selector model unavailable") end
     local observedMode=panel.Kind=="ObservedSpell"
@@ -5033,7 +5051,7 @@ local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelI
             end
             filters.School=label
             root.HB_MenuOpen=false
-            root.HB_Header="Spell School: "..label
+            root.HB_Header=HB_MULTIFACETED_UI.UIText("Spell School: [1]", HB_MULTIFACETED_UI.UIText(label))
             Log("NATIVE_SPELL_FILTER level="..expectedLevel.." tab="..panelIndex
                 .." school="..label.." damage="..filters.Damage)
             if ApplyFilterInPlace then ApplyFilterInPlace() end
@@ -5052,21 +5070,21 @@ local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelI
             end
             filters.Damage=label
             root.HB_DamageMenuOpen=false
-            root.HB_DamageHeader="Damage Type: "..label
+            root.HB_DamageHeader=HB_MULTIFACETED_UI.UIText("Damage Type: [1]", HB_MULTIFACETED_UI.UIText(label))
             Log("NATIVE_SPELL_FILTER level="..expectedLevel.." tab="..panelIndex
                 .." school="..filters.School.." damage="..label)
             if ApplyFilterInPlace then ApplyFilterInPlace() end
             RefreshHistoricalFilter("spell damage filter")
         end)
     end
-    root.Title=observedMode and (panel.Title or "Observed Spells (View Only)")
-        or (isCantrip and "Choose a Cantrip" or "Choose a Spell")
-    root.Description=(genericSpell or classSpellGroup or panel.GroupedLevelOne) and "" or (observedMode and (currentBook
+    root.Title=HB_MULTIFACETED_UI.UIText(observedMode and (panel.Title or "Observed Spells (View Only)")
+        or (isCantrip and "Choose a Cantrip" or "Choose a Spell"))
+    root.Description=HB_MULTIFACETED_UI.UIText((genericSpell or classSpellGroup or panel.GroupedLevelOne) and "" or (observedMode and (currentBook
         and "Current spellbook spells. Their acquisition level and original source cannot be determined from this list. View only; not historical choices."
         or "These IDs occur in progression records at this level. They may be automatic class or subclass grants, not player choices. View only.")
         or (CanStageNativeSpell(panel)
             and HB_MULTIFACETED_UI.SelectorDescription(panel)
-            or "Historical spell selection is read-only until its recorded source can be verified."))
+            or "Historical spell selection is read-only until its recorded source can be verified.")))
     root.IsCantrips=isCantrip
     root.IsActions=false
     root.MaxAddedCount=(classSpellGroup and panel.MaxChoices)
@@ -5098,14 +5116,31 @@ local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelI
     local reusedIcons=0
     displayRefs=displayRefs or {}
     displayScanned=displayScanned or 0
+    -- Rank and ownership caches belong only to this synchronous model build.
+    -- Staging and Confirm still read current history and stats directly.
+    local function RenderRank(id)
+        id=tostring(id or "")
+        local cached=renderCache.Ranks[id]
+        if cached==nil then
+            cached=HistoricalSpellRankClient(id)
+            if cached==nil then cached=false end
+            renderCache.Ranks[id]=cached
+        end
+        if cached==false then return nil end
+        return cached
+    end
+    if not observedMode and not renderCache.SpellOwnership then
+        renderCache.SpellOwnership={}
+        SpellChosenAtOtherHistoricalLevel(nil,currentLevel,renderCache.SpellOwnership)
+    end
     local currentOriginalRank=(classSpellGroup
-        and HistoricalSpellRankClient(tostring((panel.Rows[1] or {}).From or "")))
+        and RenderRank(tostring((panel.Rows[1] or {}).From or "")))
         or (accordRecorded and panel.GroupedLevelOne
-        and HistoricalSpellRankClient(tostring((panel.Rows[1] or {}).From or "")))
+        and RenderRank(tostring((panel.Rows[1] or {}).From or "")))
         or (accordMulti and 0)
         or (genericSpell and (panel.SpellCantrip and 0 or -1))
         or (not observedMode and panel.Other
-            and HistoricalSpellRankClient(tostring(panel.Other.From or "")) or nil)
+            and RenderRank(tostring(panel.Other.From or "")) or nil)
     -- Native spell templates are shared with vanilla character creation.
     -- Disable *both* select and deselect on observation-only or unverified
     -- historical groups, rather than presenting an inert clickable spell.
@@ -5158,7 +5193,7 @@ local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelI
                         local mapped=(previewOther[recordedLevel] or {})[ChoiceKey(recorded)]
                         local known=tostring(mapped or recorded.From or "")
                         if known~="" and not listed[known]
-                            and HistoricalSpellRankClient(known)==currentOriginalRank then
+                            and RenderRank(known)==currentOriginalRank then
                             orderedOptions[#orderedOptions+1]={PassiveId=known, Name=known}
                             listed[known]=true
                         end
@@ -5180,7 +5215,7 @@ local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelI
                 for _,record in ipairs(recorded[source] or {}) do
                     local id=tostring(record.Id or "")
                     if id~="" and not listed[id]
-                        and HistoricalSpellRankClient(id)==currentOriginalRank then
+                        and RenderRank(id)==currentOriginalRank then
                         listed[id]=true
                         observedOnly[id]=source
                         orderedOptions[#orderedOptions+1]={PassiveId=id,
@@ -5211,7 +5246,7 @@ local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelI
             entry.HB_HistoricalGeneration=expectedGeneration
             entry.HB_HistoricalPanelKind=tostring(panel.Kind or "")
             local takenLevel=not observedMode and not pickedSet[id]
-                and SpellChosenAtOtherHistoricalLevel(id,currentLevel) or nil
+                and renderCache.SpellOwnership[id] or nil
             local cleanName=HistoricalSpellDisplayName(id,Label(option))
             entry.Name=cleanName
             local iconId=HistoricalSpellIconId(id)
@@ -5266,7 +5301,7 @@ local function BuildNativeHistoricalSpellChoices(wrapper,panel,originalDC,panelI
             -- evaluate to nil here, aborting native page construction and
             -- exposing the obsolete editor panel on the host widget.
             entry.Selected=(observedMode==true or pickedSet[id]==true) and not (armed==true)
-            local rank=HistoricalSpellRankClient(id)
+            local rank=RenderRank(id)
             entry.HB_HistoricalRankText=(rank and rank>0) and tostring(rank) or ""
             local rankLabel=(rank==0 and "Cantrip") or
                 (rank and ("Level "..tostring(rank).." Spell")) or "Spell rank unknown"
@@ -5552,6 +5587,15 @@ local function BuildHistoricalModels(originalDC,modelGeneration)
     local selections={}
     local models=#panels>0 and panels or {false}
     local displayRefs,displayScanned=nil,nil
+    -- Only presentation uses these indices, and only for this rebuild.
+    local renderCache={Ranks={}}
+    local function PassiveTakenForRender(id)
+        if not renderCache.PassiveOwnership then
+            renderCache.PassiveOwnership={}
+            HistoricalPassiveTakenOnOtherLevel(nil,currentLevel,renderCache.PassiveOwnership)
+        end
+        return renderCache.PassiveOwnership[id]
+    end
     passiveRows={}
     for panelIndex,panelValue in ipairs(models) do
         local panel=panelValue or nil
@@ -5609,7 +5653,7 @@ local function BuildHistoricalModels(originalDC,modelGeneration)
                     and (((panel.Kind=="Passive" or panel.Kind=="PassivePairAdd"
                         or panel.Kind=="GenericPassiveAdd"
                         or (panel.Kind=="MultifacetedAdd" and panel.Section~="Skills"))
-                        and HistoricalPassiveTakenOnOtherLevel(id,currentLevel))
+                        and PassiveTakenForRender(id))
                         or (panel.Kind=="MultifacetedAdd" and panel.Section=="Skills"
                             and HistoricalSkillTakenOnOtherLevel(id,currentLevel))
                         or (panel.Kind=="Resource" and HistoricalResourceTakenOnOtherLevel(id,currentLevel))
@@ -5649,7 +5693,7 @@ local function BuildHistoricalModels(originalDC,modelGeneration)
                 displayRefs,displayScanned=BuildNativeSpellDisplayLookup(originalDC)
             end
             BuildNativeHistoricalSpellChoices(selection,panel,originalDC,panelIndex,
-                displayRefs,displayScanned,modelGeneration)
+                displayRefs,displayScanned,modelGeneration,renderCache)
         end
         details.NotSubPassiveSelectors[#details.NotSubPassiveSelectors+1]=selection
         selections[#selections+1]=selection
@@ -8323,10 +8367,6 @@ CaptureNative = function(source, detailed)
         UpdateVM()
         return
     end
-    local fields={}
-    for _,name in ipairs({"ClassPassives","ClassAndSubClassPassives","SelectableFeats","ClassSkills","ProgressionSpells","ProgressionCantrips"}) do
-        fields[#fields+1] = name .. "=" .. CollectionSummary(Read(vm,name))
-    end
     local stage = ValueLabel(Read(vm,"CharacterCreationStep"))
     local cls = ValueLabel(Read(vm,"SelectedClass"))
     local feat = ValueLabel(Read(vm,"SelectedFeat"))
@@ -8780,7 +8820,9 @@ _G.HB_NativeLevelBridge = {
         Log("NATIVE_HISTORY_INDEX available="..FormatLevelRanges(available)
             .." recorded="..FormatLevelRanges(recorded)
             .." observations="..FormatLevelRanges(observed))
-        ScanNative()
+        -- Detailed tree inventory is diagnostic only; the ordinary native
+        -- readout and all functional initialization still run below.
+        if _G.HB_DebugDiagnostics == true then ScanNative() end
         CaptureNative("open", false)
         -- The historical UI is now the primary Edit Build experience: move
         -- straight into the native renderer after the host has mounted. A
@@ -9055,8 +9097,8 @@ end
 -- The on-screen slider survives certain BG3 modal transitions even when
 -- its Noesis command and TwoWay-bound ViewModel are detached. Read its LIVE
 -- visual value, never a cached Lua proxy, as a last-resort user gesture.
-local function HistoricalSliderVisualValue()
-    local holder=UIWidget()
+local function HistoricalSliderVisualValue(holder)
+    holder=holder or UIWidget()
     if not holder then return nil end
     local ok,node=pcall(function() return holder:Find("HB_LiveHistoricalSlider") end)
     if not ok or not node then return nil end
@@ -9159,9 +9201,26 @@ if Ext.Events and Ext.Events.Tick and Ext.Events.Tick.Subscribe then
         tick=tick+1
         if not previewOpen or HB_NATIVE_L1_SLIDER.WatchQueued
             or not Ext.UI or not Ext.UI.Defer then return end
-        if tick%4~=0 and tick%6~=0 and tick%8~=0 and tick%12~=0
-            and tick%30~=0 and tick%120~=0 and tick%150~=0
-            and not queuedRefresh then return end
+        -- Queue only when at least one of the existing recovery tasks is
+        -- actually due. Keep every task's original cadence and recheck its
+        -- state again on the deferred UI thread.
+        if not (
+            (tick%8==0 and not nativePilotWrapping and not nativeCancelAwaitingDecision
+                and not nativeCommitPending and ApplyHistoricalSliderFromModel)
+            or (tick%12==0 and HB_NATIVE_L1_SLIDER.Screen
+                and not nativePilotWrapping and not nativeCommitPending)
+            or ((tick%4==0 or tick%6==0) and nativeCancelAwaitingDecision
+                and not nativePilotWrapping and not nativePilotActive)
+            or (tick%120==0 and nativeCancelAwaitingDecision)
+            or (tick%12==0 and nativeCancelRecoveryPending and not HB_NATIVE_L1_SLIDER.Screen
+                and not nativeCancelAwaitingDecision and not nativePilotWrapping)
+            or (tick%30==0 and HB_NATIVE_L1_SLIDER.Screen and not nativePilotWrapping)
+            or (tick%30==0 and nativePilotActive and not nativePilotWrapping and not nativeCommitPending)
+            or (queuedRefresh and not nativePilotActive and not nativePilotWrapping
+                and not HB_NATIVE_L1_SLIDER.Screen)
+            or (tick%150==0 and _G.HB_DebugDiagnostics==true
+                and (not reported.CharacterRespec or not reported.CharacterLevelUp))
+        ) then return end
         HB_NATIVE_L1_SLIDER.WatchQueued=true
         local watchTick=tick
         local ok,err=pcall(Ext.UI.Defer,function()
@@ -9176,9 +9235,12 @@ if Ext.Events and Ext.Events.Tick and Ext.Events.Tick.Subscribe then
         if tick % 8 == 0 and previewOpen and not nativePilotWrapping
             and not nativeCancelAwaitingDecision and not nativeCommitPending
             and ApplyHistoricalSliderFromModel then
-            local holder=CurrentVM()
+            -- Both values belong to the same live host. Reuse the lookup
+            -- within this callback only, never across Noesis frames.
+            local widget=UIWidget()
+            local holder=Read(widget,"DataContext")
             local value=tonumber(Read(holder,"HB_NativeSelectedLevel"))
-            local visual=HistoricalSliderVisualValue()
+            local visual=widget and HistoricalSliderVisualValue(widget) or nil
             if value and math.floor(value+0.5)~=currentLevel then
                 ApplyHistoricalSliderFromModel("bound value watcher")
             elseif visual and math.floor(visual+0.5)~=currentLevel then
@@ -9361,7 +9423,7 @@ if Ext.Events and Ext.Events.Tick and Ext.Events.Tick.Subscribe then
             if not ok then Log("Native passive UI refresh error: "..tostring(err));queuedRefresh=false end
             UpdateVM()
         end
-        if tick % 150 == 0 and previewOpen
+        if tick % 150 == 0 and previewOpen and _G.HB_DebugDiagnostics==true
             and (not reported.CharacterRespec or not reported.CharacterLevelUp) then
             pcall(ScanNative)
         end

@@ -106,19 +106,36 @@ Ext.Events.SessionLoaded:Subscribe(function()
     signalled = false
     lastPayload = nil
     generation = generation + 1
+    queued = false
+    lastUpdate = -100
 end)
 
+-- Cancel a failed deferred request without touching native UI outside Defer.
+local function Abort(message)
+    pending = false
+    signalled = false
+    queued = false
+    generation = generation + 1
+    Ext.Utils.Print("[HB Game Over] " .. message .. ". Use Esc > Load Game.")
+end
+
 Ext.Events.Tick:Subscribe(function()
-    if not pending or queued then return end
+    if not pending then return end
     local now = Ext.Timer.MonotonicTime()
+    if queued then
+        -- The normal timeout is checked inside Update; a stalled UI queue
+        -- must not keep the request active indefinitely.
+        if now - started > 10000 then Abort("Deferred UI request timed out") end
+        return
+    end
     if now - lastUpdate < 100 then return end
     lastUpdate = now
     queued = true
     local requestGeneration = generation
     local function Run()
+        if generation ~= requestGeneration then return end
         queued = false
-        
-        if not pending or generation ~= requestGeneration then return end
+        if not pending then return end
         local ok, message = pcall(Update)
         if not ok then
             pending = false
@@ -127,6 +144,13 @@ Ext.Events.Tick:Subscribe(function()
         end
     end
     
-    if defer then defer(Run) else queued=false end
+    if not defer then
+        Abort("Deferred UI API unavailable")
+        return
+    end
+    local accepted, result = pcall(defer, Run)
+    if (not accepted or result == false) and pending and generation == requestGeneration then
+        Abort("Deferred UI request failed")
+    end
 end)
 if _G.HB_DebugConsole == true then Ext.Utils.Print("[HB Game Over] Client panel listener loaded.") end

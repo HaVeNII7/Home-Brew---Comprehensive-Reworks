@@ -154,7 +154,7 @@
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000z" version="1">Death knells drum rhythmic your approach, commanding the grave to falter. Your song is one of savage necromancy, a metallic warning to those who dare to listen closely.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Damage/Summoner</content>
 
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f0001" version="1">Requiescat in Pace</content>
-	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000a" version="1">When you deal damage to a non-allied target, you deal additional Necrotic damage equal to your levels in Bard. This bonus does not apply to damage dealt with an off-hand weapon.&lt;br&gt;&lt;br&gt;Upon reaching a state of &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;, you may summon three skeletons, eternally cursed to dance to your rhythm, &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frightening&lt;/LSTag&gt; nearby enemies and afflicting them with &lt;LSTag Type="Status" Tooltip="CHILL_TOUCH"&gt;Bone Chill&lt;/LSTag&gt;.</content>
+	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000a" version="1">When you deal damage to a non-allied target, you deal additional Necrotic damage equal to your levels in Bard.&lt;br&gt;&lt;br&gt;Upon reaching a state of &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;, you may summon three skeletons, eternally cursed to dance to your rhythm, &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frightening&lt;/LSTag&gt; nearby enemies and afflicting them with &lt;LSTag Type="Status" Tooltip="CHILL_TOUCH"&gt;Bone Chill&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f0002" version="1">Grave Chill</content>
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000b" version="1">Enemies in range of your &lt;LSTag Type="Spell" Tooltip="Shout_Bard_Perform_Whistle"&gt;Performance&lt;/LSTag&gt; are afflicted with &lt;LSTag Type="Status" Tooltip="CHILL_TOUCH"&gt;Bone Chill&lt;/LSTag&gt;.</content>
@@ -166,7 +166,7 @@
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000d" version="1">While &lt;LSTag Type="Spell" Tooltip="Shout_Bard_Perform_Whistle"&gt;Performing&lt;/LSTag&gt; in combat, killing an enemy will create a skeletal involucre from their corpse.</content>
 
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f0005" version="1">Bardic Necrosis</content>
-	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000e" version="1">All Necromancy based Spells and &lt;LSTag Tooltip="Cantrip"&gt;Cantrips&lt;/LSTag&gt; make both their &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and Damage Rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;</content>
+	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000e" version="1">Necromancy based Spells and &lt;LSTag Tooltip="Cantrip"&gt;Cantrips&lt;/LSTag&gt; deal the maximum amount of damage possible.</content>
 
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f0006" version="1">Ars Moriendi</content>
 	<content contentuid="h279a572b5d5e5f6e8f5e3g62e52f2e5f000f" version="1">Necromancy based Spells and &lt;LSTag Tooltip="Cantrip"&gt;Cantrips&lt;/LSTag&gt; that only select one target can now select an additional target, or the same target twice.</content>
@@ -177,7 +177,7 @@
 	<content contentuid="e334c34320a546bea6b4e7636363749bzzzzz" version="1">Within music lies the beating heart of nostalgia. And within that nostalgia, power is cultivated through a lifetime of experience. You manifest that experience in displays of raw intensity that only music can convey.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Control/Damage</content>
 
 	<content contentuid="e334c34320a546bea6b4e7636363749b00001" version="1">The Sufferer and the Witness</content>
-	<content contentuid="e334c34320a546bea6b4e7636363749b0000a" version="1">When you deal damage to a non-allied target, you deal additional [1]. This bonus does not apply to damage dealt with an off-hand weapon and grows in strength alongside your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon reaching a state of &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;, you may deal [2] to all enemies within [3], potentially &lt;LSTag Type="Status" Tooltip="MAG_THUNDER_REVERBERATION"&gt;Reverberating&lt;/LSTag&gt; them.</content>
+	<content contentuid="e334c34320a546bea6b4e7636363749b0000a" version="1">When you deal damage to a non-allied target, you deal additional [1]. This bonus grows in strength alongside your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon reaching a state of &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;, you may deal [2] to all enemies within [3], potentially &lt;LSTag Type="Status" Tooltip="MAG_THUNDER_REVERBERATION"&gt;Reverberating&lt;/LSTag&gt; them.</content>
 
 	<content contentuid="e334c34320a546bea6b4e7636363749b00002" version="1">Lateralus</content>
 	<content contentuid="e334c34320a546bea6b4e7636363749b0000b" version="1">When dealing Thunder damage to an enemy, you inflict one stack of &lt;LSTag Type="Status" Tooltip="MAG_THUNDER_REVERBERATION"&gt;Reverberation&lt;/LSTag&gt;.</content>
@@ -186,7 +186,7 @@
 	<content contentuid="e334c34320a546bea6b4e7636363749b0000c" version="1">You ignore all Thunder based &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt;.</content>
 
 	<content contentuid="e334c34320a546bea6b4e7636363749b00004" version="1">The Paramoure Sessions</content>
-	<content contentuid="e334c34320a546bea6b4e7636363749b0000d" version="1">Upon knocking an enemy &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;, all creatures within [1] of your target take an additional [2]. This damage grows in strength alongside your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.</content>
+	<content contentuid="e334c34320a546bea6b4e7636363749b0000d" version="1">Upon knocking an enemy &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;, all creatures within [1] of your target take an additional [2].</content>
 
 	<content contentuid="e334c34320a546bea6b4e7636363749b00005" version="1">Fallen</content>
 	<content contentuid="e334c34320a546bea6b4e7636363749b0000e" version="1">Upon knocking an enemy &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;, all allies within [1] of your target receive the effects of your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.</content>
@@ -238,7 +238,7 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f532lkd" version="3">Upon landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; with a weapon, restore one charge of your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;. This effect can trigger once per turn.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f594802" version="1">Inspirational Blows</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f532l0b" version="3">When dealing damage with your main-hand weapon to a non-allied target, you deal additional damage equal to your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f532l0b" version="3">When dealing damage with your weapon to a non-allied target, you deal additional damage equal to your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccs6d54fs6d600001" version="1">Performative Edge</content>
 	<content contentuid="439cb1c55ce44da8b8f3as5d6f4545840000a" version="3">While &lt;LSTag Type="Spell" Tooltip="Shout_Bard_Perform_Whistle"&gt;Performing&lt;/LSTag&gt; in combat, weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and Damage Rolls are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
@@ -249,7 +249,7 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f532lzc" version="3">Affected creature may cast a Spell without expending an &lt;LSTag Tooltip="Action"&gt;Action&lt;/LSTag&gt; or &lt;LSTag Tooltip="BonusAction"&gt;Bonus Action&lt;/LSTag&gt;.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3c8eurwueffd500002" version="1">Climactic Strikes</content>
-	<content contentuid="439cb1c55ce44da8b8f3c9a8sdf9u9f50000b" version="3">Once per turn while &lt;LSTag Type="Spell" Tooltip="Shout_Bard_Perform_Whistle"&gt;Performing&lt;/LSTag&gt; in combat, landing a killing blow with a weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; will immediately put you into a state of &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3c9a8sdf9u9f50000b" version="3">Once per turn while &lt;LSTag Type="Spell" Tooltip="Shout_Bard_Perform_Whistle"&gt;Performing&lt;/LSTag&gt; in combat, landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; with a weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; will immediately put you into a state of &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">VALOUR</content>
 
@@ -284,7 +284,7 @@
 	<content contentuid="hd8bd4b9fg59a5g4295g9ab0g199a999778dd" version="4">You may target three separate creatures with your &lt;LSTag Type="Spell" Tooltip="Target_BardicInspiration_Combat"&gt;Refined Bardic Inspiration&lt;/LSTag&gt;. In addition, applying your Bardic Inspiration to an ally causes an enemy within [1] of them to take [2].</content>
 
 	<content contentuid="hb117050dg0016g4833g87f0g8d614082da8e" version="1">Font of Valour</content>
-	<content contentuid="h893450deg4af3g43f4gad83g7b35893b360d" version="1">Your Font of Inspiration now overflows with valour! In addition to fully restoring all three charges of your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt; at the beginning of combat, you now also restore one charge every three turns for as long as combat persists.</content>
+	<content contentuid="h893450deg4af3g43f4gad83g7b35893b360d" version="1">Your Font of Inspiration now overflows with valour! In addition to fully restoring all three charges of your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt; at the beginning of combat, you now also restore one charge at the end of each turn.</content>
 	<content contentuid="hb117050dg0016g4833g87f0g8d61408owioo" version="1">Font of Valour</content>
 	<content contentuid="h893450deg4af3g43f4gad83g7b358933a611" version="1">Affected creature will restore one charge of &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt; when this status expires.</content>
 
@@ -308,7 +308,7 @@
 	<content contentuid="171ffb649bb448399193ed1c0d6896ddyyyyy" version="1">Affected creature is suffering from one or more adverse effects due to the performance of a nearby enemy.</content>
 
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd00001" version="1">Aggressive Rhythm</content>
-	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000a" version="1">While &lt;LSTag Type="Spell" Tooltip="Shout_Bard_Perform_Whistle"&gt;Performing&lt;/LSTag&gt; in combat, emit an aura across [1] which provides a +4 bonus to allied damage rolls, including your own, when damaging a non-allied target.&lt;br&gt;&lt;br&gt;While projecting your &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_VERSE"&gt;Performative Verse&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;, this bonus increases to +6 or +8, respectively.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Passive" Tooltip="Mute_Songs"&gt;Muting&lt;/LSTag&gt; your Performance halves the effectiveness of this passive.</content>
+	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000a" version="1">While &lt;LSTag Type="Spell" Tooltip="Shout_Bard_Perform_Whistle"&gt;Performing&lt;/LSTag&gt; in combat, emit an aura across [1] which provides a +2 bonus to non &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; allied damage rolls, including your own, when damaging a non-allied target.&lt;br&gt;&lt;br&gt;While projecting your &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_VERSE"&gt;Performative Verse&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="PERFORMATIVE_CHORUS"&gt;Performative Chorus&lt;/LSTag&gt;, this bonus increases to +4 or +6, respectively.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Passive" Tooltip="Mute_Songs"&gt;Muting&lt;/LSTag&gt; your Performance halves the effectiveness of this passive.</content>
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd000z1" version="1">Aggressive Rhythm</content>
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd000za" version="1">While in the presence of an allied Bard's performance, this creature receives a +[1] bonus to all damage dealt to non-allied targets.</content>
 
@@ -326,9 +326,9 @@
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000d" version="1">Improve your own &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; by up to an amount equal to that of your Bardic Inspiration.</content>
 
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd00005" version="1">Echoes of Fortitude</content>
-	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000e" version="1">Once per turn, upon granting another creature &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;, both you and your target recover +1d6 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
+	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000e" version="1">Once per turn, upon granting another creature &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;, both you and your target recover 1d12 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd000z5" version="1">Echoes of Fortitude</content>
-	<content contentuid="171ffb649bb448399193ed1c0d6896dd000ze" version="1">Affected creature has recovered +1d6 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by the casters &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; due to &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.</content>
+	<content contentuid="171ffb649bb448399193ed1c0d6896dd000ze" version="1">Affected creature has recovered 1d12 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by the casters &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; due to &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.</content>
 
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd00006" version="1">Encouraging Momentum</content>
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000f" version="1">Upon granting another creature &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;, both you and targets &lt;LSTag Type="Status" Tooltip="DASH"&gt;Dash&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="DISENGAGE"&gt;Disengage&lt;/LSTag&gt; for one turn.</content>
@@ -360,7 +360,7 @@
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000l" version="1">Improve your own &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; by up to an amount equal to that of your Bardic Inspiration.</content>
 
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd00013" version="1">Insufferable Curse</content>
-	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000m" version="1">The first time you damage an enemy during combat, you &lt;LSTag Type="Status" Tooltip="DOMINATE_PERSON"&gt;Dominate&lt;/LSTag&gt; your target for one turn.</content>
+	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000m" version="1">The first time you damage an enemy during combat, you &lt;LSTag Type="Status" Tooltip="DOMINATE_PERSON"&gt;Dominate&lt;/LSTag&gt; your target for three turns.</content>
 
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd00014" version="1">Melodic Recovery</content>
 	<content contentuid="171ffb649bb448399193ed1c0d6896dd0000n" version="1">Once per turn, upon landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, restore one charge of your &lt;LSTag Type="ActionResource" Tooltip="BardicInspiration"&gt;Bardic Inspiration&lt;/LSTag&gt;.</content>

@@ -176,7 +176,7 @@ data "DisplayName" "h184ab785gdae3g4b7ega249ge4329170adkd;1"
 data "Description" "h63415200gb6c7g41c2g9d2dg8a0341es0d93;1"
 data "Icon" "PassiveFeature_Generic"
 data "Properties" "Highlighted;ForceShowInCC"
-data "Boosts" "IF(not HasStatus('SG_Disguise', context.Source)):CharacterWeaponDamage(2)"
+data "Boosts" "IF(not HasStatus('SG_Disguise', context.Source) and not Ally() and not HasStatus('MULTIHIT_BLOCKER',context.Target,context.Source)):DamageBonus(2)"
 
 new entry "ShieldDwarf"
 type "PassiveData"
@@ -647,6 +647,7 @@ new entry "General_KillOnDamage"
 type "PassiveData"
 data "Properties" "IsHidden"
 data "StatsFunctorContext" "OnDamaged"
+data "Conditions" "Character() and not Self()"
 data "StatsFunctors" "Kill()"
 
 new entry "AntimagicSusceptibility"
@@ -925,7 +926,7 @@ data "Description" "ed71545cb44a5s6df486efs46c03bcdphases;3"
 data "DescriptionParams" "DealDamage(1d12, Necrotic)"
 data "Icon" "Action_Monster_Banite_AuraOfTerror"
 data "Properties" "Highlighted"
-data "Boosts" "UnlockSpell(Target_RiseUndead_DeathShepherd_Hardcore);IF(IsSpell() and HasDamageEffectFlag(DamageFlags.Hit)):DamageBonus(1d12,Necrotic)"
+data "Boosts" "UnlockSpell(Target_RiseUndead_DeathShepherd_Hardcore);IF(IsSpell() and HasDamageEffectFlag(DamageFlags.Hit) and not HasStatus('MULTIHIT_BLOCKER',context.Target,context.Source)):DamageBonus(1d12,Necrotic)"
 
 new entry "SHA_Nightsong_Soulcage_LashOut"
 type "PassiveData"
@@ -1279,6 +1280,17 @@ data "BoostContext" "OnDamaged;OnHealed"
 data "BoostConditions" "not Dead() and HasHPPercentageWithoutTemporaryHPLessThan(90, context.Target)"
 data "Boosts" "ActionResourceMultiplier(Movement,200,0);IgnoreLeaveAttackRange()"
 
+<!--------------------------------------------------HOLLOW ARMOUR-->
+
+new entry "TWN_AasimarSurvivor_SpawnShadow"
+type "PassiveData"
+data "DisplayName" "h7d82e735gf4fag4a75g8a03gdf814fbfdc28;1"
+data "Description" "h691ceb03gccfeg4597g80c4gaa2d558a9555;1"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnDamaged"
+data "Conditions" "HasHPPercentageEqualOrLessThan(0) and not Dead()"
+data "StatsFunctors" "GROUND:Spawn(8b3d2632-ed4c-40c3-984a-25d52f6074e4)"
+
 <!--------------------------------------------------INCUBUS-->
 
 new entry "EtherealEscape_Incubus"
@@ -1300,7 +1312,7 @@ data "Description" "hbee8d795g4981g44aaga222g95d411af6259;2"
 data "DescriptionParams" "DealDamage(1d12, Lightning)"
 data "Icon" "Action_Monster_Banite_AuraOfTerror"
 data "Properties" "Highlighted"
-data "Boosts" "CharacterWeaponDamage(1d12,Lightning)"
+data "Boosts" "IF(not Ally() and not HasStatus('MULTIHIT_BLOCKER',context.Target,context.Source)):DamageBonus(1d12,Lightning)"
 
 <!--------------------------------------------------LORROAKAN-->
 
@@ -1515,9 +1527,9 @@ data "Description" "66cf45123456789939d25f55db21671phases;3"
 data "DescriptionParams" "DealDamage(1d12,Fire)"
 data "Icon" "Action_Monster_Banite_AuraOfTerror"
 data "Properties" "Highlighted;ForceShowInCC"
-data "StatsFunctorContext" "OnDamaged"
-data "Conditions" "TotalDamageDoneGreaterThan(0)"
-data "StatsFunctors" "DealDamage(SWAP,1d12,Fire)"
+data "StatsFunctorContext" "OnAttacked"
+data "Conditions" "HasFunctor(StatsFunctorType.DealDamage) and not Combat()"
+data "StatsFunctors" "ApplyStatus(SWAP,KILL_RAPHAEL,100,0)"
 
 <!--------------------------------------------------RAT-->
 

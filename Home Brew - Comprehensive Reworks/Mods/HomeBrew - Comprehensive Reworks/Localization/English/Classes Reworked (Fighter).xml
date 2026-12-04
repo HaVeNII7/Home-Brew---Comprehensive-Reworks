@@ -9,12 +9,12 @@
 	<content contentuid="hab367dbfg2f2dg46d9g992ag4633184cc635" version="1">Manoeuvres are powerful attacks that utilize your &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt;.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000xx" version="2">Second Wind</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000xv" version="2">Once per three turns while in combat, you restore [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and regain one of your &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000xv" version="2">Once per three turns while in combat, you restore [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and regain &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt; equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; minus one.</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f56a982" version="2">Second Wind</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5fs854" version="2">Affected creature will restore [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and regain one of their &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt; upon the expiration of this status.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5fs854" version="2">Affected creature will restore [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and regain &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt; equal to their &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; minus one upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f59a644" version="2">Action Surge</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f593kdd" version="2">Once per combat encounter, &lt;LSTag Type="Status" Tooltip="HASTE"&gt;Hasten&lt;/LSTag&gt; yourself and restore three of your &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f593kdd" version="2">Once per combat encounter, &lt;LSTag Type="Status" Tooltip="HASTE"&gt;Hasten&lt;/LSTag&gt; yourself and restore all of your &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">ARCANE ARCHER</content>
 
@@ -152,13 +152,13 @@
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209a69a454" version="1">Challenger</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204a99a787" version="8">Gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to all forms of physical damage, and when damaging an enemy, you have a chance to &lt;LSTag Type="Status" Tooltip="CHALLENGERS_CALL"&gt;Challenge&lt;/LSTag&gt; them. However, enemies will consider you to be a preferred target. This can be toggled at any time.</content>
-	<content contentuid="h0f5c3539g18bbg4891ga824g827151a6a688" version="2">Challenger's Presence</content>
+	<content contentuid="h0f5c3539g18bbg4891ga824g827151a6a688" version="2">Challenger</content>
 	<content contentuid="h93857089gb140g4c33ga0a9g26fde3fdfd58" version="7">Affected creature has &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to all forms of physical damage. However, they are considered to be a preferred target.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209a6a9965" version="1">Champion's Repertoire</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204a9a6454" version="8">Gain &lt;LSTag Type="Spell" Tooltip="Shout_CSecondWind"&gt;Champion's Windstorm&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Shout_RallyingCry"&gt;Rallying Cry&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Shout_BattalionsMarch"&gt;Batallion's March&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204a9a6454" version="8">Gain &lt;LSTag Type="Spell" Tooltip="Shout_CSecondWind"&gt;Champion's Windstorm&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Shout_RallyingCry"&gt;Rallying Cry&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Shout_BattalionsMarch"&gt;Battalion's March&lt;/LSTag&gt;.</content>
 	<content contentuid="h9a3262d9g1cf8g40d2gae47ga2703e761c79" version="1">Champion's Windstorm</content>
-	<content contentuid="h87c9d35ag7914g4efegb53cgf06381ff4b6e" version="8">Restore [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;. The number of dice rolled is equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
+	<content contentuid="h87c9d35ag7914g4efegb53cgf06381ff4b6e" version="8">Restore [1] &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.</content>
 	<content contentuid="h9a3262d9g1cf8g40d2gae47ga27065sd48e2" version="1">Rallying Cry</content>
 	<content contentuid="h87c9d35ag7914g4efegb53s45ef5s84ef84f" version="8">&lt;LSTag Type="Status" Tooltip="RALLY"&gt;Rally&lt;/LSTag&gt; all allies within [1] of you.</content>
 	<content contentuid="h9a3262d9g1cf8gs56e4f484fa27065sd48e2" version="1">Battalion's March</content>
@@ -173,7 +173,7 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204a9020dd" version="8">When targeting a &lt;LSTag Type="Status" Tooltip="CHALLENGERS_CALL"&gt;Challenged&lt;/LSTag&gt; enemy, you make both your &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and Damage Rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h86a825dagb852g4f68g847cg41fcba29a654" version="1">Challenger's Presence</content>
-	<content contentuid="hf12dfcdfg3774g4f31g849cg8c09c2112a35" version="9">Killing a &lt;LSTag Type="Status" Tooltip="CHALLENGERS_CALL"&gt;Challenged&lt;/LSTag&gt; enemy refreshes the cooldown of your actions which can only be used once per combat encounter.</content>
+	<content contentuid="hf12dfcdfg3774g4f31g849cg8c09c2112a35" version="9">Killing a &lt;LSTag Type="Status" Tooltip="CHALLENGERS_CALL"&gt;Challenged&lt;/LSTag&gt; enemy refreshes the cooldowns of your once-per-combat actions.</content>
 
 	<content contentuid="hf222df47g5060g4a4bg918egf8dbdc6a885f" version="2">Champion's Indomitability</content>
 	<content contentuid="hd0776e74g8eeeg435fgad4eg5b7fa3aa4654" version="2">Whenever you fail a &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt;, you roll again, using the new result instead. In addition to this, you add your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
@@ -273,28 +273,28 @@
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newd" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_CrowningStrike_Frontier"&gt;Frontier: Crowning Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e236a99800005" version="2">Cooldown - Frontier: Disarming Strike</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000e" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_CripplingStrike_Frontier"&gt;Frontier: Disarming Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000e" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_DisarmingStrike_Frontier"&gt;Frontier: Disarming Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e236a99800006" version="2">Cooldown - Frontier: Flourish</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000f" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_DisarmingStrike_Frontier"&gt;Frontier: Flourish&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000f" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_OpeningAttack_Frontier"&gt;Frontier: Flourish&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0new5" version="2">Cooldown - Frontier: Grand Slam</content>
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newe" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Shout_GrandSlam_Frontier"&gt;Frontier: Grand Slam&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e236a99800007" version="2">Cooldown - Frontier: Heartstopper</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000g" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_OpeningAttack_Frontier"&gt;Frontier: Heartstopper&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000g" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_HeartStopper_Frontier"&gt;Frontier: Heartstopper&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0new6" version="2">Cooldown - Frontier: Javelin Toss</content>
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newf" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Projectile_ThrowJavelin_Frontier"&gt;Frontier: Javelin Toss&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e236a99800008" version="2">Cooldown - Frontier: Lacerate</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000h" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_HeartStopper_Frontier"&gt;Frontier: Lacerate&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000h" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_Slash_New_Frontier"&gt;Frontier: Lacerate&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0new7" version="2">Cooldown - Frontier: Lobotomizing Strike</content>
-	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newg" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Frontier_LobotomizingStrike"&gt;Frontier: Lobotomizing Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newg" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_LobotomizingStrike_Frontier"&gt;Frontier: Lobotomizing Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e236a99800009" version="2">Cooldown - Frontier: Maiming Strike</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000i" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_Slash_New_Frontier"&gt;Frontier: Maiming Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000i" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_CripplingStrike_Frontier"&gt;Frontier: Maiming Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e236a99800010" version="2">Cooldown - Frontier: Piercing Strike</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000j" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_PiercingThrust_Frontier"&gt;Frontier: Piercing Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
@@ -312,10 +312,10 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000n" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_UnarmedStrike_Frontier"&gt;Frontier: Unarmed Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0new8" version="2">Cooldown - Frontier: Silencing Strike</content>
-	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newh" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Frontier_SilencingStrike"&gt;Frontier: Silencing Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newh" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_SilencingStrike_Frontier"&gt;Frontier: Silencing Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0new9" version="2">Cooldown - Frontier: Terrifying Strike</content>
-	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newi" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Frontier_TerrifyingStrike"&gt;Frontier: Terrifying Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
+	<content contentuid="58ff3f1bd299431ab58216d6d561c66b0newi" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_TerrifyingStrike_Frontier"&gt;Frontier: Terrifying Strike&lt;/LSTag&gt; again upon the expiration of this status.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e236a99800015" version="2">Cooldown - Frontier: Topple</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23209980000o" version="2">Affected creature will be able to use &lt;LSTag Type="Spell" Tooltip="Target_Topple_Frontier"&gt;Frontier: Topple&lt;/LSTag&gt; again upon the expiration of this status.</content>
@@ -513,7 +513,7 @@
 	<content contentuid="h5b61a898gd4e7g4cdbg86ccgcdc0c213aeb9" version="2">Commander's Strike</content>
 	<content contentuid="hf4f7ad9bg0c50g4185g934cg870b02680df1" version="5">Direct an ally to strike a foe. The ally may use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; on their next turn to make an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;.</content>
 	<content contentuid="h465e5656g3ee8g4f55gbd78g9f2442f80aae" version="2">Commander's Strike</content>
-	<content contentuid="h5ba19729g4862g4d30ga73bg03e82b0d97ff" version="3">Affected creature can spend their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; to make a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;.</content>
+	<content contentuid="h5ba19729g4862g4d30ga73bg03e82b0d97ff" version="3">Affected creature can spend their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; to make a weapon attack.</content>
 	<content contentuid="h4344309ag115dg487bgbdcbg14b10d6f58d1" version="2">Commander's Strike (Melee)</content>
 	<content contentuid="h637d4cbeg01f8g44faga3deg34bde92e9f72" version="1">Directed by your ally, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; to make a melee weapon attack.</content>
 	<content contentuid="5a87bcfe67ea4856b59681fa1fea187266854" version="2">Commander's Strike (Ranged)</content>
@@ -583,9 +583,9 @@
 	<content contentuid="h428d60a6gfe66g403aga7d2gec5f9f57bac9" version="1">Pushing Attack</content>
 	<content contentuid="h305ac7f7gb738g4e5cgb499g0479c1b129e7" version="4">Spend an &lt;LSTag Tooltip="Action"&gt;Action&lt;/LSTag&gt; and &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Die&lt;/LSTag&gt; to make an attack that potentially pushes the target back [1].</content>
 	<content contentuid="h3b0b22efgb13bg4c18g8fabgb8d752f09bcc" version="1">Pushing Attack (Melee)</content>
-	<content contentuid="hbabe45aeg9a11g4ed4g8184g14aa6c0db9f5" version="4">Deal an additional and potentially push your target back by [1].</content>
+	<content contentuid="hbabe45aeg9a11g4ed4g8184g14aa6c0db9f5" version="4">Deal additional damage and potentially push your target back by [1].</content>
 	<content contentuid="h216c28e7g996dg4839gb164gbabc5b2f6d8f" version="1">Pushing Attack (Ranged)</content>
-	<content contentuid="h49fe0914g5e23g493fg842bg9abc63460f28" version="4">Deal an additional and potentially push your target back by [1].</content>
+	<content contentuid="h49fe0914g5e23g493fg842bg9abc63460f28" version="4">Deal additional damage and potentially push your target back by [1].</content>
 
 	<content contentuid="h8e13d812g8531g43a2ga8d6ga4c1755565eb" version="1">Quick Toss</content>
 	<content contentuid="hef0821c8gaafdg4865gb7d8g5e67edb5bb2e" version="1">Spend a &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; and &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Die&lt;/LSTag&gt; to &lt;LSTag Type="Spell" Tooltip="Throw_Throw"&gt;Throw&lt;/LSTag&gt; a grenade or weapon that has the &lt;LSTag Tooltip="Thrown"&gt;Thrown&lt;/LSTag&gt; weapon property.</content>
@@ -593,7 +593,7 @@
 	<content contentuid="hef0821c8gaafdg4865gb7d8g5e67edb5bb2q" version="1">&lt;LSTag Type="Spell" Tooltip="Throw_Throw"&gt;Throw&lt;/LSTag&gt; a grenade or weapon that has the &lt;LSTag Tooltip="Thrown"&gt;Thrown&lt;/LSTag&gt; weapon property.</content>
 
 	<content contentuid="h8c3ce2c4g49dfg42e7g8a88g77013a7399bd" version="1">Rally</content>
-	<content contentuid="h44009683g4d91g4f6ag938bg3fab7be211a9" version="4">Spend a &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Die&lt;/LSTag&gt; to grant an ally [1], bolstering their resolve.</content>
+	<content contentuid="h44009683g4d91g4f6ag938bg3fab7be211a9" version="4">Spend a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; and &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Die&lt;/LSTag&gt; to grant an ally [1], bolstering their resolve.</content>
 	<content contentuid="hb5eb7498gf3e3g48aaga9f8gfafb0873b37b" version="1">Rally</content>
 	<content contentuid="h5f0d9bdegf6cbg4e3ag9898g24fa33d8d2e9" version="3">Grant an ally [1].</content>
 
@@ -620,9 +620,7 @@
 	<content contentuid="9b7b811b9c3043e189f945540bf5116e0000e" version="2">Battle has brought you to the edge, proliferating growth once more.&lt;br&gt;A clash of steel, sparking the fires of trial within the firmament.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500001" version="1">Aspect of Defiance</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000a" version="3">When damaged below 75% of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to all forms of physical damage.</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000z1" version="1">Aspect of Defiance</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000za" version="3">Affected creature is &lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to all forms of physical damage while remaining under 75% of their total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000a" version="3">Gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to all forms of physical damage.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500002" version="1">Challenger's Call</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000b" version="3">When an ally within [1] of you is damaged while below 75% of their total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, immediately &lt;LSTag Type="Status" Tooltip="CHALLENGERS_CALL"&gt;Challenge&lt;/LSTag&gt; that enemy, as well as any additional enemies within [2] of the aggressor, as a free &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;.</content>
@@ -634,10 +632,10 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e2as6d4f85d89" version="3">Affected creature cannot be &lt;LSTag Type="Status" Tooltip="CHALLENGERS_CALL"&gt;Challenged&lt;/LSTag&gt;.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500003" version="1">Charge of the Collective</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000c" version="3">Upon &lt;LSTag Type="Spell" Tooltip="Shout_Dash"&gt;Dashing&lt;/LSTag&gt;, allies within [1] do so as well.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000c" version="3">Gain the ability to &lt;LSTag Type="Spell" Tooltip="Shout_Dash"&gt;Dash&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;. Upon doing so, allies within [1] do so as well. This can be toggled at any time.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500004" version="1">Duellist</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000d" version="3">Gain a +4 bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000d" version="3">Gain a +4 bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;, and if making a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;, reduce the number needed to roll a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; by 1.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500005" version="1">Full Arsenal</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000e" version="3">Upon landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy, restore one of your &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt;. This effect can trigger once per turn.</content>
@@ -657,7 +655,7 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000i" version="3">At the beginning of any combat encounter, and upon recovering from a &lt;LSTag Type="Status" Tooltip="LOCKDOWN_CONDITION_DESCRIPTION"&gt;Lockdown Condition&lt;/LSTag&gt;, gain status immunity to all Lockdown Conditions for three turns.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500010" version="1">Leader's Momentum</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000j" version="3">Increase your Initiative by 2. Upon &lt;LSTag Type="Status" Tooltip="RALLY"&gt;Rallying&lt;/LSTag&gt; another creature, their Initiative is also increased by 2 until their next &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000j" version="3">Increase your Initiative by 2. Upon &lt;LSTag Type="Status" Tooltip="RALLY"&gt;Rallying&lt;/LSTag&gt; another creature, their Initiative is also increased by 2 until their next &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;. In addition, when &lt;LSTag Type="Status" Tooltip="SECOND_WIND"&gt;Second Wind&lt;/LSTag&gt; triggers, all allies within [1] of you become Rallied.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500011" version="1">Martial Fortress</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000k" version="3">Once per turn, using a manoeuvre or &lt;LSTag Type="Passive" Tooltip="FocusedWeave"&gt;Focused Fletching&lt;/LSTag&gt; will grant you &lt;LSTag Tooltip="TemporaryHitPoints"&gt;Temporary Hit Points&lt;/LSTag&gt; equal to your level multiplied by two.</content>
@@ -666,7 +664,7 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000l" version="3">When dealing damage to an enemy or item, you ignore Slashing &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt;. In addition, your &lt;LSTag Type="Passive" Tooltip="FocusedWeave"&gt;Focused Fletchings&lt;/LSTag&gt; ignore all Elemental based Resistances.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500013" version="1">Merciless</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000m" version="3">When making a weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against against a non-allied target with less than 25% of their total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; remaining, deal additional damage equal to your levels in Fighter multiplied by two. This bonus does not apply to damage dealt with an off-hand weapon.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000m" version="3">When making a weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against against a non-allied target with less than 50% of their total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; remaining, deal additional damage equal to your levels in Fighter multiplied by two.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500014" version="1">Natural Born Leader</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000n" version="3">Once per turn, upon rolling a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, immediately &lt;LSTag Type="Status" Tooltip="RALLY"&gt;Rally&lt;/LSTag&gt; all allies within [1].</content>
@@ -675,17 +673,17 @@
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000o" version="3">When you make a successful melee based &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attack&lt;/LSTag&gt;, reduce the targeted enemies &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; to zero.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500016" version="1">Proper Form</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000p" version="3">When an enemy damages you, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction Point&lt;/LSTag&gt; to reduce the damage by -1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000p" version="3">When an enemy damages you, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction Point&lt;/LSTag&gt; to reduce the damage by 1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500z16" version="1">Proper Form</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000zp" version="3">When an enemy damages you, reduce the damage by -1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000zp" version="3">When an enemy damages you, reduce the damage by 1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500017" version="1">Reckless Abandon</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000q" version="3">When attacked while in combat, you have a 25% chance to restore one of your &lt;LSTag Type="ActionResource" Tooltip="SuperiorityDie"&gt;Superiority Dice&lt;/LSTag&gt;.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500018" version="1">Sentinels Protection</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000r" version="1">When an enemy damages an ally within [1] of you, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction Point&lt;/LSTag&gt; to reduce the damage by -1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000r" version="1">When an enemy damages an ally within [1] of you, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction Point&lt;/LSTag&gt; to reduce the damage by 1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500z18" version="1">Sentinels Protection</content>
-	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000zr" version="1">When an enemy damages an ally within [1] of you, reduce the damage by -1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
+	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f5000zr" version="1">When an enemy damages an ally within [1] of you, reduce the damage by 1d4 multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. You must be able to see the attacker.</content>
 
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f500019" version="1">Tactical Advantage</content>
 	<content contentuid="439cb1c55ce44da8b8f3ccd2e23204f50000s" version="3">Increase the reach of your melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; by 50%.</content>

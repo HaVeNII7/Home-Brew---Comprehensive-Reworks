@@ -439,16 +439,21 @@ function Preview.Reset()
     -- Do not restore multiplayer mannequin maps when their ownership could
     -- have changed. Explicit Default selections still restore verified slots.
     local target = nil
-    local liveDefinitions = instances('CCCharacterDefinition')
-    local isMultiplayerNow = liveDefinitions and #liveDefinitions > 1
-    for _,slot in ipairs(Catalog.Slots) do
-        local record = applied[slot.id]
-        if record and not record.multiplayer and not isMultiplayerNow then
-            if not target then target = mannequin() end
-            restore(slot, record, target)
-        elseif record then
-            log('release_'..slot.id, 'PREVIEW_RELEASED '..slot.id
-                ..' multiplayer visual released without cross-character restore')
+    -- An empty applied map has no visual restoration work. In particular,
+    -- repeated menu discovery misses must not enumerate creation entities.
+    -- Retain the multiplayer ownership check for every real restore.
+    if next(applied) ~= nil then
+        local liveDefinitions = instances('CCCharacterDefinition')
+        local isMultiplayerNow = liveDefinitions and #liveDefinitions > 1
+        for _,slot in ipairs(Catalog.Slots) do
+            local record = applied[slot.id]
+            if record and not record.multiplayer and not isMultiplayerNow then
+                if not target then target = mannequin() end
+                restore(slot, record, target)
+            elseif record then
+                log('release_'..slot.id, 'PREVIEW_RELEASED '..slot.id
+                    ..' multiplayer visual released without cross-character restore')
+            end
         end
     end
     desired = {}

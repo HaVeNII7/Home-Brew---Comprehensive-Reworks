@@ -1,3 +1,4 @@
+local HB_UILoc = Ext.Require("Shared/HB_UILocalization.lua")
 
 
 local FILTER_TYPE = "HB_CCSpellSchoolDamageFilter_v5"
@@ -134,6 +135,7 @@ local damageCatalog, byName, byIcon, damageLookup = {}, {}, {}, {}
 -- Exact HomeBrew SpellLists.lsx pool entries are authoritative when a native
 -- presentation tile shares its icon/name with inherited or upcast stat variants.
 local concentrationPoolIds = {}
+local concentrationLookup = {}
 local localizedNameCache = {}
 
 local WIDGET_NAMES = {
@@ -151,6 +153,7 @@ local QUICK_PICKER_NAMES = {
 
 local catalog = {}
 local catalogReady = false
+local catalogRevision = 0
 local catalogSchoolCount = 0
 local catalogDamageCount = 0
 local propertyCache = {}
@@ -502,6 +505,8 @@ local function BuildCatalog()
         else poolUnknown = poolUnknown + 1 end
     end
     concentrationPoolIds = poolIds
+    concentrationLookup = {}
+    catalogRevision = catalogRevision + 1
     catalog, damageCatalog, byName, byIcon, damageLookup = entries, details, names, icons, {}
     rollLookup = {}
     actionLookup = {}
@@ -945,7 +950,7 @@ end
 -- The native chooser often exposes a presentation VM rather than the exact
 -- class-list stat ID. Stat IDs are strongest proof of membership, but a
 -- nonmember variant cannot immediately veto a matching original spell.
-local function ClassMember(reference,spells)
+local function ClassMember(reference,spells,lookup)
     if not spells or next(spells)==nil then return false end
     local spell=Read(reference,"Spell")
     local ids={}
@@ -966,11 +971,19 @@ local function ClassMember(reference,spells)
     local level=tonumber(Read(spell,"Level"))
     local school=NormalizeSchool(Read(spell,"SpellSchool"))
     if type(icon)~="string" or icon=="" then icon=nil end
+    -- Exact IDs are checked live above. Cache only the presentation fallback,
+    -- scoped to the current excluded-class union and installed catalog.
+    local key = table.concat({name or "", visibleName or "", icon or "", school or "", tostring(level or "")}, "\31")
+    if lookup and lookup[key] ~= nil then return lookup[key] end
+    local function Remember(value)
+        if lookup then lookup[key] = value end
+        return value
+    end
     local candidates=name and byName[name] or nil
     -- Localized name strings and different native display handles are common
     -- in Noesis. An icon fallback still requires compatible school and rank.
     if not candidates and icon then candidates=byIcon[icon] end
-    if not candidates then return false end
+    if not candidates then return Remember(false) end
     local member,distinctNames=0,{}
     for _,candidate in ipairs(candidates) do
         local candidateName=SearchableName(candidate.displayHandle)
@@ -985,12 +998,12 @@ local function ClassMember(reference,spells)
             if spells[candidate.id]==true then member=member+1 end
         end
     end
-    if member==0 then return false end
-    if visibleName or (name and byName[name]) then return true end
+    if member==0 then return Remember(false) end
+    if visibleName or (name and byName[name]) then return Remember(true) end
     -- Without a native name we require an unambiguous icon/rank/school.
     local variants=0
     for _ in pairs(distinctNames) do variants=variants+1 end
-    return variants==1
+    return Remember(variants==1)
 end
 
 
@@ -1038,8 +1051,17 @@ local function ConcentrationForReference(reference)
     local school = NormalizeSchool(Read(spell, "SpellSchool") or Read(reference, "SpellSchool"))
     local level = tonumber(Read(spell, "Level") or Read(reference, "Level"))
     if type(icon) ~= "string" or icon == "" then icon = nil end
+    -- Match the existing damage/roll/action cache lifetime. Store Lua values
+    -- only, including false and unresolved results, never native VM handles.
+    local key = table.concat({handle or "", visibleName or "", icon or "", school or "", tostring(level or "")}, "\31")
+    local cached = concentrationLookup[key]
+    if cached then return cached.value, cached.source end
+    local function Remember(value, source)
+        concentrationLookup[key] = {value = value, source = source}
+        return value, source
+    end
     local candidates = (handle and byName[handle]) or (icon and byIcon[icon])
-    if not candidates then return nil, "unresolved" end
+    if not candidates then return Remember(nil, "unresolved") end
 
     local matched, canonical, distinctNames = {}, {}, {}
     for _, entry in ipairs(candidates) do
@@ -1054,11 +1076,11 @@ local function ConcentrationForReference(reference)
             if concentrationPoolIds[entry.id] then canonical[#canonical + 1] = entry end
         end
     end
-    if #matched == 0 then return nil, "unresolved" end
+    if #matched == 0 then return Remember(nil, "unresolved") end
     if not visibleName and not (handle and byName[handle]) then
         local count = 0
         for _ in pairs(distinctNames) do count = count + 1 end
-        if count ~= 1 then return nil, "ambiguous-name" end
+        if count ~= 1 then return Remember(nil, "ambiguous-name") end
     end
 
     local function Consensus(entries)
@@ -1071,12 +1093,12 @@ local function ConcentrationForReference(reference)
     end
     if #canonical > 0 then
         local result = Consensus(canonical)
-        if result ~= nil then return result, "class-pool" end
-        return nil, "conflicting-class-pool"
+        if result ~= nil then return Remember(result, "class-pool") end
+        return Remember(nil, "conflicting-class-pool")
     end
     local result = Consensus(matched)
-    if result ~= nil then return result, "stat-variants" end
-    return nil, "conflicting-variants"
+    if result ~= nil then return Remember(result, "stat-variants") end
+    return Remember(nil, "conflicting-variants")
 end
 
 -- An omitted map entry is checked.  Per-category overrides are only false,
@@ -1405,17 +1427,17 @@ local function NewFilterVM(key)
     vm.HB_RollMenuOpen = false
     vm.HB_ConcentrationEnabled = true
     vm.HB_NotConcentrationEnabled = true
-    vm.HB_ClassesHeader="Class"
+    vm.HB_ClassesHeader=HB_UILoc("Class")
     vm.HB_ClassesMenuOpen=false
     vm.HB_ConcentrationMenuOpen=false
     vm.HB_FilterOpen=false
     vm.HB_SearchText = ""
-    vm.HB_DamageHeader = "Damage Type"
+    vm.HB_DamageHeader = HB_UILoc("Damage Type")
     vm.HB_DamageMenuOpen = false
     vm.HB_Visible = true
     vm.HB_Ready = true
     vm.HB_MenuOpen = false
-    vm.HB_Header = "Spell School"
+    vm.HB_Header = HB_UILoc("Spell School")
     vm.HB_Label = SCHOOLS[1]
     vm.HB_Status = ""
     return vm
@@ -1424,20 +1446,22 @@ end
 local function Walk(node, callback, depth, path)
     if not node or depth > 80 then return end
     path = path or {}
-    if callback(node, path) == false then return end
+    local decision = callback(node, path)
+    if decision == false then return end -- prune only this subtree
+    if decision == true then return true end -- terminate a completed search
     local count = node.VisualChildrenCount
     for index = 1, count do
         path[#path + 1] = index
-        Walk(node:VisualChild(index), callback, depth + 1, path)
+        local done = Walk(node:VisualChild(index), callback, depth + 1, path)
         path[#path] = nil
+        if done then return true end
     end
 end
 
 local function FindNamed(node, name)
     local found
     Walk(node, function(child)
-        if found then return false end
-        if Read(child, "Name") == name then found = child; return false end
+        if Read(child, "Name") == name then found = child; return true end
     end, 0)
     return found
 end
@@ -1701,14 +1725,27 @@ local function UpdateWidget(widget, template, seen, detectedName)
     local classOptions=ClassSpellIndex.GetOptions()
     state.classOptions=classOptions
     local disabled=state.disabledClasses or {}
-    local disabledSet={}
-    local disabledCount=0
-    for _,classEntry in ipairs(classOptions) do
+    local disabledCount, disabledMask = 0, 0
+    for index,classEntry in ipairs(classOptions) do
         if disabled[classEntry.Guid] then
             disabledCount=disabledCount+1
-            for id in pairs(classEntry.Spells) do disabledSet[id]=true end
+            disabledMask = disabledMask + 2^(index-1)
         end
     end
+    -- The installed class pool index is static. Rebuild the union only
+    -- when the selected classes or the options table actually change.
+    if state.disabledPoolMask ~= disabledMask or state.disabledPoolOptions ~= classOptions
+        or state.disabledPoolRevision ~= catalogRevision then
+        local disabledSet = {}
+        for _,classEntry in ipairs(classOptions) do
+            if disabled[classEntry.Guid] then
+                for id in pairs(classEntry.Spells) do disabledSet[id]=true end
+            end
+        end
+        state.disabledPoolMask, state.disabledPoolOptions, state.disabledPoolSet = disabledMask, classOptions, disabledSet
+        state.disabledPoolRevision, state.classMembershipLookup = catalogRevision, {}
+    end
+    local disabledSet = state.disabledPoolSet
     local classFiltering=disabledCount>0
     -- Both boxes checked include both categories. One checked includes only
     -- its category; neither checked hides all spells, like other filter groups.
@@ -1784,7 +1821,7 @@ local function UpdateWidget(widget, template, seen, detectedName)
         for _, item in ipairs(group.containers) do
             local excludedByClass = false
             if classFiltering then
-                local ok,result=pcall(ClassMember,item.reference,disabledSet)
+                local ok,result=pcall(ClassMember,item.reference,disabledSet,state.classMembershipLookup)
                 if ok then
                     excludedByClass=result==true
                 elseif not state.classNativeReadWarning then
@@ -2058,15 +2095,15 @@ local function UpdateWidget(widget, template, seen, detectedName)
         if vm.HB_SearchText ~= (state.searchText or "") then
             SetField(vm, "HB_SearchText", state.searchText or "")
         end
-        SetField(vm, "HB_Label", "Spell Filtering")
-        SetField(vm, "HB_Header", "Spell School")
+        SetField(vm, "HB_Label", HB_UILoc("Spell Filtering"))
+        SetField(vm, "HB_Header", HB_UILoc("Spell School"))
         SetField(vm, "HB_FilterOpen", state.filterOpen == true)
         SetField(vm, "HB_MenuOpen", state.menuOpen == true)
         for index = 2, #SCHOOLS do
             SetField(vm, "HB_SchoolEnabled_" .. index,
                 CategoryEnabled(state.schoolEnabled, SCHOOLS[index]))
         end
-        SetField(vm, "HB_DamageHeader", "Damage Type")
+        SetField(vm, "HB_DamageHeader", HB_UILoc("Damage Type"))
         SetField(vm, "HB_DamageMenuOpen", state.damageMenuOpen == true)
         for index = 2, #DAMAGE_TYPES do
             SetField(vm, "HB_DamageEnabled_" .. index,
@@ -2074,8 +2111,8 @@ local function UpdateWidget(widget, template, seen, detectedName)
         end
         SetField(vm, "HB_DamageNonDamagingEnabled",
             CategoryEnabled(state.damageEnabled, "Non-Damaging"))
-        SetField(vm, "HB_Status", status)
-        SetField(vm, "HB_ClassesHeader", "Class")
+        SetField(vm, "HB_Status", HB_UILoc(status))
+        SetField(vm, "HB_ClassesHeader", HB_UILoc("Class"))
         SetField(vm, "HB_ConcentrationMenuOpen", state.concentrationMenuOpen == true)
         SetField(vm, "HB_ConcentrationEnabled", state.concentrationOnly == true)
         SetField(vm, "HB_NotConcentrationEnabled", state.nonConcentrationOnly == true)
@@ -2194,20 +2231,32 @@ local function ProbePickerSection(widget, key, active, selectorToken)
     -- UIWidget/Noesis proxy references. ResolvePath validates each path before
     -- the cheap inactive-section check can suppress a full filter update.
     local panel, spellTabs, tabs
-    local records = {}
-    Walk(widget, function(child, path)
-        local childName = Read(child, 'Name')
-        if childName == 'gameplaySubPanel' and not panel then
-            panel = child
-            records.panel = RecordPath(widget, path, child)
-        elseif childName == 'subTabsSpellsList' and not spellTabs then
-            spellTabs = child
-            records.spellTabs = RecordPath(widget, path, child)
-        elseif childName == 'gameplayTabs' and not tabs then
-            tabs = child
-            records.tabs = RecordPath(widget, path, child)
-        end
-    end, 0)
+    local records = navigationPaths[key]
+    if records then
+        panel = ResolvePath(widget, records.panel)
+        spellTabs = ResolvePath(widget, records.spellTabs)
+        tabs = ResolvePath(widget, records.tabs)
+    end
+    -- Reuse only paths that still resolve to the exact native controls.
+    -- A rebuilt template always falls back to fresh discovery.
+    if not (panel and spellTabs and tabs) then
+        panel, spellTabs, tabs = nil, nil, nil
+        records = {}
+        Walk(widget, function(child, path)
+            local childName = Read(child, 'Name')
+            if childName == 'gameplaySubPanel' and not panel then
+                panel = child
+                records.panel = RecordPath(widget, path, child)
+            elseif childName == 'subTabsSpellsList' and not spellTabs then
+                spellTabs = child
+                records.spellTabs = RecordPath(widget, path, child)
+            elseif childName == 'gameplayTabs' and not tabs then
+                tabs = child
+                records.tabs = RecordPath(widget, path, child)
+            end
+            if panel and spellTabs and tabs then return true end
+        end, 0)
+    end
     navigationPaths[key] = (records.panel and records.spellTabs and records.tabs)
         and records or nil
     local selected = Read(panel, 'DataContext')
@@ -2254,7 +2303,7 @@ end
 local function Update()
     local root = Ext.UI.GetRoot()
     if not root then return end
-    local widgets, host, candidateNames = {}, nil, {}
+    local widgets, host, candidateNames, hidden = {}, nil, {}, {}
     local content = root:Find('ContentRoot')
     if not content then
         if rootDiagnostic ~= 'no-content-root' then
@@ -2278,10 +2327,32 @@ local function Update()
                 end
             end
             if name == HOST_NAME then host = child end
-            if WIDGET_NAMES[name] then widgets[#widgets + 1] = { node = child, name = name } end
+            if WIDGET_NAMES[name] then
+                local visibility = Read(child, 'Visibility')
+                if Read(child, 'IsVisible') == false or visibility == 'Collapsed' or visibility == 'Hidden' then
+                    hidden[name .. ':' .. tostring(child.PlayerId)] = true
+                else
+                    widgets[#widgets + 1] = { node = child, name = name }
+                end
+            end
         end
     end
     local seen = {}
+    -- A replacement page can overlap a hidden predecessor with the same key.
+    for _, widget in ipairs(widgets) do
+        hidden[widget.name .. ":" .. tostring(widget.node.PlayerId)] = nil
+    end
+    for key in pairs(hidden) do
+        seen[key] = true
+        local state = states[key]
+        if state then
+            state.pickerActive = false
+            if state.selectorToken then state.navigationPending = true end
+        end
+        -- Hidden pages may rebuild on return. Do not preserve a navigation
+        -- verdict from a page that is no longer visibly active.
+        pickerProbeState[key], navigationPaths[key], navGateIdle[key] = nil, nil, nil
+    end
     local confirmedOther = 0
     if #widgets > 0 then
         local template = host and host:Resource(TEMPLATE_KEY, true)
@@ -2482,6 +2553,9 @@ Ext.Events.Tick:Subscribe(function()
     queued = true
     local ok, err = pcall(deferredUI, function()
         queued = false
+        -- A menu can close after the Tick schedules this deferred callback.
+        -- Respect the latest shared snapshot before touching Noesis.
+        if not MenuScope.MaybeOpen('Character') then return end
         local worked, why = pcall(Update)
         if not worked and not updateWarning then
             Log('SAFE_UI_RECOVERY_ERROR ' .. tostring(why))

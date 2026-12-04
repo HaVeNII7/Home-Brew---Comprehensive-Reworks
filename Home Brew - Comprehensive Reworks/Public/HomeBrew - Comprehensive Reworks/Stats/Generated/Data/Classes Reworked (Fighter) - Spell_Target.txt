@@ -298,7 +298,7 @@ data "TargetConditions" "Ally() and not Dead() and not Self() and not (HasStatus
 data "Icon" "Action_CommandersStrike"
 data "DisplayName" "h5b61a898gd4e7g4cdbg86ccgcdc0c213aeb9;2"
 data "Description" "hf4f7ad9bg0c50g4185g934cg870b02680df1;5"
-data "TooltipStatusApply" "ApplyStatus(COMMANDERS_STRIKE_D8,100,1)"
+data "TooltipStatusApply" "ApplyStatus(COMMANDERS_STRIKE_D8,100,3)"
 data "CastSound" "Action_Cast_CommandersStrike"
 data "TargetSound" "Action_Impact_CommandersStrike"
 data "CastTextEvent" "Cast"

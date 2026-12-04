@@ -99,6 +99,17 @@ local NPC_PROFICIENCY = {
     },
 }
 
+-- For named presets other than Maximum Difficulty, these six NPC-only MCM
+-- fields are neutral. Maximum Difficulty retains +10 flat DR across all
+-- encounter categories; Custom can explicitly configure its own DR.
+local NPC_PRESET_DR_DISABLED = {}
+for _, encounterSettings in pairs(NPC_STATS) do
+    NPC_PRESET_DR_DISABLED[encounterSettings.DamageResistance] = 0
+end
+for _, encounterSettings in pairs(NPC_PROFICIENCY) do
+    NPC_PRESET_DR_DISABLED[encounterSettings.DamageResistance] = false
+end
+
 local NPC_RESOURCES = {
     normal = {
         actions      = "hb_res_normal_actions",
@@ -392,8 +403,17 @@ local function HB_ApplySnapshot(data,reason)
     if not (MCM and MCM.Set) or type(data)~="table" or type(data.Values)~="table" then return false end
     HB_saveSyncing=true
     local count=0
+    -- Older save-scoped snapshots can retain DR from before the preset fix.
+    -- Neutralize DR on other named presets, but never override Maximum
+    -- Difficulty's intended +10 NPC DR or deliberately configured Custom DR.
+    local presetName=data.Values[DIFFICULTY_PRESET]
+    local suppressNPCDR=presetName~="Maximum Difficulty" and presetName~="Custom"
+        and HB_MAIN_MENU_ALLOWED_PRESETS[presetName]==true
     for _, id in ipairs(HB_settingIDs) do
         local val=data.Values[id]
+        if suppressNPCDR and NPC_PRESET_DR_DISABLED[id]~=nil then
+            val=NPC_PRESET_DR_DISABLED[id]
+        end
         if type(val)=="string" or type(val)=="number" or type(val)=="boolean" then
             local ok,result=pcall(MCM.Set,id,val,nil,false)
             if ok and result~=false then count=count+1 end
@@ -486,7 +506,14 @@ local function HB_PublishMCMPresetUI(force)
     end
     if HB_MCMChoiceChannel then
         local sent,err=pcall(function()
-            HB_MCMChoiceChannel:Broadcast({State=state})
+            -- Send authoritative server settings alongside the campaign gate.
+            -- MCM is profile-scoped on the client; a server-only pause-menu
+            -- MCM.Set does not necessarily refresh that client's visible UI.
+            -- Never send a prior campaign's settings to the front end.
+            HB_MCMChoiceChannel:Broadcast({
+                State=state,
+                Settings=state~="N" and HB_Snapshot() or nil,
+            })
         end)
         if not sent or err==false then
             Log("Single Save MCM enum client sync unavailable: "..tostring(err))
@@ -922,20 +949,22 @@ local function HasAnyStatus(guid, statuses)
     return false
 end
 
-local function WantedStatStatuses(settings, proficiencies)
+local function WantedStatStatuses(settings, proficiencies, suppressDamageResistance)
     if hbRefreshStatusSets and hbRefreshStatusSets[settings] then
         return hbRefreshStatusSets[settings]
     end
     local wanted = {}
     for statKey, settingId in pairs(settings) do
-        local status
-        if GetBool(proficiencies[statKey], false) then
-            status = PROFICIENCY_STAT_STATUS[statKey]
-        else
-            local value = Clamp(GetInt(settingId, 0), 0, 10)
-            if value > 0 then status = STAT_STATUS[statKey][value] end
+        if not (suppressDamageResistance and statKey == "DamageResistance") then
+            local status
+            if GetBool(proficiencies[statKey], false) then
+                status = PROFICIENCY_STAT_STATUS[statKey]
+            else
+                local value = Clamp(GetInt(settingId, 0), 0, 10)
+                if value > 0 then status = STAT_STATUS[statKey][value] end
+            end
+            if status then wanted[status] = true end
         end
-        if status then wanted[status] = true end
     end
     if hbRefreshStatusSets then hbRefreshStatusSets[settings] = wanted end
     return wanted
@@ -985,23 +1014,30 @@ local function ApplyNPCStats(guid, force, prevalidated, knownEncounter)
     local encounter = knownEncounter or EncounterType(guid)
     local settings = NPC_STATS[encounter]
     local proficiencySettings = NPC_PROFICIENCY[encounter]
+    -- Also enforce for older saves and late combat joiners. Maximum Difficulty
+    -- deliberately retains its full +10 flat NPC DR; Custom remains editable.
+    local presetName = GetString(DIFFICULTY_PRESET, "")
+    local suppressNPCDR = presetName ~= "Maximum Difficulty"
+        and DIFFICULTY_PRESETS[presetName] ~= nil
 
     -- Reconcile during ordinary combat/level-start checks; rebuild when an
     -- MCM preset explicitly requests a force refresh.
     if not force and _G.HB_DifficultyLegacyStatusReapply ~= true then
         ReconcileStatuses(guid, ALL_STAT_STATUSES,
-            WantedStatStatuses(settings, proficiencySettings))
+            WantedStatStatuses(settings, proficiencySettings, suppressNPCDR))
         return
     end
     RemoveStatuses(guid, ALL_STAT_STATUSES)
 
     for statKey, settingId in pairs(settings) do
-        if GetBool(proficiencySettings[statKey], false) then
-            ApplyStatusPermanent(guid, PROFICIENCY_STAT_STATUS[statKey])
-        else
-            local value = Clamp(GetInt(settingId, 0), 0, 10)
-            if value > 0 then
-                ApplyStatusPermanent(guid, STAT_STATUS[statKey][value])
+        if not (suppressNPCDR and statKey == "DamageResistance") then
+            if GetBool(proficiencySettings[statKey], false) then
+                ApplyStatusPermanent(guid, PROFICIENCY_STAT_STATUS[statKey])
+            else
+                local value = Clamp(GetInt(settingId, 0), 0, 10)
+                if value > 0 then
+                    ApplyStatusPermanent(guid, STAT_STATUS[statKey][value])
+                end
             end
         end
     end
@@ -1307,12 +1343,15 @@ local function ApplyDifficultyPreset(presetName)
         MCM.Set(settingId, npcHPMode)
     end
 
-    -- NPC flat stat bonuses
+    -- NPC flat stat bonuses (Maximum Difficulty intentionally includes DR)
     local npcStatValue = Clamp(tonumber(preset.npcStats) or 0, 0, 10)
     if npcStatValue > 0 then
         for _, encounterSettings in pairs(NPC_STATS) do
-            for _, settingId in pairs(encounterSettings) do
-                MCM.Set(settingId, npcStatValue)
+            for statKey, settingId in pairs(encounterSettings) do
+                if (statKey ~= "DamageResistance" or presetName == "Maximum Difficulty")
+                    and not (preset.npcStatsExcluded and preset.npcStatsExcluded[statKey] == true) then
+                    MCM.Set(settingId, npcStatValue)
+                end
             end
         end
     end
@@ -1321,7 +1360,8 @@ local function ApplyDifficultyPreset(presetName)
     if preset.npcProficiency == true then
         for _, encounterSettings in pairs(NPC_PROFICIENCY) do
             for statKey, settingId in pairs(encounterSettings) do
-                if not (preset.npcProficiencyExcluded and preset.npcProficiencyExcluded[statKey] == true) then
+                if (statKey ~= "DamageResistance" or presetName == "Maximum Difficulty")
+                    and not (preset.npcProficiencyExcluded and preset.npcProficiencyExcluded[statKey] == true) then
                     MCM.Set(settingId, true)
                 end
             end
@@ -1637,6 +1677,8 @@ HB_CustomEditsChannel:SetHandler(function(data,userId)
             return
         end
         HB_WriteSaved("native custom edits")
+        -- The pause-menu Custom editor also changes settings on the server.
+        HB_PublishMCMPresetUI(true)
         RefreshAllLoaded("Native Custom settings",true)
         Log("In-game custom edits committed: "..tostring(count))
 end)
@@ -1740,6 +1782,10 @@ Ext.Events.Tick:Subscribe(function()
             HB_ApplyNewGameCustom(HB_creationAppliedAsset)
         end
         HB_WriteSaved("BG3 difficulty mapping")
+        -- Native and pause-menu changes share this verified server commit.
+        -- Publish only after all preset sliders/checkboxes have been applied,
+        -- rather than echoing the provisional dropdown selection.
+        HB_PublishMCMPresetUI(true)
         if HB_creationAppliedAsset and HB_lastGameAsset==HB_creationAppliedAsset then
             local saved=HB_ReadSaved()
             if saved and saved.Asset==HB_creationAppliedAsset then

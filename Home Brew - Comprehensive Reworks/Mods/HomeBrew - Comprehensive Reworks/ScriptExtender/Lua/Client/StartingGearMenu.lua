@@ -1,3 +1,4 @@
+local HB_UILoc = Ext.Require("Shared/HB_UILocalization.lua")
 -- HomeBrew equipment menu for initial character creation.
 local Catalog=Ext.Require('Shared/StartingGearCatalog.lua')
 local Preview=Ext.Require('Client/StartingGearPreview.lua')
@@ -270,8 +271,8 @@ end
 local function Send(kind,slot,stat)
     local source=state.source or Source()
     if not source then
-        state.warning='Equipment selection is not available until your creation character is ready.'
-        state.status='The starting equipment service cannot identify this creation session yet.'
+        state.warning=HB_UILoc("Equipment selection is not available until your creation character is ready.")
+        state.status=HB_UILoc("The starting equipment service cannot identify this creation session yet.")
         return false
     end
     state.source=source
@@ -279,10 +280,10 @@ local function Send(kind,slot,stat)
     local ok,err=pcall(function()
         channel:SendToServer({Kind=kind,Source=source,Request=ticket,Slot=slot,Stat=stat})
     end)
-    if not ok then state.warning='Unable to confirm this equipment selection.';state.status='Cannot contact starting equipment service: '..tostring(err);return false end
+    if not ok then state.warning=HB_UILoc("Unable to confirm this equipment selection.");state.status=HB_UILoc("Cannot contact starting equipment service: ")..tostring(err);return false end
     state.waiting=true
     state.sentAt=Ext.Timer.MonotonicTime()
-    state.status='Checking equipment selection…'
+    state.status=HB_UILoc("Checking equipment selection…")
     return true
 end
 channel:SetHandler(function(message)
@@ -348,8 +349,8 @@ function Gear.Populate(vm)
     vm.HB_Gear_SlotIndex=state.slot-1
     vm.HB_Gear_ItemIndex=state.item-1
     vm.HB_Gear_SlotTitle=slot.name
-    vm.HB_Gear_Status=state.status
-    vm.HB_Gear_Warning=state.warning or ''
+    vm.HB_Gear_Status=HB_UILoc(state.status)
+    vm.HB_Gear_Warning=HB_UILoc(state.warning or '')
     for _,entry in ipairs(Catalog.Slots) do
         local row=Ext.UI.Instantiate(SLOT)
         row.Name=entry.name
@@ -410,8 +411,8 @@ function Gear.Process(vm,allowed,flowIndex,creationContext)
     if state.waiting and state.sentAt and Ext.Timer.MonotonicTime()-state.sentAt>4500 then
         if state.pending then state.choices[state.pending.Slot]=state.pending.Previous end
         state.waiting=false;state.pending=nil
-        state.warning='Equipment selection could not be confirmed.'
-        state.status='Equipment selection was not confirmed; the previous choice was restored.'
+        state.warning=HB_UILoc("Equipment selection could not be confirmed.")
+        state.status=HB_UILoc("Equipment selection was not confirmed; the previous choice was restored.")
         refresh=true
     end
     if not allowed then

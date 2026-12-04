@@ -39,12 +39,12 @@
                 <StackPanel Width="760" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                     Margin="0,0,0,105">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <ls:LSButton Content="Save Build" Command="{Binding HB_OpenSave}"
+                        <ls:LSButton Content="{Binding Source='h2a5def93g31f9g5866g9beag9565fd4d4b17', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_OpenSave}"
                             Style="{StaticResource BrownButtonStyle}" Width="230" MinWidth="0" Margin="-3,0"/>
-                        <ls:LSButton Content="Builds" Command="{Binding HB_OpenLoad}"
+                        <ls:LSButton Content="{Binding Source='hf5fccda1g7509g592agb826ga8e783f68543', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_OpenLoad}"
                             Style="{StaticResource BrownButtonStyle}" Width="230" MinWidth="0" Margin="-3,0"/>
                     </StackPanel>
-                    <ls:LSButton Content="Apply Build Choices" Command="{Binding HB_Apply}"
+                    <ls:LSButton Content="{Binding Source='h7f5d9fccg52b6g5f48ga65bgeb70ff8df58a', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Apply}"
                         IsEnabled="{Binding HB_CanApply}" Style="{StaticResource BlueButtonStyle}"
                         Width="480" MinWidth="0" HorizontalAlignment="Center" Margin="0,2"/>
                     <TextBlock Text="{Binding HB_Assigned}" TextAlignment="Center" FontSize="19"
@@ -66,7 +66,7 @@
                                 FontSize="{StaticResource ScaledHugeFontSize}" Foreground="{StaticResource LS_tint100}"
                                 HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,18"/>
                             <StackPanel Visibility="{Binding HB_SaveMode, Converter={StaticResource BoolToVisibleConverter}}">
-                                <TextBlock Text="Build Name" HorizontalAlignment="Center"
+                                <TextBlock Text="{Binding Source='hf6c7246bg583fg5bdfgb336ge4e6958b6306', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                     Foreground="{StaticResource LS_tint100}" FontSize="{StaticResource ScaledDefaultFontSize}"/>
                                 <ls:LSTextBox x:Name="HB_Name" Text="{Binding HB_Name, Mode=TwoWay}"
                                     TextImmediateSourceUpdate="True" MaxLength="64" MinHeight="70" Margin="160,12,160,0"
@@ -75,7 +75,7 @@
                                     BorderThickness="1" Padding="18,8"/>
                             </StackPanel>
                             <StackPanel Visibility="{Binding HB_LoadMode, Converter={StaticResource BoolToVisibleConverter}}">
-                                <TextBlock Text="Select a compatible build, then click Apply Build Choices to level up automatically."
+                                <TextBlock Text="{Binding Source='h69aceb0fgd498g5cabg995egc21226b157d9', Converter={StaticResource TranslatedStringConverter}}"
                                     TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
                                     FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}"
                                     Margin="0,0,0,16"/>
@@ -107,16 +107,16 @@
                                 Foreground="{StaticResource LS_accent100TxtColor}"
                                 FontSize="{StaticResource ScaledDefaultFontSize}" Margin="0,18,0,2"/>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
-                                <ls:LSButton Content="Back" Command="{Binding HB_Close}"
+                                <ls:LSButton Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Close}"
                                     Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" MinWidth="330" MinHeight="76" Margin="-5,0"/>
-                                <ls:LSButton Content="Delete" Command="{Binding HB_Delete}"
+                                <ls:LSButton Content="{Binding Source='h125acc04gdaa5g530bg829egc8486df15598', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Delete}"
                                     IsEnabled="{Binding HB_CanDelete}" Style="{StaticResource BrownButtonStyle}" MinWidth="330" MinHeight="76" Margin="-5,0"
                                     Visibility="{Binding HB_LoadMode, Converter={StaticResource BoolToVisibleConverter}}"/>
                                 <ls:LSButton Content="{Binding HB_SaveLabel}" Command="{Binding HB_Save}"
                                     IsEnabled="{Binding HB_CanSave}" Style="{StaticResource BlueButtonStyle}"
                                     MinWidth="330" MinHeight="76" Margin="-5,0"
                                     Visibility="{Binding HB_SaveMode, Converter={StaticResource BoolToVisibleConverter}}"/>
-                                <ls:LSButton Content="Assign" Command="{Binding HB_Load}"
+                                <ls:LSButton Content="{Binding Source='hf08abc1bgead2g5e2fgb8efg41c757b46f86', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Load}"
                                     IsEnabled="{Binding HB_CanLoad}" Style="{StaticResource BlueButtonStyle}"
                                     MinWidth="330" MinHeight="76" Margin="-5,0"
                                     Visibility="{Binding HB_LoadMode, Converter={StaticResource BoolToVisibleConverter}}"/>

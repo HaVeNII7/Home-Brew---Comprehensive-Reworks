@@ -36,7 +36,7 @@
             <Grid>
                 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,115,430"
                             Visibility="{Binding HB_Active, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
-                    <ls:LSButton Content="Starting Equipment" Command="{Binding HB_Show}"
+                    <ls:LSButton Content="{Binding Source='h179a83cbgc8cbg5935g8a57g4a2d91983419', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Show}"
                                  Style="{StaticResource BrownButtonStyle}" MinWidth="520" MinHeight="76"/>
                 </StackPanel>
                 <Grid HorizontalAlignment="Left" VerticalAlignment="Center" Margin="385,0,0,0"
@@ -47,10 +47,10 @@
                     <ls:LSNineSliceImage ImageSource="{StaticResource HB_GearFrame}" Slices="0,196,0,224"
                                          Width="1150" Padding="94,104,88,105">
                         <StackPanel>
-                            <TextBlock Text="Starting Equipment" HorizontalAlignment="Center"
+                            <TextBlock Text="{Binding Source='h179a83cbgc8cbg5935g8a57g4a2d91983419', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                        FontFamily="{StaticResource DefaultFont}" FontSize="{StaticResource ScaledMassiveFontSize}"
                                        Foreground="{StaticResource LS_tint100}" Margin="0,0,0,16"/>
-                            <TextBlock Text="Choose an equipment slot, then select an item."
+                            <TextBlock Text="{Binding Source='h72653bb5g05e9g5f8fgabf2g532bde43daaf', Converter={StaticResource TranslatedStringConverter}}"
                                        Foreground="{StaticResource LS_accent100TxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}"
                                        TextAlignment="Center" Margin="0,0,0,26"/>
                             <Grid>
@@ -60,7 +60,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Equipment Slots" Foreground="{StaticResource LS_accent100TxtColor}"
+                                    <TextBlock Text="{Binding Source='hbb66e752g9ef7g5112g964dg62e87839c034', Converter={StaticResource TranslatedStringConverter}}" Foreground="{StaticResource LS_accent100TxtColor}"
                                                FontSize="{StaticResource ScaledDefaultFontSize}" Margin="6,0,0,10"/>
                                     <ListBox ItemsSource="{Binding HB_Slots}" SelectedIndex="{Binding HB_SelectedSlot, Mode=TwoWay}"
                                              ItemContainerStyle="{StaticResource HB_GearRow}" Height="480"
@@ -99,16 +99,16 @@
                                     <TextBlock Text="{Binding HB_Detail}" TextWrapping="Wrap" Margin="8,12,8,10"
                                                Foreground="{StaticResource LS_baseTxtColor}" FontSize="19"/>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <ls:LSButton Content="Select" Command="{Binding HB_Choose}"
+                                        <ls:LSButton Content="{Binding Source='h5358de64g6b79g5604g9ef2g38484e490e42', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Choose}"
                                                      Style="{StaticResource BrownButtonStyle}" MinWidth="210" Margin="0,0,8,0"/>
-                                        <ls:LSButton Content="Reset Slot" Command="{Binding HB_Clear}"
+                                        <ls:LSButton Content="{Binding Source='h9fbfa04fgd9ceg5638gb6a0gb49b2242f905', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Clear}"
                                                      Style="{StaticResource BrownButtonStyle}" MinWidth="210"/>
                                     </StackPanel>
                                 </StackPanel>
                             </Grid>
                             <TextBlock Text="{Binding HB_Status}" HorizontalAlignment="Center" TextWrapping="Wrap"
                                        Foreground="{StaticResource LS_accent100TxtColor}" FontSize="17" Margin="0,20,0,14"/>
-                            <ls:LSButton Content="Back" Command="{Binding HB_Close}"
+                            <ls:LSButton Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Close}"
                                          Style="{StaticResource BrownButtonStyle}" HorizontalAlignment="Center" MinWidth="270"/>
                         </StackPanel>
                     </ls:LSNineSliceImage>

@@ -16,6 +16,71 @@ IF
 THEN
     PROC_HB_AdamantineForgeLever_StartCooldown();
 
+// Prevent direct attacks from triggering the lever while jammed.
+// Keep the verified short SetCanInteract guard rather than disabling use
+// throughout the jam (which would block the Strength-check interaction).
+IF
+    StartAttack((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, _, _, _)
+    AND
+    DB_HB_AdamantineForgeLever_Cooldown(1)
+THEN
+    PROC_HB_AdamantineForgeLever_BeginShotGuard();
+
+// AOE spells such as Fireball need guarding BEFORE the explosion lands.
+// StartAttack with the lever as defender does not fire for splash damage.
+// UsingSpellAtPosition fires at cast start; the 27m catchment covers
+// HomeBrew projectile ranges plus a buffer for area damage.
+// Restrict to harmful spells so Grease and other utility spells work normally.
+IF
+    UsingSpellAtPosition(_Caster, _X, _Y, _Z, _Spell, _, _, _)
+    AND
+    DB_HB_AdamantineForgeLever_Cooldown(1)
+    AND
+    SpellHasSpellFlag(_Spell, "IsHarmful", 1)
+    AND
+    GetDistanceToPosition((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, _X, _Y, _Z, _Distance)
+    AND
+    _Distance <= 27.0
+THEN
+    PROC_HB_AdamantineForgeLever_BeginShotGuard();
+
+// Also guard harmful spells cast ON nearby targets, whose AOE may overlap
+// the lever despite not being directly aimed at it.
+IF
+    UsingSpellOnTarget(_Caster, _Target, _Spell, _, _, _)
+    AND
+    DB_HB_AdamantineForgeLever_Cooldown(1)
+    AND
+    SpellHasSpellFlag(_Spell, "IsHarmful", 1)
+    AND
+    GetDistanceTo((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, _Target, _Distance)
+    AND
+    _Distance <= 27.0
+THEN
+    PROC_HB_AdamantineForgeLever_BeginShotGuard();
+
+// The shared guard is only activated by attacks/spells while the jam is active.
+// Refresh the single timer when an overlapping attack or spell begins, so
+// a second Fireball cannot land after the first short guard has expired.
+PROC
+    PROC_HB_AdamantineForgeLever_BeginShotGuard()
+    AND
+    NOT DB_HB_AdamantineForgeLever_ShotGuard(1)
+    AND
+    GetCanInteract((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, 1)
+THEN
+    DB_HB_AdamantineForgeLever_ShotGuard(1);
+    SetCanInteract((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, 0);
+    ObjectTimerLaunch((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "HB_AdamantineForgeLever_ShotGuard", 4000, 1);
+
+PROC
+    PROC_HB_AdamantineForgeLever_BeginShotGuard()
+    AND
+    DB_HB_AdamantineForgeLever_ShotGuard(1)
+THEN
+    ObjectTimerCancel((GUIDSTRING)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "HB_AdamantineForgeLever_ShotGuard");
+    ObjectTimerLaunch((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "HB_AdamantineForgeLever_ShotGuard", 4000, 1);
+
 PROC
     PROC_HB_AdamantineForgeLever_StartCooldown()
     AND
@@ -128,6 +193,24 @@ IF
 THEN
     PROC_HB_AdamantineForgeLever_EndCooldown();
 
+// Restore the lever after the incoming attack window. This is an event-driven,
+// one-shot timer; it adds no gameplay polling.
+IF
+    ObjectTimerFinished((GUIDSTRING)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "HB_AdamantineForgeLever_ShotGuard")
+    AND
+    DB_HB_AdamantineForgeLever_ShotGuard(1)
+THEN
+    PROC_HB_AdamantineForgeLever_EndShotGuard();
+
+PROC
+    PROC_HB_AdamantineForgeLever_EndShotGuard()
+    AND
+    DB_HB_AdamantineForgeLever_ShotGuard(1)
+THEN
+    NOT DB_HB_AdamantineForgeLever_ShotGuard(1);
+    ObjectTimerCancel((GUIDSTRING)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "HB_AdamantineForgeLever_ShotGuard");
+    SetCanInteract((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, 1);
+
 // Ordinary expiration is the same object timer as in the working build.
 IF
     ObjectTimerFinished((GUIDSTRING)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "HB_AdamantineForgeLever_ThreeTurns")
@@ -145,6 +228,15 @@ THEN
     NOT DB_HB_AdamantineForgeLever_Cooldown(1);
     ObjectTimerCancel((GUIDSTRING)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "HB_AdamantineForgeLever_ThreeTurns");
     RemoveStatus((ITEM)S_UND_AdamantineForge_Lever_21e51504-13c0-49c2-93aa-dbc113503297, "LEVER_JAMMED");
+
+// If Grease, a successful Strength roll or normal expiry ends the jam while
+// an arrow is still incoming, immediately release our temporary lock.
+PROC
+    PROC_HB_AdamantineForgeLever_EndCooldown()
+    AND
+    DB_HB_AdamantineForgeLever_ShotGuard(1)
+THEN
+    PROC_HB_AdamantineForgeLever_EndShotGuard();
 
 PROC
     PROC_HB_AdamantineForgeLever_EndCooldown()

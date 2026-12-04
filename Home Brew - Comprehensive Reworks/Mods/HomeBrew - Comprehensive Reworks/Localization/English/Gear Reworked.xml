@@ -106,10 +106,10 @@
 	<content contentuid="hd3a156cc7fbf4a5c985eef6311124transmo" version="5">Combine with two pieces of armour in order to transmogrify the second armour pieces appearance onto the first.</content>
 	<content contentuid="hd3a156cc7fbf4a5c985w5e41f6524transmo" version="5">Holding this scroll fills one with a newfound sense of identity. A bold reminder that we are who we choose to be.</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">TRANSMOGRIFIED ARMOUR</content>
-	<content contentuid="hd3a156cc7fbf4a5c985eef63f0c2ztmtoken" version="1">Transmogrified Armour</content>
-	<content contentuid="hd3a156cc7fbf4a5c985eef6311124tmtoken" version="5">Armour which has been transmogrified.</content>
-	<content contentuid="hd3a156cc7fbf4a5c985w5e41f6524tmtoken" version="5">Magically altered, this armour looks exactly as you imagined.</content>
+<content contentuid="0000000000000000000000000000000000000" version="1">TRANSMOGRIFIED EQUIPMENT</content>
+	<content contentuid="hd3a156cc7fbf4a5c985eef63f0c2ztmtoken" version="1">Transmogrified Equipment</content>
+	<content contentuid="hd3a156cc7fbf4a5c985eef6311124tmtoken" version="5">Equipment which has been transmogrified.</content>
+	<content contentuid="hd3a156cc7fbf4a5c985w5e41f6524tmtoken" version="5">Magically altered, this equipment now looks exactly as you had imagined.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">COATINGS</content>
 	<content contentuid="h9328bdc1gcc66g4369g91f3gf3568b1c5133" version="1">Wyvern Toxin</content>
@@ -209,7 +209,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">CAUSTIC BAND</content>
 	<content contentuid="heab1e7e6g4845g4386g9a43g50d8715e96fd" version="2">Serrated Acidity</content>
-	<content contentuid="hd70f16adgbb6dg4ca7gb458g9e0d6ea4106a" version="2">When dealing damage with a weapon to a target coated in &lt;LSTag Type="Status" Tooltip="ACID"&gt;Acid&lt;/LSTag&gt;, deal an additional [1].</content>
+	<content contentuid="hd70f16adgbb6dg4ca7gb458g9e0d6ea4106a" version="2">When dealing damage to a target coated in &lt;LSTag Type="Status" Tooltip="ACID"&gt;Acid&lt;/LSTag&gt;, you deal an additional [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SPELLTHIEF</content>
 	<content contentuid="hf52006f2g0e62g4e4agbdfcg5cd25b8a80df" version="2">Arcane Vehemence</content>
@@ -241,7 +241,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">AMBUSHER</content>
 	<content contentuid="h5f0a3ebfg6fb0g44f0g9de9g973568b24da3" version="2">Ambusher's Streak</content>
-	<content contentuid="h4878c5c6g7a02g4579g9755g52e5563b5af8" version="1">In combat, you deal an additional [1] against creatures with full &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; that haven't taken a turn yet.</content>
+	<content contentuid="h4878c5c6g7a02g4579g9755g52e5563b5af8" version="1">In combat, you deal an additional [1] against unharmed creatures that haven't taken a turn yet.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SHAPESHIFTER'S BOON</content>
 	<content contentuid="h59031c8bg2e00g4987g840cg3d573c397472" version="3">Shapeshifter's Boon</content>
@@ -331,6 +331,10 @@
 	<content contentuid="h262759e8gd2b2g44a2g9bf4g26f03a0be73d" version="2">Demonspirit</content>
 	<content contentuid="hc5c7482fg8fc0g430ag9cc5gffac52fc98dc" version="2">Affected creature has &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to all forms of damage.</content>
 
+<content contentuid="0000000000000000000000000000000000000" version="1">CONNOR MY BELOVED</content>
+	<content contentuid="h00a8ac56g2b5cg435ag8527g069c4813dcf6" version="2">Second Marriage</content>
+	<content contentuid="he9887639ga4fag4729g830fgdfc8abedfc9c" version="5">Summon the remains of Mayrina's husband.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard</content>
+
 <content contentuid="0000000000000000000000000000000000000" version="1">ASSASSINS TOUCH</content>
 	<content contentuid="h39f27485g1182g4e3fgb47cg5049bcf2dee2" version="2">Deathly Slumber</content>
 	<content contentuid="h7343bdcbg7159g4612gbb87g4e3ee66eafd8" version="5">This weapon deals an additional [1] to creatures that are Incapacitated, Paralyzed, or Sleeping.</content>
@@ -361,7 +365,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">MONSTER SLAYER GLAIVE</content>
 	<content contentuid="hd2aaad87g00b3g48d6gbe9cg8ed4dbe0fa5d" version="1">Monsterslayer</content>
-	<content contentuid="h2ab5363agd533g4636g9e74g7a73e27f01f6" version="2">This weapon deals an additional +[1] damage against monstrosity type foes.</content>
+	<content contentuid="h2ab5363agd533g4636g9e74g7a73e27f01f6" version="2">Deal an additional [1] damage against monstrosity type foes when dealing damage with a weapon.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">HUNTERS DAGGER</content>
 	<content contentuid="hb035c3e1g199bg4175g9d5ag6c0652fc55b1" version="3">Rupturing</content>
@@ -464,7 +468,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BOW OF THE BANSHEE</content>
 	<content contentuid="h18b2e6adg7043g4fbbg91e9ge40520c0cb7c" version="2">Blood-Curdling Emission</content>
-	<content contentuid="hf0690e21g6b01g4b0ag9cd8g24431d7fbe95" version="3">When damaging a target, possibly &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; them. Gain a +[1] bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage against Frightened creatures.</content>
+	<content contentuid="hf0690e21g6b01g4b0ag9cd8g24431d7fbe95" version="3">When damaging a target with this weapon, you possibly &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; them. In addition, you gain a +[1] bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage dealt against Frightened creatures.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">FIRESTOKER</content>
 	<content contentuid="h90f4b5f1g8abcg4d4cg8927g8e45439b4d93" version="2">Burned Alive</content>
@@ -646,7 +650,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SETHAN</content>
 	<content contentuid="h23f0c954gd79bg435fg9cf9g09c5a6118392" version="2">Sethan: Spiritual Greataxe</content>
-	<content contentuid="hae471f22g1856g4c00gad59gb7ab56022520" version="1">Summon six spiritual twins of Sethan at a point you can see. Each twin is considered to be a &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summon.</content>
+	<content contentuid="hae471f22g1856g4c00gad59gb7ab56022520" version="1">Summon six spiritual twins of Sethan at a point you can see. Each twin is considered to be a &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summon, and loses their first turn if summoned during combat.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">STAFF OF CHERISHED NECROMANCY</content>
 	<content contentuid="hc78d53a5g6507g4176ga5begbbc16f57f543" version="2">Life Essence Absorbtion</content>
@@ -763,13 +767,13 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BIGBOYS CHEW TOY</content>
 	<content contentuid="h1f68b02dgf612g434egac26g5ea0d15691f8" version="2">Giant Form</content>
-	<content contentuid="h65909c76g0e8eg4a71g9dd8g19c482632183" version="3">Grow in size and stature. Your main-hand weapons deal an additional +[1] damage and you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
+	<content contentuid="h65909c76g0e8eg4a71g9dd8g19c482632183" version="3">Grow in size and stature. Your melee weapon deals an additional +[1] damage and you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 	<content contentuid="h65fe1647g4738g448eg9b07g1545e4a22d12" version="2">Big Boy!</content>
-	<content contentuid="h38132b22g92d2g43dbg8b48g28e716f33s45" version="4">Affected entity's size is increased. Its main-hand weapon attacks deal an additional +[1] damage when damaging a non-allied target. It has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
+	<content contentuid="h38132b22g92d2g43dbg8b48g28e716f33s45" version="4">Affected entity's size is increased. It's melee weapon attacks deal an additional +[1] damage when damaging a non-allied target. It has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">DRAKETHROAT GLAIVE</content>
 	<content contentuid="h1cc1a903g3f66g4a95g9763g3e3a2b1ddfed" version="1">Relentless Revenge</content>
-	<content contentuid="h2f240a51g20b4g4f7cg8842gef50ca571e03" version="1">When the wielder has 50% &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt; or less, they deal an additional [1] with their main-hand melee weapon when damaging a non-allied target.</content>
+	<content contentuid="h2f240a51g20b4g4f7cg8842gef50ca571e03" version="1">When the wielder has 50% &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; or less, they deal an additional [1] with their melee weapon when damaging a non-allied target.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SHARPENED SNARE CUIRASS</content>
 	<content contentuid="h46ecfcf8g86aag4e80gaa8egf74117d40060" version="2">Sharpened Snare</content>
@@ -856,6 +860,7 @@
 	<content contentuid="h6afc6040g6189g4d65g9177ga06019e95d13" version="2">Moonmote</content>
 	<content contentuid="hef065898ge958g4085gb33dg40078b0ee1f4" version="2">Illuminate a [1] area around you with wisps of moonlight that make &lt;LSTag Tooltip="MovementSpeed"&gt;Movement&lt;/LSTag&gt; difficult for enemies and grants your allies an additional [2].</content>
 	<content contentuid="h178f0080gd517g4d54ga81fgcc05500c6285" version="2">At the start of their turn, each hostile creature within the light must succeed a Wisdom based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; or they must treat the lit area as &lt;LSTag Type="Status" Tooltip="DIFFICULT_TERRAIN"&gt;Difficult Terrain&lt;/LSTag&gt;.</content>
+	<content contentuid="hbbffba29g3b2fg41fagb64cg719a881a320d" version="2">Affected creature deals an additional [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">RESONANCE STONE</content>
 	<content contentuid="h6e04194fg95f1g45a1gab21g9a91836d26e3" version="2">Steeped In Bliss</content>
@@ -914,11 +919,11 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">INCANDESCENT STAFF</content>
 	<content contentuid="h978147f5g586dg4572g9b6bg6a5a6s4d5f6s" version="2">Excessive Heat</content>
-	<content contentuid="h3c318747gdbe2g4a62g9b06g886we98sds5e" version="4">When dealing damage with a weapon, you deal an additional [1] for each stack of &lt;LSTag Type="Status" Tooltip="MAG_FIRE_HEAT"&gt;Heat&lt;/LSTag&gt; you currently have.</content>
+	<content contentuid="h3c318747gdbe2g4a62g9b06g886we98sds5e" version="4">When dealing damage, you deal an additional [1] for each stack of &lt;LSTag Type="Status" Tooltip="MAG_FIRE_HEAT"&gt;Heat&lt;/LSTag&gt; you currently have.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">STAFF OF SPELL POWER</content>
 	<content contentuid="h978147f5g586dg4572g9b6bg6w65e46s2sdf" version="2">Innate Power</content>
-	<content contentuid="h3c318747gdbe2g4a62g9b06a84we568e5e84" version="4">When dealing damage with a Spell or &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; to a non-allied target, you deal additional damage equal to your level.</content>
+	<content contentuid="h3c318747gdbe2g4a62g9b06a84we568e5e84" version="4">When dealing damage with a Spell or &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; to a non-allied target, you roll your damage with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">TARNISHED CHARM</content>
 	<content contentuid="h978147f5g586dg4572g9b6w6e54fe5f2d585" version="2">Hags Wrath</content>
@@ -1023,8 +1028,8 @@
 	<content contentuid="hfb89f7deg6c81g432ag8f03g85c4f779dfdc" version="5">Set yourself on fire to gain three stacks of &lt;LSTag Type="Status" Tooltip="MAG_FIRE_HEAT"&gt;Heat&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BLOOD BOUND BLADE</content>
-	<content contentuid="h2ce0bd6fg790cg4832g81afg3464d4d21af1" version="2">Synchronicity</content>
-	<content contentuid="hedcef69fgf78cg469cg901fg33e2f56f43bd" version="5">When making a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against a non-allied target, deal additional damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
+	<content contentuid="h2ce0bd6fg790cg4832g81afg3464d4d21af1" version="2">Bound for the Grave</content>
+	<content contentuid="hedcef69fgf78cg469cg901fg33e2f56f43bd" version="5">When making a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against a non-allied target who has less than half of their maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, deal additional damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">REBOUND BATTLEAXE</content>
 	<content contentuid="h353f45b1ge829g47b7g81bcgf328dc10c881" version="2">Thunderous Rebound</content>
@@ -1032,14 +1037,14 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SHARS SPEAR OF EVENING</content>
 	<content contentuid="h0f958790g6a3bg4ba8g8f18gc48eb59ba5d6" version="2">Shar's Blessing</content>
-	<content contentuid="h02942cf4g33c9g4fa7g859fg850bc24c785e" version="11">While Lightly or Heavily Obscured, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and deal an additional [1] with main-hand weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, you gain the ability to see in the dark, both magical and non-magical, up to [2].</content>
+	<content contentuid="h02942cf4g33c9g4fa7g859fg850bc24c785e" version="11">While Lightly or Heavily Obscured, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and deal an additional [1] with weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, you gain the ability to see in the dark, both magical and non-magical, up to [2].</content>
 	<content contentuid="h1cf4825bg4e4cg449cga1e5g8eb711e23fbc" version="1">Shar's Blessing</content>
-	<content contentuid="h8da2b13dg87c4g4edeg971bg7fc446d76298" version="1">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and deals an additional [1] on main-hand weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.</content>
+	<content contentuid="h8da2b13dg87c4g4edeg971bg7fc446d76298" version="1">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and deals an additional [1] with weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.</content>
 	<content contentuid="h1cf4825bg4e4cg449cga1e5g8e6we54f6we5" version="1">Darkest Night</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">STRANGE CONDUIT RING</content>
 	<content contentuid="hb2572d00g3587g40dbgac56g8a690d6a1aa1" version="2">Strange Conduit</content>
-	<content contentuid="hb6dfce9bg68d7g47eag9e57g4fd4f7169f8e" version="4">While &lt;LSTag Tooltip="Concentration"&gt;Concentrating&lt;/LSTag&gt; on a Spell, the wearer's weapon attacks deal an additional [1].</content>
+	<content contentuid="hb6dfce9bg68d7g47eag9e57g4fd4f7169f8e" version="4">While &lt;LSTag Tooltip="Concentration"&gt;Concentrating&lt;/LSTag&gt; on a Spell, the wearer deals an additional [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">GLOOMSTRAND SHIELD</content>
 	<content contentuid="d3e15e63749c4b62b8e7760cca5s4d6f45254" version="2">A Devil In Darkness</content>
@@ -1051,7 +1056,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SWORDMASTER GLOVES</content>
 	<content contentuid="h0445cfe5g6a60g48e4g84d4g95928d3674f0" version="3">Sword Mastery</content>
-	<content contentuid="h188e2b94g48bag4c27ga2a6g14b1e83dbc9e" version="2">Gain a +2 bonus to your &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage dealt to non-allied targets when you have multiple enemies within [1] of you.</content>
+	<content contentuid="h188e2b94g48bag4c27ga2a6g14b1e83dbc9e" version="2">Gain a 1d4 bonus to your &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage dealt to non-allied targets when you have multiple enemies within [1] of you.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">GLOVES OF THE BALANCED HANDS</content>
 	<content contentuid="h0445cfe5g6a60g48e4g84d4g95928d2ds3d5" version="3">Balanced Strength</content>
@@ -1253,7 +1258,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">THUNDERPALM STRIKERS</content>
 	<content contentuid="h84bd4bd4g5221g458egbed5g6c8ff3a6d999" version="2">Thunderous Blowback</content>
-	<content contentuid="h2c941cb9g4754g43c6g9a24g3b684f7dd584" version="2">Your unarmed attacks potentially force your target back by [1]. This can be toggled at any time.</content>
+	<content contentuid="h2c941cb9g4754g43c6g9a24g3b684f7dd584" version="2">Dealing damage potentially forces your target back by [1]. This can be toggled at any time.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">NIMBLEFINGER GLOVES</content>
 	<content contentuid="h34720e91g6952g4426g97b8gcd59eeab5625" version="1">Nimblefinger</content>
@@ -1270,6 +1275,8 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">SILVER SWORD OF THE ASTRAL PLANE</content>
 	<content contentuid="h30c7a944g2b97g4733g8356g9b6052db5a73" version="3">Githborn Psionic Resistance</content>
 	<content contentuid="h29bc987cga6deg4482g8caag6222173414cb" version="4">A Githyanki holding this weapon has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Intelligence, Wisdom, and Charisma based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;, &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Psychic damage, and cannot be &lt;LSTag Type="Status" Tooltip="CHARMED"&gt;Charmed&lt;/LSTag&gt;.</content>
+	<content contentuid="h2a28ef2dg499cg49e8gb971g69f4f1327279" version="3">Githborn Psionic Assault</content>
+	<content contentuid="h96c6417dg449cg4fb9g9878gba97850c14f0" version="4">When making a weapon based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;, you deal an additional [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BLIGHTBRINGER</content>
 	<content contentuid="h6525a5bfg162cg4b3bg96b2gc0531e7b0edb" version="1">A Blight Upon Ye of Little Height</content>
@@ -1285,7 +1292,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">HORNS OF THE BERSERKER</content>
 	<content contentuid="h0633c5c1g0427g4169g8b1fgde5e1605d387" version="1">Blood Thirst</content>
-	<content contentuid="ha0b53930g3ba7g425ag8901g41585c661758" version="4">Physical attacks made with your main-hand will deal an additional [1] to non-allied targets while below half of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.</content>
+	<content contentuid="ha0b53930g3ba7g425ag8901g41585c661758" version="4">Damage dealt with your weapon will deal an additional [1] to non-allied targets while below half of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BRACING BAND</content>
 	<content contentuid="h6c6e1164ge270g44f6gaf88g84fedd3491c5" version="2">Personal Space</content>
@@ -1303,7 +1310,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">GARB OF THE LAND AND SKY</content>
 	<content contentuid="h9a7a20f9g1d2ag4c27ga713g209ce3e50e66" version="1">Swift as Wind</content>
-	<content contentuid="h9331a8abgc809g4991gafc7gdfd28f0a6aaa" version="1">Affected creature's next weapon attack rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deals an additional [1].</content>
+	<content contentuid="h9331a8abgc809g4991gafc7gdfd28f0a6aaa" version="1">Affected creature's next &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; will roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deal an additional [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">CLOAK OF DISPLACEMENT</content>
 	<content contentuid="h30dfd004g2e7dg49feg8e91gb062ecaf2520" version="2">Displacement</content>
@@ -1462,9 +1469,9 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BOOTS OF PSIONIC MOVEMENT</content>
 	<content contentuid="ha21d14a0g455cg41c5gb4dfg6ddc0c6bec13" version="2">Flying Strike</content>
-	<content contentuid="ha787fc9fg3417g4c7agb340gb69c68defff6" version="8">Gain the ability to passively &lt;LSTag Type="Spell" Tooltip="Projectile_Fly"&gt;Fly&lt;/LSTag&gt;. Upon flying, your next main-hand &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; deals an additional [1].</content>
-	<content contentuid="hb6874d86gdf77g46b9g836fg9c25a41e1f14" version="2">Flying Strike</content>
-	<content contentuid="h7f2aa96agb67cg43e4gb13ag0e1004f52b25" version="2">Affected creature has flown this turn. Their next main-hand &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; deals an additional [1] if made against a non-allied target.</content>
+	<content contentuid="ha787fc9fg3417g4c7agb340gb69c68defff6" version="8">Gain the ability to passively &lt;LSTag Type="Spell" Tooltip="Projectile_Fly"&gt;Fly&lt;/LSTag&gt;. After flying, you immediately &lt;LSTag Type="Spell" Tooltip="Shout_Reload_Firearm"&gt;Reloading&lt;/LSTag&gt;.</content>
+	<content contentuid="hb6874d86gdf77g46b9g836fg9c25a41e1f14" version="2">Evasive Flight</content>
+	<content contentuid="h7f2aa96agb67cg43e4gb13ag0e1004f52b25" version="2">Affected creature will not provoke &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attack&lt;/LSTag&gt; for the rest of their turn.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">CEREBRAL CITADEL ARMOUR</content>
 	<content contentuid="h54e52ebcgbd26g43f2gb994g3060f49c37c4" version="2">Illithid Assertion</content>
@@ -1554,15 +1561,29 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">INFERNAL RAPIER</content>
 	<content contentuid="h3768758egcd98g4f3eg8bacg564996932154" version="3">Summon Mizora</content>
-	<content contentuid="h0d01c4fdge1b1g4ba2gbdadg20adf36sd544" version="6">As a reward for fulfilling your end of the bargain, Mizora will temporarily aid you once per &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;.</content>
+	<content contentuid="h0d01c4fdge1b1g4ba2gbdadg20adf36sd544" version="6">As a reward for fulfilling your end of the bargain, Mizora will temporarily aid you once per &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">FLAWED HELLDUSK GLOVES</content>
 	<content contentuid="hbf52342cg00ebg41e1g8cc5g1919e5f812a2" version="3">Lesser Infernal Touch</content>
 	<content contentuid="h901a1160gba15g47d9g9427gf970bbcff2d5" version="6">When dealing damage with a weapon to a target that is &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt;, you deal an additional [1].</content>
 
+<content contentuid="0000000000000000000000000000000000000" version="1">RAVEN GLOVES</content>
+	<content contentuid="ha2ca64eag272bg4be0ga4ddgb4c1210d959d" version="3">Summon Quothe</content>
+	<content contentuid="h6c83eeb3g1464g4ee4g9133gbda98015d299" version="6">Summon a raven familiar that can &lt;LSTag Type="Spell" Tooltip="Target_RendVision_RavenFamiliar_Summon"&gt;Blind&lt;/LSTag&gt; enemies with its beak. Quothe is considered to be a &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summon, and loses their first turn if summoned during combat.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">SHADOW LANTERN</content>
+	<content contentuid="hf78e8d25gdd3eg4c56ga374ged5505126e86" version="3">Conjure Shadow Wraith</content>
+	<content contentuid="h6913f440g868bg45dbg8005gec729faa02ee" version="6">Pull an undead creature from the depths of the Shadow Lantern's depraved magic to join your side in combat. The Shadow is considered to be a &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summon, and loses their first turn if summoned during combat.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard</content>
+
 <content contentuid="0000000000000000000000000000000000000" version="1">DARK JUSTICIAR GAUNTLETS</content>
 	<content contentuid="he5ba861bg5fb7g4190gb366g09397775d352" version="3">Encroaching Shadow</content>
-	<content contentuid="h95b34e82g7a11g4d2bg9520g8f9efe507b11" version="6">While Lightly or Heavily Obscured and dealing damage with a weapon, you deal an additional [1].</content>
+	<content contentuid="h95b34e82g7a11g4d2bg9520g8f9efe507b11" version="6">While Lightly or Heavily Obscured and dealing damage, you deal an additional [1].</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">DREAD IRON DAGGER</content>
+	<content contentuid="h692bd503g02adg4e59g97b3g52389c71e05c" version="3">Dread Iron</content>
+	<content contentuid="h0ea2f9dcga33cg41f2gb511g768ed0db5794" version="6">While &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Hidden&lt;/LSTag&gt;, you deal an additional [1].</content>
+	<content contentuid="hf7751ec3gd645g4476g9473gfb4d3fdfc07b" version="3">Encroaching Shadow</content>
+	<content contentuid="h93c70f01ge8e4g4d42ga916g90a3e54aa11d" version="6">Affected creature deals an additional [1] while &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Hidden&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">VERY HEAVY GREATAXE</content>
 	<content contentuid="h859fb575gfd33g499bg9ad5g707019a61d9e" version="2">Gargantuan Cleave</content>
@@ -1603,9 +1624,9 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BALDURAN'S GIANTSLAYER</content>
 	<content contentuid="h1f68b02dgf612g434egac26g5ea0d1544d54" version="2">Colossal Visage</content>
-	<content contentuid="h65909c76g0e8eg4a71g9dd8g19c48266s645" version="3">Grow to a mountainous size. Your weapons deal an additional [1] damage and your maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; increase by [2]. Additionally, you roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
+	<content contentuid="h65909c76g0e8eg4a71g9dd8g19c48266s645" version="3">Grow to a mountainous size. Your melee weapon attacks deal an additional [1] damage and your maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; increase by [2]. Additionally, you roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 	<content contentuid="h65fe1647g4738g448eg9b07g1545e4ae5a4b" version="2">Colossal Visage</content>
-	<content contentuid="h38132b22g92d2g43dbg8b48g28e716fb28d7" version="4">Affected creature's size has increased. It's main-hand weapon attacks deal an additional +[1] damage when damaging a non-allied target. It has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
+	<content contentuid="h38132b22g92d2g43dbg8b48g28e716fb28d7" version="4">Affected creature's size has increased. It's melee weapon attacks deal an additional +[1] damage when damaging a non-allied target. It has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Strength based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 	<content contentuid="h2c50b3f2g2db0g460agb631gb53efe35d454" version="2">Giantslayer</content>
 	<content contentuid="h669cb72eg4f88g491fgbb79gd0b57bb22545" version="3">You gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; made against Large, Huge, or Gargantuan creatures.</content>
 
@@ -1641,9 +1662,9 @@
 	<content contentuid="hcbb02b50g75d3g46a0239490wdeuf903w595" version="1">Hellrider</content>
 	<content contentuid="h53277800gd3a4g4984gbf20394ur0w98fsf4" version="2">Upon making a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt; against another creature, &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deal an additional 1d12 damage. Upon making a Melee Weapon Attack against another creature, Ranged Weapon Attacks are rolled with Advantage and deal an additional 1d12 damage.</content>
 	<content contentuid="hcbb02b50g75d3g46a0239490wdeuf903w501" version="1">Hellrider: Melee</content>
-	<content contentuid="ha2b1f08fg4d26g44e6g87f6gc498192859a7" version="2">Affected creature makes main-hand &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deals an additional 1d12 damage when doing so.</content>
+	<content contentuid="ha2b1f08fg4d26g44e6g87f6gc498192859a7" version="2">Affected creature makes &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deals an additional 1d12 damage when doing so.</content>
 	<content contentuid="hcbb02b50g75d3g46a0239490wdeuf903w502" version="1">Hellrider: Ranged</content>
-	<content contentuid="h7a6d6932ge204g4616g9248g132dfdb31e6a" version="2">Affected creature makes main-hand &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deals an additional 1d12 damage when doing so.</content>
+	<content contentuid="h7a6d6932ge204g4616g9248g132dfdb31e6a" version="2">Affected creature makes &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deals an additional 1d12 damage when doing so.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">DUELLISTS PREROGATIVE</content>
 	<content contentuid="h711045a1g2e51g4ca1gbed0g1f418fa12e6b" version="1">Elegant Duellist</content>
@@ -1780,7 +1801,7 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">LEGACY OF THE MASTERS</content>
 	<content contentuid="hd469eb69g0af9g4f77g97b0gdbbdd3f05b85" version="1">Enhanced Armaments</content>
-	<content contentuid="h2a657122g5511g42d2ga7e8g190bd43c0c2a" version="1">Gain a +[1] bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and Damage with weapons.</content>
+	<content contentuid="h2a657122g5511g42d2ga7e8g190bd43c0c2a" version="1">Gain a +[1] bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage dealt with a weapon.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">MARKOHESHKIR</content>
 	<content contentuid="hd666e1aag307cg4f2dg8a6dg17bfd76c7bd9" version="2">Flame of Wrath</content>
@@ -1881,7 +1902,7 @@
 
 	<content contentuid="h0d93bd89g2802g478fgb7dbg1bbe7461e582" version="1">Fashionable Backpack</content>
 	<content contentuid="ha19d37bcga852g4234gbb06g471c184e73d1" version="1">A stylish canvas bag with leather straps. The envy of any adventurer!</content>
-	<content contentuid="heda4c85age794g4cf8g9b01ge92df2f3d786" version="1">Your carrying capacity is increased to 200% of its base value.</content>
+	<content contentuid="heda4c85age794g4cf8g9b01ge92df2f3d786" version="1">Your &lt;LSTag Tooltip="CarryWeight"&gt;Carrying Capacity&lt;/LSTag&gt; is multiplied by 10. Only one effect which multiplies your Carrying Capacity may be active at a time.</content>
 
 	<content contentuid="h7ef7c832g6883g46f9ga63egfe6ac408b669" version="1">Shoulder-Mounted Leather Strap</content>
 	<content contentuid="h864d0c9eg29d0g4d1cgbb92g3e0ee0e09b2c" version="1">A solid leather base with sturdy straps used to comfortably and securely attach a weapon to your back.</content>
@@ -2107,6 +2128,11 @@
 
 	<content contentuid="h01c22d83ge3c8g4632g955cg24409e5a6f82" version="1">Bowl of Commanding Water</content>
 	<content contentuid="h275f6e5agee5dg4f8agae74g0ae472ccd727" version="1">A basin 1 foot in diameter and about half as deep. It hums with magical energy.</content>
+	<content contentuid="hce53144cgef89g4664g8a99gd61a7911gear" version="2">Conjure Lesser Water Elemental</content>
+	<content contentuid="hfafe6326gba8ag4f0dg87ffg9d96c29bgear" version="8">Conjure a lesser water elemental that can mete out cold punishment upon your foes.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard</content>
+
+	<content contentuid="hce53144cgef89g4664g8a99gd61a791unded" version="2">Create Undead</content>
+	<content contentuid="hfafe6326gba8ag4f0dg87ffg9d96c29unded" version="8">Conjure an undead creature from the ground.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard</content>
 
 	<content contentuid="hc5345370g60acg4d8dg96bagf664734ec704" version="1">Handy Haversack</content>
 	<content contentuid="hcb0e4c84g67c9g4ae4g8118g58ada6c9c075" version="1">A backpack made up of several small extradimensional pockets.</content>
@@ -2219,7 +2245,7 @@
 	<content contentuid="h90d32ee1gb12bg41d6ga445gf7a02b10e858" version="1">Holy Symbol of Eilistraee</content>
 	<content contentuid="h487c6e70gdebfg4f3ag9afbg4e2251c1e9ab" version="1">A small token dedicated to the drow sword goddess of beauty and freedom.</content>
 	<content contentuid="hca2427eag5ae6g4bdfg801cg74eb4646d6e9" version="1">Moon Maiden's Mark</content>
-	<content contentuid="hc6dbc548g719dg4548g871cg674bd40b61a0" version="1">When using your main-hand to deal damage to a non-allied target with shortswords, longswords, or greatswords, deal additional damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by two.</content>
+	<content contentuid="hc6dbc548g719dg4548g871cg674bd40b61a0" version="1">When dealing damage to a non-allied target with shortswords, longswords, or greatswords, deal additional damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by two.</content>
 
 	<content contentuid="h7da956f2ga70bg4fe8g988bg4595a7e832a9" version="1">Holy Symbol of Helm</content>
 	<content contentuid="ha116629cg3f8cg4004g830cg4c0fe89f3513" version="1">A worn and weathered copper coin. Despite its age, the symbol of the god Helm is still clearly visible.</content>
@@ -2234,7 +2260,7 @@
 
 	<content contentuid="h947b0b3bg157dg4b10g8ac9g016602b32dfc" version="1">Bag of Holding</content>
 	<content contentuid="hea2bcac8g4555g4f07g9fd1g8ee85ddca9ea" version="1">A magical satchel connected to a large extradimensional space.</content>
-	<content contentuid="h39329b8ag5d8cg4ae3gbde9g9083488807e0" version="1">Your carrying capacity is increased to 1000% of its base value.</content>
+	<content contentuid="h39329b8ag5d8cg4ae3gbde9g9083488807e0" version="1">Your &lt;LSTag Tooltip="CarryWeight"&gt;Carrying Capacity&lt;/LSTag&gt; is multiplied by 100. Only one effect which multiplies your Carrying Capacity may be active at a time.</content>
 
 	<content contentuid="hd707b9d0g1aa7g4fd1g8089ga8eeadc9ef16" version="1">Skeleton Key</content>
 	<content contentuid="h70a5e031g4caag435eg89d7g7df5f456c4d5" version="1">Capable of changing its shape to fit any lock.</content>
@@ -2283,7 +2309,7 @@
 	<content contentuid="hb38b0f7bgee0dg410aga666g43c07ebc4955" version="1">Tome of Ethereal Currents</content>
 	<content contentuid="hf836a685g21eag4cb9ga9fegbb68f8c26b10" version="1">Arcane slivers of the weave emanate from the pages within.</content>
 	<content contentuid="h7e18c6e6g7fb5g433cg96ccg01f7dbe46f29" version="1">Eldritch Cultivation</content>
-	<content contentuid="h99447434ga47dg41a1g8c22ge46eb37f8600" version="1">When casting &lt;LSTag Type="Spell" Tooltip="Projectile_EldritchBlast"&gt;Eldritch Blast&lt;/LSTag&gt;, you fire an additional beam.</content>
+	<content contentuid="h99447434ga47dg41a1g8c22ge46eb37f8600" version="1">When casting &lt;LSTag Type="Spell" Tooltip="Projectile_EldritchBlast"&gt;Eldritch Blast&lt;/LSTag&gt;, you fire an additional beam. No effect on Eldritch Blast variants which deal damage in an area of effect.</content>
 
 	<content contentuid="h1dbb03f8g4e1fg4124g821ag263d5fbee261" version="1">Dragonscale Leather Frog</content>
 	<content contentuid="hecbf2ba5g2932g429dgbe53gf64882290a11" version="1">When making an unarmed attack against a non-allied target, deal additional bludgeoning damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
@@ -2354,7 +2380,7 @@
 	<content contentuid="h7e2a0d8fg1379g48e7ga23agf773f98e4baa" version="1">You cannot be &lt;LSTag Type="Status" Tooltip="SURPRISED"&gt;Surprised&lt;/LSTag&gt;.</content>
 	<content contentuid="h129f6f7bg8551g4b05g84f9g9709c075177f" version="1">Eversmoking Bottle</content>
 	<content contentuid="h84d817ecgc99bg45e4ga402g6d0da384028f" version="1">Smoke leaks from the lead-stoppered mouth of this brass bottle.</content>
-	<content contentuid="h641496bdg3745g4ae1gbfcagc6f12af63ec3" version="1">Use an action to open the bottle and create a &lt;LSTag Type="Spell" Tooltip=""&gt;Fog Cloud&lt;/LSTag&gt; in a 5 foot radius around the caster. You can use another action to remove the cloud.</content>
+	<content contentuid="h641496bdg3745g4ae1gbfcagc6f12af63ec3" version="1">While held, you halve the damage of &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;.</content>
 	<content contentuid="h5b8a7ee7g6f68g4337gacb6g4630d3cd0ef2" version="1">Arrow Printer</content>
 	<content contentuid="h19dc5fb0ga3e1g4bd9gb0ceg9784b119bf35" version="1">&lt;LSTag Type="Spell" Tooltip="Projectile_MainHandAttack"&gt;Ranged Attack&lt;/LSTag&gt; can fire an additional projectile.</content>
 	<content contentuid="hbf9396e5g3e78g4f39g93f7ge142367898a5" version="1">Toxin Shielding</content>

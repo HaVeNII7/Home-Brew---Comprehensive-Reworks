@@ -144,9 +144,9 @@
                                     IsEnabled="{Binding HB_CanChoose_20, FallbackValue=False}" Style="{StaticResource HB_BaseChoiceStyle}"/>
                             </StackPanel>
                         </ScrollViewer>
-                        <TextBlock Text="Adjust the base value of your selected Ability Score. By decreasing the value of an Ability, you gain points which may then be spent to increase another.&#10;&#10;This feature is intended for either challenge or role play purposes, and can drastically impact HomeBrew's intended balance." TextWrapping="Wrap"
+                        <TextBlock Text="{Binding Source='he9030d9ega1ddg52c4gae66g2726bfe72a3c', Converter={StaticResource TranslatedStringConverter}}" TextWrapping="Wrap"
                             FontSize="{StaticResource SmallFontSize}" Foreground="{StaticResource LS_baseTxtColor}" Margin="8,12,8,4"/>
-                        <ls:LSButton Content="Close" Command="{Binding HB_Close}" BoundEvent="UIBack" Style="{StaticResource HB_BaseChoiceStyle}"/>
+                        <ls:LSButton Content="{Binding Source='h6e6138efg84c6g5db6ga081ga41c9ff2c4df', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Close}" BoundEvent="UIBack" Style="{StaticResource HB_BaseChoiceStyle}"/>
                     </StackPanel>
                 </Border>
                 </Popup>

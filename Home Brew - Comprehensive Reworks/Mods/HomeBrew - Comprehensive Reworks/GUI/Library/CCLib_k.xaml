@@ -168,7 +168,7 @@
             <StackPanel Margin="18,8,18,8" HorizontalAlignment="Stretch">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
                     <Image Source="pack://application:,,,/Core;component/Assets/CC/decor_header.png" Stretch="None" VerticalAlignment="Center"/>
-                    <TextBlock Text="Search by Name" FontFamily="{StaticResource DefaultFont}"
+                    <TextBlock Text="{Binding Source='hb0b085cag5867g537fgb6fagc66c08ed1858', Converter={StaticResource TranslatedStringConverter}}" FontFamily="{StaticResource DefaultFont}"
                         FontSize="{StaticResource ScaledMediumFontSize}" Foreground="{StaticResource LS_tint100}"
                         Margin="20,0,20,0" VerticalAlignment="Center" TextAlignment="Center"/>
                     <Image Source="pack://application:,,,/Core;component/Assets/CC/decor_header.png" Stretch="None" VerticalAlignment="Center">
@@ -197,31 +197,31 @@
                         </b:Interaction.Triggers>
                 </ls:LSTextBox>
             </StackPanel>
-            <ls:LSButton Content="Spell Filtering" Command="{Binding HB_ToggleFilter}"
+            <ls:LSButton Content="{Binding Source='h440e6a63g4158g5e1bg99fag9b17181e10c3', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_ToggleFilter}"
                 IsEnabled="{Binding HB_Ready, FallbackValue=False}"
                 Style="{StaticResource HB_SchoolHeadingButton}" Margin="0,6,0,0"/>
             <Border Background="#F21B1713" BorderThickness="1" BorderBrush="{StaticResource LS_accent25TxtColor}"
                 Margin="0,8,0,8" MinWidth="550" Visibility="{Binding HB_FilterOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                 <ScrollViewer MaxHeight="850" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel KeyboardNavigation.DirectionalNavigation="Contained">
-                    <ls:LSButton Content="Action Resource" Command="{Binding HB_ToggleActionMenu}"
+                    <ls:LSButton Content="{Binding Source='hdcfd11d5g89bag51b0g8098ge27488fbdc72', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_ToggleActionMenu}"
                         Style="{StaticResource HB_SchoolHeadingButton}" Margin="0,6,0,4"/>
                     <StackPanel Visibility="{Binding HB_ActionMenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,6">
-                            <ls:LSButton Content="Check All" Command="{Binding HB_Action_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
-                            <ls:LSButton Content="Uncheck All" Command="{Binding HB_Action_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
+                            <ls:LSButton Content="{Binding Source='h0cef2fe5g90ecg57d9gb318g84091c363789', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Action_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
+                            <ls:LSButton Content="{Binding Source='h4ed9ba04g553ag547bga194gaf3e319e4b58', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Action_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
                         </StackPanel>
-                        <ls:LSToggleButton Content="Action" Tag="{Binding HB_ActionEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_ActionEnabled_2, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='h508f8417ged2dg5d80g80b4gd1022c5c3fe5', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_ActionEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_ActionEnabled_2, Mode=OneWay}"
                             Command="{Binding HB_Action_2}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Bonus Action" Tag="{Binding HB_ActionEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_ActionEnabled_3, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='h6d6346d3gc4abg521aga8b5g8096891e5c05', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_ActionEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_ActionEnabled_3, Mode=OneWay}"
                             Command="{Binding HB_Action_3}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
                     </StackPanel>
-                    <ls:LSButton Content="Class" Command="{Binding HB_ToggleClasses}"
+                    <ls:LSButton Content="{Binding Source='hb11a2107gb01ag54cag90f6g6efa3322ca71', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_ToggleClasses}"
                         Style="{StaticResource HB_SchoolHeadingButton}" Margin="0,6,0,4"/>
                     <StackPanel Visibility="{Binding HB_ClassesMenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,6">
-                            <ls:LSButton Content="Check All" Command="{Binding HB_Class_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
-                            <ls:LSButton Content="Uncheck All" Command="{Binding HB_Class_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
+                            <ls:LSButton Content="{Binding Source='h0cef2fe5g90ecg57d9gb318g84091c363789', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Class_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
+                            <ls:LSButton Content="{Binding Source='h4ed9ba04g553ag547bga194gaf3e319e4b58', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Class_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
                         </StackPanel>
                         <ls:LSToggleButton Content="{Binding HB_ClassName_1}" Tag="{Binding HB_ClassEnabled_1, Mode=OneWay}" IsChecked="{Binding HB_ClassEnabled_1, Mode=OneWay}"
                             Visibility="{Binding HB_ClassVisible_1, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
@@ -239,24 +239,24 @@
                             Visibility="{Binding HB_ClassVisible_5, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
                             Command="{Binding HB_Class_5}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
                     </StackPanel>
-                    <ls:LSButton Content="Concentration" Command="{Binding HB_ToggleConcentrationMenu}"
+                    <ls:LSButton Content="{Binding Source='h45ce2c30g4860g546dg9dfega1b52721a73a', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_ToggleConcentrationMenu}"
                         Style="{StaticResource HB_SchoolHeadingButton}" Margin="0,6,0,4"/>
                     <StackPanel Visibility="{Binding HB_ConcentrationMenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,6">
-                            <ls:LSButton Content="Check All" Command="{Binding HB_Concentration_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
-                            <ls:LSButton Content="Uncheck All" Command="{Binding HB_Concentration_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
+                            <ls:LSButton Content="{Binding Source='h0cef2fe5g90ecg57d9gb318g84091c363789', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Concentration_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
+                            <ls:LSButton Content="{Binding Source='h4ed9ba04g553ag547bga194gaf3e319e4b58', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Concentration_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
                         </StackPanel>
-                        <ls:LSToggleButton Content="Concentration" Tag="{Binding HB_ConcentrationEnabled, Mode=OneWay}" IsChecked="{Binding HB_ConcentrationEnabled, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='h45ce2c30g4860g546dg9dfega1b52721a73a', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_ConcentrationEnabled, Mode=OneWay}" IsChecked="{Binding HB_ConcentrationEnabled, Mode=OneWay}"
                             Command="{Binding HB_ToggleConcentration}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Not Concentration" Tag="{Binding HB_NotConcentrationEnabled, Mode=OneWay}" IsChecked="{Binding HB_NotConcentrationEnabled, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='hc00efafageff8g50a5g8cf9g122619201bb0', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_NotConcentrationEnabled, Mode=OneWay}" IsChecked="{Binding HB_NotConcentrationEnabled, Mode=OneWay}"
                             Command="{Binding HB_ToggleNotConcentration}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
                     </StackPanel>
-                    <ls:LSButton Content="Damage Type" Command="{Binding HB_ToggleDamage}"
+                    <ls:LSButton Content="{Binding Source='h22aac908g0075g597fga3a7ge6aa90d3a1c0', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_ToggleDamage}"
                         Style="{StaticResource HB_SchoolHeadingButton}" Margin="0,6,0,4"/>
                     <StackPanel Visibility="{Binding HB_DamageMenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,6">
-                            <ls:LSButton Content="Check All" Command="{Binding HB_Damage_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
-                            <ls:LSButton Content="Uncheck All" Command="{Binding HB_Damage_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
+                            <ls:LSButton Content="{Binding Source='h0cef2fe5g90ecg57d9gb318g84091c363789', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
+                            <ls:LSButton Content="{Binding Source='h4ed9ba04g553ag547bga194gaf3e319e4b58', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
                         </StackPanel>
                         
                         <Grid Margin="0,2,0,6">
@@ -273,86 +273,86 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                        <ls:LSToggleButton Grid.Column="0" Grid.Row="0" Content="Acid" Tag="{Binding HB_DamageEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_2, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="0" Grid.Row="0" Content="{Binding Source='he6b7dfafg3f34g5419ga78eg89988c7fe38e', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_2, Mode=OneWay}"
                             Command="{Binding HB_Damage_2}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="0" Grid.Row="1" Content="Bludgeoning" Tag="{Binding HB_DamageEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_3, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="0" Grid.Row="1" Content="{Binding Source='h60384650g8b42g50e4gb8f9g7cda0a2f84e9', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_3, Mode=OneWay}"
                             Command="{Binding HB_Damage_3}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="0" Grid.Row="2" Content="Cold" Tag="{Binding HB_DamageEnabled_4, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_4, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="0" Grid.Row="2" Content="{Binding Source='h24699c46g4217g5b34ga599gba1232697945', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_4, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_4, Mode=OneWay}"
                             Command="{Binding HB_Damage_4}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="0" Grid.Row="3" Content="Fire" Tag="{Binding HB_DamageEnabled_5, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_5, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="0" Grid.Row="3" Content="{Binding Source='h7f174dd4g91d9g5afcga7edgdefd3887a752', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_5, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_5, Mode=OneWay}"
                             Command="{Binding HB_Damage_5}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="0" Grid.Row="4" Content="Force" Tag="{Binding HB_DamageEnabled_6, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_6, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="0" Grid.Row="4" Content="{Binding Source='h5a0bd1e7g7952g5668ga77bg2a9acc90d004', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_6, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_6, Mode=OneWay}"
                             Command="{Binding HB_Damage_6}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="0" Grid.Row="5" Content="Lightning" Tag="{Binding HB_DamageEnabled_7, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_7, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="0" Grid.Row="5" Content="{Binding Source='h21cfbdd5g242fg5d43g9f5fg403ede5ea656', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_7, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_7, Mode=OneWay}"
                             Command="{Binding HB_Damage_7}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="0" Grid.Row="6" Content="Necrotic" Tag="{Binding HB_DamageEnabled_8, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_8, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="0" Grid.Row="6" Content="{Binding Source='hb571db82g6c57g5105ga8f4gf97dc3c9e789', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_8, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_8, Mode=OneWay}"
                             Command="{Binding HB_Damage_8}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="1" Grid.Row="0" Content="Piercing" Tag="{Binding HB_DamageEnabled_9, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_9, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="1" Grid.Row="0" Content="{Binding Source='h53f133fbgb169g5cbaga555g18d61a525c57', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_9, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_9, Mode=OneWay}"
                             Command="{Binding HB_Damage_9}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="1" Grid.Row="1" Content="Poison" Tag="{Binding HB_DamageEnabled_10, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_10, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="1" Grid.Row="1" Content="{Binding Source='h49abf5bag4fe6g581agb69bg41adc8c50353', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_10, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_10, Mode=OneWay}"
                             Command="{Binding HB_Damage_10}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="1" Grid.Row="2" Content="Psychic" Tag="{Binding HB_DamageEnabled_11, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_11, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="1" Grid.Row="2" Content="{Binding Source='he40c9cbbg685bg5cbdg961cg00e4a202edc5', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_11, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_11, Mode=OneWay}"
                             Command="{Binding HB_Damage_11}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="1" Grid.Row="3" Content="Radiant" Tag="{Binding HB_DamageEnabled_12, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_12, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="1" Grid.Row="3" Content="{Binding Source='hdbaee973g80e1g5712g99c6g8ffbbba6e77d', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_12, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_12, Mode=OneWay}"
                             Command="{Binding HB_Damage_12}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="1" Grid.Row="4" Content="Slashing" Tag="{Binding HB_DamageEnabled_13, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_13, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="1" Grid.Row="4" Content="{Binding Source='hbfaf9227gfd85g54e3ga464gb22853c9cdfc', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_13, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_13, Mode=OneWay}"
                             Command="{Binding HB_Damage_13}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="1" Grid.Row="5" Content="Thunder" Tag="{Binding HB_DamageEnabled_14, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_14, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="1" Grid.Row="5" Content="{Binding Source='hf818e63agc752g5485g8693g1bbd77b6e16b', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageEnabled_14, Mode=OneWay}" IsChecked="{Binding HB_DamageEnabled_14, Mode=OneWay}"
                             Command="{Binding HB_Damage_14}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Grid.Column="1" Grid.Row="6" Content="Non-Damaging" Tag="{Binding HB_DamageNonDamagingEnabled, Mode=OneWay}" IsChecked="{Binding HB_DamageNonDamagingEnabled, Mode=OneWay}"
+                        <ls:LSToggleButton Grid.Column="1" Grid.Row="6" Content="{Binding Source='hea25c998g63f0g5ea5g8da7gea93a13356e4', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_DamageNonDamagingEnabled, Mode=OneWay}" IsChecked="{Binding HB_DamageNonDamagingEnabled, Mode=OneWay}"
                             Command="{Binding HB_Damage_NonDamaging}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
                         </Grid>
                     </StackPanel>
-                    <ls:LSButton Content="Roll Type" Command="{Binding HB_ToggleRollMenu}"
+                    <ls:LSButton Content="{Binding Source='h72e2b8b9gb5acg50e2gb2b2gc495db0ca90b', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_ToggleRollMenu}"
                         Style="{StaticResource HB_SchoolHeadingButton}" Margin="0,6,0,4"/>
                     <StackPanel Visibility="{Binding HB_RollMenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,6">
-                            <ls:LSButton Content="Check All" Command="{Binding HB_Roll_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
-                            <ls:LSButton Content="Uncheck All" Command="{Binding HB_Roll_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
+                            <ls:LSButton Content="{Binding Source='h0cef2fe5g90ecg57d9gb318g84091c363789', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Roll_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
+                            <ls:LSButton Content="{Binding Source='h4ed9ba04g553ag547bga194gaf3e319e4b58', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Roll_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
                         </StackPanel>
                         <Grid Margin="0,2,0,6">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <ls:LSToggleButton Grid.Column="0" Grid.Row="0" Content="Strength Save" Tag="{Binding HB_RollEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_2, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="0" Grid.Row="0" Content="{Binding Source='had236179g3701g5346g906dg70858604a6fa', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_2, Mode=OneWay}"
                                 Command="{Binding HB_Roll_2}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                            <ls:LSToggleButton Grid.Column="0" Grid.Row="1" Content="Dexterity Save" Tag="{Binding HB_RollEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_3, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="0" Grid.Row="1" Content="{Binding Source='hd7c9a207g2712g520dg853cg2c158b10b915', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_3, Mode=OneWay}"
                                 Command="{Binding HB_Roll_3}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                            <ls:LSToggleButton Grid.Column="0" Grid.Row="2" Content="Constitution Save" Tag="{Binding HB_RollEnabled_4, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_4, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="0" Grid.Row="2" Content="{Binding Source='ha7cb0786g974eg5704g879dg19b7a3a39af7', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_4, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_4, Mode=OneWay}"
                                 Command="{Binding HB_Roll_4}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                            <ls:LSToggleButton Grid.Column="0" Grid.Row="3" Content="Intelligence Save" Tag="{Binding HB_RollEnabled_5, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_5, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="0" Grid.Row="3" Content="{Binding Source='h85cc746cged47g5ea5ga9c2g93cec70b010f', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_5, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_5, Mode=OneWay}"
                                 Command="{Binding HB_Roll_5}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                            <ls:LSToggleButton Grid.Column="1" Grid.Row="0" Content="Wisdom Save" Tag="{Binding HB_RollEnabled_6, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_6, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="1" Grid.Row="0" Content="{Binding Source='h4de04d49gbd47g5d9agab52g3459000df702', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_6, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_6, Mode=OneWay}"
                                 Command="{Binding HB_Roll_6}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                            <ls:LSToggleButton Grid.Column="1" Grid.Row="1" Content="Charisma Save" Tag="{Binding HB_RollEnabled_7, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_7, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="1" Grid.Row="1" Content="{Binding Source='h0f4f2465g45d6g51e0gba2ag8c8d3d0e79d8', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_7, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_7, Mode=OneWay}"
                                 Command="{Binding HB_Roll_7}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                            <ls:LSToggleButton Grid.Column="1" Grid.Row="2" Content="Attack Roll" Tag="{Binding HB_RollEnabled_8, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_8, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="1" Grid.Row="2" Content="{Binding Source='h452ebc01g4c6cg56b0gae23gfe4ca020c790', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_8, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_8, Mode=OneWay}"
                                 Command="{Binding HB_Roll_8}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                            <ls:LSToggleButton Grid.Column="1" Grid.Row="3" Content="No Roll" Tag="{Binding HB_RollEnabled_9, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_9, Mode=OneWay}"
+                            <ls:LSToggleButton Grid.Column="1" Grid.Row="3" Content="{Binding Source='hebd967a8ge0a1g5349g9fa6g2bf543bbecb9', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_RollEnabled_9, Mode=OneWay}" IsChecked="{Binding HB_RollEnabled_9, Mode=OneWay}"
                                 Command="{Binding HB_Roll_9}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
                         </Grid>
                     </StackPanel>
-                    <ls:LSButton Content="Spell School" Command="{Binding HB_Toggle}"
+                    <ls:LSButton Content="{Binding Source='h090b43beg32cdg5a1egb35cg805633608b75', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Toggle}"
                         Style="{StaticResource HB_SchoolHeadingButton}" Margin="0,6,0,4"/>
                     <StackPanel Visibility="{Binding HB_MenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,6">
-                            <ls:LSButton Content="Check All" Command="{Binding HB_School_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
-                            <ls:LSButton Content="Uncheck All" Command="{Binding HB_School_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
+                            <ls:LSButton Content="{Binding Source='h0cef2fe5g90ecg57d9gb318g84091c363789', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_CheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}" Margin="0,0,12,0"/>
+                            <ls:LSButton Content="{Binding Source='h4ed9ba04g553ag547bga194gaf3e319e4b58', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_UncheckAll}" Style="{StaticResource HB_FilterBulkButtonStyle}"/>
                         </StackPanel>
-                        <ls:LSToggleButton Content="Abjuration" Tag="{Binding HB_SchoolEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_2, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='h38c667a9g88ebg57acg9104ga377cdd15fba', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_2, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_2, Mode=OneWay}"
                             Command="{Binding HB_School_2}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Conjuration" Tag="{Binding HB_SchoolEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_3, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='hfe4a2d80gb6f1g50f9gb309gaa792a211d71', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_3, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_3, Mode=OneWay}"
                             Command="{Binding HB_School_3}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Divination" Tag="{Binding HB_SchoolEnabled_4, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_4, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='h676e6710g427ag5d56g84f6gc5ce48333f5f', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_4, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_4, Mode=OneWay}"
                             Command="{Binding HB_School_4}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Enchantment" Tag="{Binding HB_SchoolEnabled_5, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_5, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='hff924bf8g5402g59edg8526gebcc82eaf3cf', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_5, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_5, Mode=OneWay}"
                             Command="{Binding HB_School_5}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Evocation" Tag="{Binding HB_SchoolEnabled_6, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_6, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='hffc9765cg0ce4g5255ga9a5g457f8f33eb5f', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_6, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_6, Mode=OneWay}"
                             Command="{Binding HB_School_6}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Illusion" Tag="{Binding HB_SchoolEnabled_7, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_7, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='h6c08780ag785bg5d44g8bd9g67bff07bb0b7', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_7, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_7, Mode=OneWay}"
                             Command="{Binding HB_School_7}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Necromancy" Tag="{Binding HB_SchoolEnabled_8, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_8, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='h3fee4880ga281g51acgbfb0g5593994991b6', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_8, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_8, Mode=OneWay}"
                             Command="{Binding HB_School_8}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
-                        <ls:LSToggleButton Content="Transmutation" Tag="{Binding HB_SchoolEnabled_9, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_9, Mode=OneWay}"
+                        <ls:LSToggleButton Content="{Binding Source='he49b0b39ga563g57beg97e2gcfeb4796d01e', Converter={StaticResource TranslatedStringConverter}}" Tag="{Binding HB_SchoolEnabled_9, Mode=OneWay}" IsChecked="{Binding HB_SchoolEnabled_9, Mode=OneWay}"
                             Command="{Binding HB_School_9}" Style="{StaticResource HB_ClassListToggleStyle_v1}"/>
                     </StackPanel>
                     </StackPanel>
@@ -365,24 +365,24 @@
     <!-- Separate historical-only controls: avoid stale reused vanilla resource keys. -->
     <ControlTemplate x:Key="HB_HistoricalSpellFilterHeader_20261017" TargetType="ContentControl">
         <StackPanel HorizontalAlignment="Center" MaxWidth="750">
-            <ls:LSButton x:Name="HB_SchoolHeading" Content="{Binding HB_Header, FallbackValue='Spell School: All Schools'}"
+            <ls:LSButton x:Name="HB_SchoolHeading" Content="{Binding HB_Header, FallbackValue='HB_LocaFallback_HB_Header'}"
                 Command="{Binding HB_Toggle}" IsEnabled="{Binding HB_Ready, FallbackValue=False}"
                 Style="{StaticResource HB_SchoolHeadingButton}"/>
             <Border Background="#F21B1713" BorderThickness="1" BorderBrush="{StaticResource LS_accent25TxtColor}"
                 Margin="0,8,0,8" MinWidth="420" Visibility="{Binding HB_MenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                 <StackPanel KeyboardNavigation.DirectionalNavigation="Contained">
-                        <ls:LSButton Content="All Schools" Command="{Binding HB_School_1}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Abjuration" Command="{Binding HB_School_2}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Conjuration" Command="{Binding HB_School_3}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Divination" Command="{Binding HB_School_4}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Enchantment" Command="{Binding HB_School_5}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Evocation" Command="{Binding HB_School_6}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Illusion" Command="{Binding HB_School_7}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Necromancy" Command="{Binding HB_School_8}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Transmutation" Command="{Binding HB_School_9}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='he8447b2eg33d1g5511gbbdeg4b860eb74561', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_1}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h38c667a9g88ebg57acg9104ga377cdd15fba', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_2}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='hfe4a2d80gb6f1g50f9gb309gaa792a211d71', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_3}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h676e6710g427ag5d56g84f6gc5ce48333f5f', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_4}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='hff924bf8g5402g59edg8526gebcc82eaf3cf', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_5}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='hffc9765cg0ce4g5255ga9a5g457f8f33eb5f', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_6}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h6c08780ag785bg5d44g8bd9g67bff07bb0b7', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_7}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h3fee4880ga281g51acgbfb0g5593994991b6', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_8}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='he49b0b39ga563g57beg97e2gcfeb4796d01e', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_School_9}" Style="{StaticResource HB_SchoolMenuButton}"/>
                 </StackPanel>
             </Border>
-            <ls:LSButton x:Name="HB_DamageHeading" Content="{Binding HB_DamageHeader, FallbackValue='Damage Type: All Damage Types'}"
+            <ls:LSButton x:Name="HB_DamageHeading" Content="{Binding HB_DamageHeader, FallbackValue='HB_LocaFallback_HB_DamageHeader'}"
                 Command="{Binding HB_ToggleDamage}" IsEnabled="{Binding HB_Ready, FallbackValue=False}"
                 Style="{StaticResource HB_DamageTextHeadingButton_v59}" Margin="0,4,0,0">
                 <ls:LSButton.Template>
@@ -405,26 +405,34 @@
                 Margin="0,8,0,8" MinWidth="420" Visibility="{Binding HB_DamageMenuOpen, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}">
                 <ScrollViewer MaxHeight="312" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel KeyboardNavigation.DirectionalNavigation="Contained">
-                        <ls:LSButton Content="All Damage Types" Command="{Binding HB_Damage_1}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Bludgeoning" Command="{Binding HB_Damage_3}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Piercing" Command="{Binding HB_Damage_9}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Slashing" Command="{Binding HB_Damage_13}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Acid" Command="{Binding HB_Damage_2}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Cold" Command="{Binding HB_Damage_4}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Fire" Command="{Binding HB_Damage_5}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Force" Command="{Binding HB_Damage_6}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Lightning" Command="{Binding HB_Damage_7}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Necrotic" Command="{Binding HB_Damage_8}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Poison" Command="{Binding HB_Damage_10}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Psychic" Command="{Binding HB_Damage_11}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Radiant" Command="{Binding HB_Damage_12}" Style="{StaticResource HB_SchoolMenuButton}"/>
-                        <ls:LSButton Content="Thunder" Command="{Binding HB_Damage_14}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h98bbf295g3c2ag55b3gbec4g34e6a0aeab4e', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_1}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h60384650g8b42g50e4gb8f9g7cda0a2f84e9', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_3}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h53f133fbgb169g5cbaga555g18d61a525c57', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_9}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='hbfaf9227gfd85g54e3ga464gb22853c9cdfc', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_13}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='he6b7dfafg3f34g5419ga78eg89988c7fe38e', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_2}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h24699c46g4217g5b34ga599gba1232697945', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_4}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h7f174dd4g91d9g5afcga7edgdefd3887a752', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_5}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h5a0bd1e7g7952g5668ga77bg2a9acc90d004', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_6}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h21cfbdd5g242fg5d43g9f5fg403ede5ea656', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_7}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='hb571db82g6c57g5105ga8f4gf97dc3c9e789', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_8}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='h49abf5bag4fe6g581agb69bg41adc8c50353', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_10}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='he40c9cbbg685bg5cbdg961cg00e4a202edc5', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_11}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='hdbaee973g80e1g5712g99c6g8ffbbba6e77d', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_12}" Style="{StaticResource HB_SchoolMenuButton}"/>
+                        <ls:LSButton Content="{Binding Source='hf818e63agc752g5485g8693g1bbd77b6e16b', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Damage_14}" Style="{StaticResource HB_SchoolMenuButton}"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
             <TextBlock Text="{Binding HB_Status, FallbackValue=''}" TextWrapping="Wrap" TextAlignment="Center"
                 FontSize="{StaticResource SmallFontSize}" Foreground="{StaticResource LS_baseTxtColor}"/>
         </StackPanel>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding HB_Header, FallbackValue=HB_LocaFallback_HB_Header}" Value="HB_LocaFallback_HB_Header">
+                <Setter TargetName="HB_SchoolHeading" Property="Content" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00002', Converter={StaticResource TranslatedStringConverter}}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding HB_DamageHeader, FallbackValue=HB_LocaFallback_HB_DamageHeader}" Value="HB_LocaFallback_HB_DamageHeader">
+                <Setter TargetName="HB_DamageHeading" Property="Content" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00003', Converter={StaticResource TranslatedStringConverter}}"/>
+            </DataTrigger>
+        </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <BitmapImage x:Key="swatchColourBackground" UriSource="pack://application:,,,/Core;component/Assets/CC/overPane_appearance.png" />
@@ -1477,11 +1485,11 @@
                        TextWrapping="Wrap" Margin="0,1,0,3"/>
             <TextBlock Visibility="{Binding HB_HistoricalHasRange, Converter={StaticResource BoolToVisibleConverter}}"
                        Style="{StaticResource TooltipDefaultTextStyle}" TextWrapping="Wrap">
-                <Run Text="Range: "/><Run Text="{Binding HB_HistoricalRangeMeters, Converter={StaticResource UnitConverter}, ConverterParameter='Distance Short'}"/>
+                <Run Text="{Binding Source='h24f32cfdg438fg545bgacfcg8ec44f55ccbd', Converter={StaticResource TranslatedStringConverter}}"/><Run Text="{Binding HB_HistoricalRangeMeters, Converter={StaticResource UnitConverter}, ConverterParameter='Distance Short'}"/>
             </TextBlock>
             <TextBlock Visibility="{Binding HB_HistoricalHasRadius, Converter={StaticResource BoolToVisibleConverter}}"
                        Style="{StaticResource TooltipDefaultTextStyle}" TextWrapping="Wrap" Margin="0,0,0,4">
-                <Run Text="Radius: "/><Run Text="{Binding HB_HistoricalRadiusMeters, Converter={StaticResource UnitConverter}, ConverterParameter='Distance Short'}"/>
+                <Run Text="{Binding Source='h872ecabfgc664g5940g9a2cg79ec25cac648', Converter={StaticResource TranslatedStringConverter}}"/><Run Text="{Binding HB_HistoricalRadiusMeters, Converter={StaticResource UnitConverter}, ConverterParameter='Distance Short'}"/>
             </TextBlock>
             <TextBlock ls:TextBlockFormatter.SourceText="{Binding HB_HistoricalUpcast}"
                        Style="{StaticResource TooltipBaseTextStyle}"

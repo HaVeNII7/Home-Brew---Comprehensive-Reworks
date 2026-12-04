@@ -84,7 +84,7 @@
             HorizontalAlignment="Left" VerticalAlignment="Top"
             Width="1030" Margin="400,130,0,0" Padding="24,18,24,20">
           <StackPanel>
-            <TextBlock Text="HISTORICAL CHARACTER BUILD" HorizontalAlignment="Center" TextAlignment="Center"
+            <TextBlock Text="{Binding Source='h4659532eg1b78g5296ga83eg0563b7653cba', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center" TextAlignment="Center"
                 FontSize="{StaticResource SmallFontSize}" Foreground="{StaticResource LS_accent100TxtColor}" Margin="0,0,0,9"/>
             <TextBlock Text="{Binding HB_NativeTitle}" HorizontalAlignment="Center"
                 FontSize="{StaticResource ScaledMediumFontSize}" Foreground="{StaticResource LS_tint100}" Margin="0,0,0,8"/>
@@ -104,7 +104,7 @@
               </b:Interaction.Triggers>
             </ls:LSSlider>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
-              <ls:LSButton Content="Open Historical Editor" Command="{Binding HB_NativeHistoricalStart}"
+              <ls:LSButton Content="{Binding Source='he8bd3a3ag535eg5fd9g9161g979f9a5b1457', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_NativeHistoricalStart}"
                   Style="{StaticResource BlueButtonStyle}" Margin="-4,0"/>
             </StackPanel>
             <TextBlock Text="{Binding HB_NativeHostTestReport}" HorizontalAlignment="Center"
@@ -156,13 +156,13 @@
                 TextWrapping="Wrap" FontSize="{StaticResource ScaledDefaultFontSize}"
                 Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="8,15,8,8"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,4">
-              <ls:LSButton Content="Choose Highlighted" Command="{Binding HB_PassiveChooseSelected}"
+              <ls:LSButton Content="{Binding Source='h7a3019bcgedb2g515bgb9deg62ad077dc72e', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_PassiveChooseSelected}"
                   Style="{StaticResource BrownButtonStyle}" Margin="-5,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-              <ls:LSButton Content="Review Changes" Command="{Binding HB_NativeEdit}"
+              <ls:LSButton Content="{Binding Source='he037fff0gc1fag5876gb55fgf9c0c6ed7c8f', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_NativeEdit}"
                   Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-5,0"/>
-              <ls:LSButton Content="Back" Command="{Binding HB_NativeBack}"
+              <ls:LSButton Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_NativeBack}"
                   Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-5,0"/>
             </StackPanel>
           </StackPanel>
@@ -205,7 +205,7 @@
               Visibility="{Binding HB_NativeFullRespecChanged, Converter={StaticResource BoolToVisibleConverter}, FallbackValue=Collapsed}"
               Background="#EC211810" BorderBrush="#B48A58" BorderThickness="1"
               CornerRadius="6" Margin="0,4,0,0" Padding="16,3">
-            <TextBlock Text="Class/Subclass Changed - Switching to Full Respec"
+            <TextBlock Text="{Binding Source='hcbef7b00g1f48g5e49g9b92g4ba03d3ad555', Converter={StaticResource TranslatedStringConverter}}"
                 HorizontalAlignment="Center" VerticalAlignment="Center"
                 TextAlignment="Center" TextWrapping="Wrap"
                 Foreground="{StaticResource LS_tint100}"

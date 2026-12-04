@@ -50,6 +50,72 @@ end
 local function validGuid(value)
     return type(value)=='string' and value:match('^[a-fA-F0-9]+%-[a-fA-F0-9]+%-[a-fA-F0-9]+%-[a-fA-F0-9]+%-[a-fA-F0-9]+$')~=nil
 end
+-- ExtraActions is a universal HB choice stored in a RACE progression.
+-- Keep only the selected stat in a portable build; never transfer the donor
+-- race UUID, selector row, or race progression template. Locate its exact
+-- receiver-owned selector/grant before any substitution.
+local EXTRA_RESOURCE_LIST='582afedf-26bb-4bdb-99f3-add25e681691'
+local EXTRA_RESOURCES={ExtraActions_Action=true,ExtraActions_BonusAction=true,
+    ExtraActions_Reaction=true}
+local function IsExtraResourceSelector(sel)
+    return type(sel)=='table' and (tostring(sel.SelectorId or '')=='ExtraActions'
+        or tostring(sel.PassiveList or '')==EXTRA_RESOURCE_LIST)
+end
+local function FindExtraResource(row,bucket,level)
+    local found
+    local function Bad(reason)
+        return nil,reason..' at level '..level..'.'
+    end
+    for index,sel in ipairs(row and row.Upgrades and row.Upgrades.Passives or {}) do
+        if IsExtraResourceSelector(sel) then
+            if found then return Bad('Ambiguous Extra Actions selectors') end
+            local owner=tostring(sel.Class or '')
+            local picks=sel.Passives
+            local id=type(picks)=='table' and picks[1]
+            if tostring(sel.Type or '')~='Race'
+                or tostring(sel.SelectorId or '')~='ExtraActions'
+                or tostring(sel.PassiveList or '')~=EXTRA_RESOURCE_LIST
+                or tonumber(sel.Level)~=level or not validGuid(owner) or owner==NIL
+                or type(id)~='string' or not EXTRA_RESOURCES[id]
+                or type(sel.ReplacePassives)~='table' or next(sel.ReplacePassives)~=nil then
+                return Bad('Unverified Extra Actions selector')
+            end
+            for key in pairs(picks) do
+                if key~=1 then return Bad('Expected one Extra Actions choice') end
+            end
+            found={id=id,owner=owner,selection=sel,selectionIndex=index}
+        end
+    end
+    if not found then return nil end
+    if type(bucket)~='table' then return Bad('Missing Extra Actions progression') end
+    local matches=0
+    for entryIndex,entry in ipairs(bucket) do
+        local meta=type(entry)=='table' and entry.meta
+        for _,part in ipairs({'passives','feat'}) do
+            local component=type(entry)=='table' and entry[part]
+            local grants=component and component.AddPassives
+            for grantIndex,id in ipairs(grants or {}) do
+                if id==found.id then
+                    matches=matches+1
+                    if part=='passives' and type(meta)=='table'
+                        and tostring(meta.SpellSourceType or '')=='ProgressionRace'
+                        and tostring(meta.Source or '')==found.owner
+                        and tonumber(meta.Level)==level
+                        and validGuid(tostring(meta.Progression or ''))
+                        and tostring(meta.Progression)~=NIL then
+                        found.entryIndex=entryIndex
+                        found.grantIndex=grantIndex
+                        found.progression=tostring(meta.Progression)
+                    end
+                end
+            end
+        end
+    end
+    if matches~=1 or not found.entryIndex then
+        return Bad('Unverified or overlapping Extra Actions progression grant')
+    end
+    return found
+end
 function M.Extract(snapshot,name)
     snapshot=plainSnapshot(snapshot)
     if type(snapshot)~='table' or snapshot.schemaVersion~=2 then
@@ -83,6 +149,12 @@ function M.Extract(snapshot,name)
             if type(bucket)~='table' then
                 error('Historical progression entities are unavailable at level '..level)
             end
+            local extra,extraWhy=FindExtraResource(source,bucket,level)
+            if extraWhy then error(extraWhy) end
+            if extra then
+                row.ExtraResource=extra.id
+                table.remove(row.Upgrades.Passives,extra.selectionIndex)
+            end
             for _,entry in ipairs(bucket) do
                 local meta=type(entry)=='table' and entry.meta
                 if type(meta)=='table' and (meta.SpellSourceType=='ProgressionClass'
@@ -106,6 +178,7 @@ function M.Extract(snapshot,name)
     return result
 end
 function M.Validate(preset)
+    if type(preset)=='table' and preset.Deleted==true then return false,'Preset has been deleted.' end
     if type(preset)~='table' or preset.Kind~='HomeBrewBuild' or (preset.Version~=1 and preset.Version~=2)
         or type(preset.Name)~='string' or #preset.Name<1 or #preset.Name>64
         or type(preset.LevelCount)~='number' or preset.LevelCount<1
@@ -124,7 +197,7 @@ function M.Validate(preset)
         levelSum=levelSum+entry.Level
     end
     if levelSum~=preset.LevelCount then return false,'Class levels do not add up.' end
-    local recorded={}
+    local recorded,extraSeen={},{}
     for level,row in ipairs(preset.Levels) do
         if type(row)~='table' or row.Level~=level or not validGuid(row.Class)
             or not validGuid(row.SubClass) or not validGuid(row.Feat)
@@ -135,6 +208,20 @@ function M.Validate(preset)
         for key in pairs(allowed) do
             if key~='Abilities' and type(row.Upgrades[key])~='table' then
                 return false,'Missing '..key..' choices at level '..level
+            end
+        end
+        if row.ExtraResource~=nil then
+            if preset.Version~=2 or level<2 or type(row.ExtraResource)~='string'
+                or not EXTRA_RESOURCES[row.ExtraResource] or extraSeen[row.ExtraResource] then
+                return false,'Invalid or repeated Extra Actions choice at level '..level
+            end
+            extraSeen[row.ExtraResource]=true
+        end
+        if preset.Version==2 and level>=2 then
+            for _,sel in ipairs(row.Upgrades.Passives) do
+                if IsExtraResourceSelector(sel) then
+                    return false,'Extra Actions must use a portable resource choice at level '..level
+                end
             end
         end
         recorded[row.Class]=(recorded[row.Class] or 0)+1
@@ -317,6 +404,11 @@ function M.MatchesSelections(preset,patched)
             or saved.Feat~=live.Feat then
             return false,'Class, subclass or feat differs at level '..level
         end
+        -- V2 files written before Extra Actions support have no resource
+        -- field. They leave the receiver's own resource choice untouched.
+        if saved.ExtraResource~=nil and saved.ExtraResource~=live.ExtraResource then
+            return false,'Preset Extra Actions choice differs at level '..level
+        end
         if #saved.Abilities~=#live.Abilities then
             return false,'Base ability assignments differ at level '..level
         end
@@ -429,6 +521,10 @@ function M.CheckInstalled(preset,target)
                 local ok,feat=pcall(Ext.StaticData.Get,row.Feat,'Feat')
                 if not ok or not feat then return false,'Build feat is not installed at level '..level end
             end
+            if row.ExtraResource~=nil then
+                yes,why=Stat(row.ExtraResource,'Extra Actions passive',level)
+                if not yes then return false,why end
+            end
             for _,entry in ipairs(row.Upgrades.Passives or {}) do
                 for _,id in ipairs(entry.Passives or {}) do
                     yes,why=Stat(id,'passive',level)
@@ -480,6 +576,7 @@ function M.Compose(preset,receiver)
     end
     local newclasses={}
     local classOrder={newups[1].Class}
+    local receiverExtras,extraSeen={},{}
     for i=2,target do
         local row=preset.Levels[i]
         if row.Feat~=NIL and row.Feat==tostring(newups[1].Feat or NIL) then
@@ -520,6 +617,26 @@ function M.Compose(preset,receiver)
                 nativeRow.Upgrades[key]=Copy(row.Upgrades[key])
             end
         end
+        local bucket=receiver.progressions and receiver.progressions.buckets
+            and receiver.progressions.buckets[i]
+        local extra,extraWhy=FindExtraResource(originalRow,bucket,i)
+        if extraWhy then return nil,extraWhy end
+        if row.ExtraResource~=nil and not extra then
+            return nil,'Receiving character has no verified Extra Actions slot at level '..i
+        end
+        if extra then
+            local selected=row.ExtraResource or extra.id
+            if extraSeen[selected] then
+                return nil,'Extra Actions choice already selected at another level: '..selected
+            end
+            extraSeen[selected]=true
+            extra.selected=selected
+            receiverExtras[i]=extra
+            local selection=Copy(extra.selection)
+            selection.Passives[1]=selected
+            table.insert(nativeRow.Upgrades.Passives,
+                math.min(extra.selectionIndex,#nativeRow.Upgrades.Passives+1),selection)
+        end
         newups[i]=nativeRow
         if tostring(row.SubClass or NIL)~=NIL then
             subs[row.Class]=row.SubClass
@@ -538,16 +655,30 @@ function M.Compose(preset,receiver)
         local bucket=receiver.progressions and receiver.progressions.buckets
             and receiver.progressions.buckets[i]
         if type(bucket)~='table' then return nil,'Receiving level '..i..' lacks progression records.' end
-        for _,entry in ipairs(bucket) do
+        local extra=receiverExtras[i]
+        for entryIndex,entry in ipairs(bucket) do
             local role=entry.meta and entry.meta.SpellSourceType
             if role~='ProgressionClass' and role~='ProgressionSubClass' then
-                retained[#retained+1]=Copy(entry)
+                local copy=Copy(entry)
+                if extra and entryIndex==extra.entryIndex then
+                    -- Change only the proven existing racial grant slot.
+                    -- Keep the receiver's race, source, progression UUID,
+                    -- and all other native component data intact.
+                    copy.passives.AddPassives[extra.grantIndex]=extra.selected
+                end
+                retained[#retained+1]=copy
             end
         end
         for _,entry in ipairs(preset.ClassProgressions[i-1] or {}) do
             retained[#retained+1]=Copy(entry)
         end
         if #retained<1 then return nil,'No verified progression at level '..i end
+        local verified,extraWhy=FindExtraResource(newups[i],retained,i)
+        if extraWhy then return nil,extraWhy end
+        if extra and (not verified or verified.id~=extra.selected
+            or verified.owner~=extra.owner or verified.progression~=extra.progression) then
+            return nil,'Extra Actions reconstruction differs at level '..i
+        end
         out.progressions.buckets[i]=retained
     end
     -- Do not take donor SpellBook or copied live casting entries. The
@@ -694,6 +825,22 @@ function M.VerifyLiveImported(preset,expected,observed,original,actor)
                     end
                 end
                 if found~=1 then return false,'Class progression owner missing at level '..level end
+            end
+        end
+        local expectedRow=expected.components.ccLevelUp.LevelUps[level]
+        local wantedExtra,extraWhy=FindExtraResource(expectedRow,want,level)
+        if extraWhy then return false,extraWhy end
+        local actualExtra,actualWhy=FindExtraResource(liveRows[level],got,level)
+        if actualWhy then return false,actualWhy end
+        if (wantedExtra==nil)~=(actualExtra==nil) or (wantedExtra and
+            (wantedExtra.id~=actualExtra.id or wantedExtra.owner~=actualExtra.owner
+                or wantedExtra.progression~=actualExtra.progression)) then
+            return false,'Receiving Extra Actions grant differs at level '..level
+        end
+        if wantedExtra and actor and Osi and Osi.HasPassive then
+            local present=Osi.HasPassive(actor,wantedExtra.id)
+            if present~=1 and present~=true then
+                return false,'Imported Extra Actions passive is not active: '..wantedExtra.id
             end
         end
         local row=preset.Levels[level]

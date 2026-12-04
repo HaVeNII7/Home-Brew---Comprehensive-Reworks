@@ -7,10 +7,19 @@ if not Ext.UI or not Ext.UI.GetRoot or not Ext.Events or not Ext.Events.Tick the
 
 local last, nextScan, busy, lastLog=nil,0,false,nil
 local savePageActive=false
+-- Reuse the shared boolean snapshot; keep independent discovery for pages
+-- that the shallow sampler cannot see. Do not use it as overwrite authority.
+local scopeOk, MenuScope=pcall(Ext.Require,"Client/MenuScope.lua")
+if not scopeOk then MenuScope=nil end
+local lastMaybeOpen=true
+local function MaybeSaveOpen()
+    if not MenuScope or not MenuScope.MaybeOpen then return true end
+    return MenuScope.MaybeOpen('Save') or MenuScope.MaybeOpen('Pause')
+end
 local function Read(o,k)
     if not o then return nil end
     local ok,v=pcall(function() return o[k] end)
-    return ok and v or nil
+    if ok then return v end
 end
 -- SaveGame.xaml itself compares CurrentPlaythroughID with PlaythroughString.
 -- These are BG3's *playthrough keys*, not necessarily canonical GUID text.
@@ -69,8 +78,18 @@ end
 local function FindDeep(widget,name)
     local found=Find(widget,name)
     if found then return found end
-    for _,child in ipairs(Walk(widget,2500)) do
-        if tostring(Read(child,'Name') or '')==name then return child end
+    -- Same bounded breadth-first order as Walk, but stop at the first match.
+    local queue,seen={widget},{}
+    local i=1
+    while i<=#queue and i<=2500 do
+        local node=queue[i];i=i+1
+        if node and not seen[node] then
+            seen[node]=true
+            if tostring(Read(node,'Name') or '')==name then return node end
+            for _,child in ipairs(Children(node)) do
+                if #queue<2500 then queue[#queue+1]=child end
+            end
+        end
     end
 end
 -- The Save UI is not present during gameplay. Never walk the entire live
@@ -121,46 +140,60 @@ end
 -- Noesis/C++ collections are not always Lua-indexable with [i].
 -- Resolve items through available native accessors, including zero- and
 -- one-based implementations; never infer ownership from names.
-local function Enumerate(collection)
-    if not collection then return {} end
+-- Keep all supported access routes and their order. Membership searches can
+-- stop at the first exact slot match instead of materializing the entire list.
+local COLLECTION_METHODS={'Get','GetItem','Item','At'}
+local function VisitCollection(collection,visit)
+    if not collection then return false end
     local n=tonumber(Read(collection,'Count'))
     if n==nil then pcall(function() n=#collection end) end
-    if not n or n<0 or n>2000 then return {} end
-    local values,seen={},{}
-    local function Append(v)
-        if v and not seen[v] then seen[v]=true;values[#values+1]=v end
+    if not n or n<0 or n>2000 then return false end
+    local seen={}
+    local function Visit(v)
+        if v and not seen[v] then seen[v]=true;return visit(v)==true end
+        return false
     end
     for i=0,n do
-        Append(Read(collection,i))
-        for _,method in ipairs({'Get','GetItem','Item','At'}) do
+        if Visit(Read(collection,i)) then return true end
+        for _,method in ipairs(COLLECTION_METHODS) do
             local ok,v=pcall(function() return collection[method](collection,i) end)
-            if ok then Append(v) end
+            if ok and Visit(v) then return true end
         end
-    end
-    return values
-end
-local function SameSave(left,right)
-    if left==nil or right==nil then return false end
-    if left==right then return true end
-    -- Identical, nonempty native SaveID identifies a slot. Save names and
-    -- timestamps are NOT sufficient because they can repeat across campaigns.
-    local a,b=Read(left,'SaveID'),Read(right,'SaveID')
-    if a~=nil and b~=nil then
-        a,b=tostring(a),tostring(b)
-        if #a>=8 and a==b and not a:match('^userdata:') then return true end
     end
     return false
 end
-local function OwningPlaythrough(dc,save)
+local function Enumerate(collection)
+    local values={}
+    VisitCollection(collection,function(v) values[#values+1]=v end)
+    return values
+end
+-- Only retain the selected slot's ID for this synchronous authorization pass.
+-- Recreate the matcher on every refresh; never cache campaign ownership.
+local function SaveMatcher(save)
+    local resolved,selectedId=false,nil
+    return function(candidate)
+        if candidate==nil or save==nil then return false end
+        if candidate==save then return true end
+        if not resolved then
+            resolved=true
+            local id=Read(save,'SaveID')
+            if id~=nil and id~=false then
+                local key=tostring(id)
+                if #key>=8 and not key:match('^userdata:') then selectedId=key end
+            end
+        end
+        if not selectedId then return false end
+        local id=Read(candidate,'SaveID')
+        return id~=nil and id~=false and tostring(id)==selectedId
+    end
+end
+local function OwningPlaythrough(dc,matchesSave)
     local matches,owner={},nil
     for _,playthrough in ipairs(Enumerate(Read(dc,'ExistingPlaythroughs'))) do
         local key=CampaignKey(Read(playthrough,'PlaythroughString'))
         if key then
-            for _,candidate in ipairs(Enumerate(Read(playthrough,'Saves'))) do
-                if SameSave(candidate,save) then
-                    if not matches[key] then matches[key]=true;owner=playthrough end
-                    break
-                end
+            if VisitCollection(Read(playthrough,'Saves'),matchesSave) then
+                if not matches[key] then matches[key]=true;owner=playthrough end
             end
         end
     end
@@ -173,7 +206,7 @@ end
 -- The visible list already has the selected Save and its owning campaign
 -- as its DataContext. Reading it avoids relying on a potentially expired
 -- ExistingPlaythroughs proxy or on SelectedPlaythrough, which is often nil.
-local function RenderedOwner(widget,selected)
+local function RenderedOwner(widget,matchesSave)
     local matches={};local sawList=0
     for _,node in ipairs(Walk(widget,3000)) do
         if tostring(Read(node,'Name') or '')=='PlaythroughSavegames' then
@@ -181,7 +214,7 @@ local function RenderedOwner(widget,selected)
             local selectedItem=Read(node,'SelectedItem')
             -- Only trust the exact selected slot. The visual list for another
             -- campaign can coexist in the UI and must not authorize overwrite.
-            if SameSave(selectedItem,selected) then
+            if matchesSave(selectedItem) then
                 local key=CampaignKey(Read(Read(node,'DataContext'),'PlaythroughString'))
                 if key then matches[key]=true end
             end
@@ -196,8 +229,9 @@ end
 local function TargetId(dc,widget)
     local save=Read(dc,'SelectedSave')
     if not save then return nil,'no selected save' end
-    local visualKey,visualReason=RenderedOwner(widget,save)
-    local playthrough,why=OwningPlaythrough(dc,save)
+    local matchesSave=SaveMatcher(save)
+    local visualKey,visualReason=RenderedOwner(widget,matchesSave)
+    local playthrough,why=OwningPlaythrough(dc,matchesSave)
     local key=CampaignKey(Read(playthrough,'PlaythroughString'))
     if key and visualKey and key~=visualKey then
         return nil,'rendered owner and collection owner disagree'
@@ -209,9 +243,7 @@ local function TargetId(dc,widget)
         local selected=Read(dc,'SelectedPlaythrough')
         local selectedKey=CampaignKey(Read(selected,'PlaythroughString'))
         if selectedKey then
-            for _,candidate in ipairs(Enumerate(Read(selected,'Saves'))) do
-                if SameSave(candidate,save) then target=selectedKey;break end
-            end
+            if VisitCollection(Read(selected,'Saves'),matchesSave) then target=selectedKey end
         end
     end
     if not target then return nil,(why or 'owner missing')..'; '..visualReason end
@@ -239,7 +271,6 @@ local function Scan()
     end
     local dc=Read(widget,'DataContext')
     local current,field=CurrentId(dc)
-    local target,why=TargetId(dc,widget)
     -- On controller BG3 reuses OverwriteBtn for the separate NEW SAVE action.
     -- Never disable new-save creation just because no existing slot is selected.
     local focus=Read(dc,'FocusedElement')
@@ -250,14 +281,28 @@ local function Scan()
     -- the LOAD screen). It remains true while browsing saved slots, so it must
     -- NOT be interpreted as "save operation in progress". The previous gate
     -- blocked even proven same-campaign overwrites on every normal save screen.
+    -- An unknown current campaign cannot authorize overwrite. New Save is
+    -- not an overwrite. Neither needs a full rendered/collection owner scan.
+    local target,why
+    if newSave then
+        why='native new save action'
+    elseif current~=nil then
+        target,why=TargetId(dc,widget)
+    else
+        why='current playthrough key unavailable'
+    end
     local allow=newSave or (current~=nil and target~=nil and current==target
         and Read(dc,'SelectedSave')~=nil)
     local status=newSave and 'native new save action' or
         (allow and 'same campaign' or (current and target and 'cross-campaign' or 'identity unavailable'))
     -- XAML initializes these buttons as disabled. Each refresh is rechecked;
     -- when provenance is missing, refuse to authorize an overwrite.
-    button.IsEnabled=allow
-    button.IsHitTestVisible=allow
+    if Read(button,'IsEnabled')~=allow then button.IsEnabled=allow end
+    if Read(button,'IsHitTestVisible')~=allow then button.IsHitTestVisible=allow end
+    if _G.HB_DebugDiagnostics ~= true and _G.HB_DebugConsole ~= true then
+        last=nil
+        return
+    end
     local signature=table.concat({status,tostring(current),tostring(target),tostring(field),tostring(why),
         'SelectedSave='..tostring(Read(dc,'SelectedSave')~=nil),
         'IsSavingMode='..tostring(Read(dc,'IsSaving')),
@@ -276,10 +321,17 @@ local function Scan()
 end
 Ext.Events.Tick:Subscribe(function()
     local now=Ext.Timer and Ext.Timer.MonotonicTime and Ext.Timer.MonotonicTime() or 0
-    if busy or now<nextScan then return end
-    -- No gameplay-wide UI walk: check for an opening dialog about once a
-    -- second, and refresh an active save dialog only a few times per second.
-    nextScan=now+(savePageActive and 350 or 1100)
+    if busy then return end
+    local maybeOpen=MaybeSaveOpen()
+    -- Wake immediately on the shared sampler's open transition, rather than
+    -- waiting for the slower independent idle fallback. Never suppress the
+    -- original active-page checks on a negative shared snapshot.
+    if maybeOpen and not lastMaybeOpen and not savePageActive then
+        nextScan=math.min(nextScan,now)
+    end
+    lastMaybeOpen=maybeOpen
+    if now<nextScan then return end
+    nextScan=now+(savePageActive and 350 or maybeOpen and 1100 or 3300)
     busy=true
     local function Execute()
         local ok,err=pcall(Scan)

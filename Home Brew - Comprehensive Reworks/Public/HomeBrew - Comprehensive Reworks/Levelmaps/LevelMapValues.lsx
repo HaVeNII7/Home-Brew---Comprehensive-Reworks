@@ -156,18 +156,18 @@
 					<attribute id="UUID" type="guid" value="47925e09-30f6-4549-8252-60ea7f87b7a6"/>
 					</node>
         <node id="LevelMapSeries">
-                    <attribute id="Level1" type="LSString" value="1d6"/>
-                    <attribute id="Level2" type="LSString" value="1d6"/>
-                    <attribute id="Level3" type="LSString" value="2d6"/>
-                    <attribute id="Level4" type="LSString" value="2d6"/>
-                    <attribute id="Level5" type="LSString" value="3d6"/>
-                    <attribute id="Level6" type="LSString" value="3d6"/>
-                    <attribute id="Level7" type="LSString" value="4d6"/>
-                    <attribute id="Level8" type="LSString" value="4d6"/>
-                    <attribute id="Level9" type="LSString" value="5d6"/>
-                    <attribute id="Level10" type="LSString" value="5d6"/>
-                    <attribute id="Level11" type="LSString" value="6d6"/>
-                    <attribute id="Level12" type="LSString" value="6d6"/>
+                    <attribute id="Level1" type="LSString" value="1d4"/>
+                    <attribute id="Level2" type="LSString" value="1d4"/>
+                    <attribute id="Level3" type="LSString" value="2d4"/>
+                    <attribute id="Level4" type="LSString" value="2d4"/>
+                    <attribute id="Level5" type="LSString" value="3d4"/>
+                    <attribute id="Level6" type="LSString" value="3d4"/>
+                    <attribute id="Level7" type="LSString" value="4d4"/>
+                    <attribute id="Level8" type="LSString" value="4d4"/>
+                    <attribute id="Level9" type="LSString" value="5d4"/>
+                    <attribute id="Level10" type="LSString" value="5d4"/>
+                    <attribute id="Level11" type="LSString" value="6d4"/>
+                    <attribute id="Level12" type="LSString" value="6d4"/>
                     <attribute id="Name" type="FixedString" value="ShadowStrike"/>
                     <attribute id="PreferredClassUUID" type="guid" value="c4598bdb-fc07-40dd-a62c-90cc138bd76f"/>
                     <attribute id="UUID" type="guid" value="09813c5f-f584-4b16-b8d2-f3b9335d08a7"/>

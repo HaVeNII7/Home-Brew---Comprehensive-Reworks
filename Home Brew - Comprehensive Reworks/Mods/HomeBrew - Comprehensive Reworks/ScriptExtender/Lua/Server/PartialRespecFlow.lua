@@ -324,7 +324,6 @@ local HB_FEAT_XML_RULES = {
     ["8a87461fd8dd4f5b9098ded714f6c8aa00017"]={Kind="PassiveChoices",Choices="two class passives"}, -- Class Specialist: Wizard
     ["8a87461fd8dd4f5b9098ded714f6c8aa00023"]={Kind="ElementChoices",Choices="two selected elemental damage types"}, -- Elemental Adept
     ["8a87461fd8dd4f5b9098ded714f6c8aa2d1f2"]={Kind="PassiveChoices",Choices="two class passives"}, -- Class Specialist: Zetherist
-    ["8a87461fd8dd4f5b9098ded714sdf68878d07"]={Kind="MixedChoices",Choices="an archetype, a character trait, and four skill proficiencies"}, -- Multifaceted
     ["9280d9ee-964f-4d64-bed7-4f12394c4546"]={Kind="SubclassGrant",Choices="a chosen subclass feature package and a base-class prerequisite"}, -- Yokebreaker: Way of the Arcane
     ["94c029af-fb65-4fbe-b723-613f9b0d233e"]={Kind="SubclassGrant",Choices="a chosen subclass feature package and a base-class prerequisite"}, -- Yokebreaker: College of Moriendi
     ["97d0cd5c-578a-4801-8d05-b8abd2eb0370"]={Kind="SubclassGrant",Choices="a chosen subclass feature package and a base-class prerequisite"}, -- Yokebreaker: Circle of the Totemic
@@ -5345,7 +5344,7 @@ local HB_SOURCE_FEAT_CONTRACTS={
     ["3fe71254-d1b2-44c7-886c-927552fe5f2e"]={s=false,r=false}, -- MartialAdept
     ["019564a0-f136-4139-94ea-040f94bbaf19"]={s=false,r=false}, -- MasonryofChaos
     ["c02f22c9-9a06-4001-b917-4d5cf09be399"]={s=false,r=false}, -- MeleeExpertise
-    ["be0889d2-f9aa-472d-b942-592bff0f1ef3"]={s=true,r=false}, -- Multifaceted
+    ["be0889d2-f9aa-472d-b942-592bff0f1ef3"]={s=false,r=false}, -- Multifaceted
     ["e8d1e7f6-d841-48ff-a83c-f1aaa16597ff"]={s=false,r=false}, -- Performer
     ["ed4e367d-d136-4285-abac-077147e84cf2"]={s=false,r=false}, -- PsionicDominance
     ["b153e75c-27a2-4412-95cd-60b477121679"]={s=false,r=false}, -- ReactiveAssault

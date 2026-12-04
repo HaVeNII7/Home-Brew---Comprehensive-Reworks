@@ -19,7 +19,7 @@ data "Description" "h74504e19g746bg4867gb7d5g63a74cd99dd0;1"
 data "DescriptionParams" "DealDamage(1d4,Psychic)"
 data "Icon" "TadpoleSuperPower_PsionicOverload"
 data "Properties" "Highlighted"
-data "Boosts" "IF(not Ally() and not HasStatus('MULTIHIT_BLOCKER', context.Source)):DamageBonus(1d4, Psychic)"
+data "Boosts" "IF(not Ally() and not HasStatus('MULTIHIT_BLOCKER',context.Target,context.Source)):DamageBonus(1d4, Psychic)"
 
 <!--FAVOURABLE BEGINNINGS-->
 
@@ -144,7 +144,7 @@ data "Description" "h9505afa8gf321g41cegbfbeg48626961f9a5;4"
 data "DescriptionParams" "Distance(18)"
 data "Icon" "TadpoleSuperPower_PsionicDominance"
 data "Properties" "IsHidden"
-data "Boosts" "UnlockInterrupt(Interrupt_TAD_PsionicDominance);ActionResource(Interrupt_PsionicDominance_Charge,1,0)"
+data "Boosts" "UnlockInterrupt(Interrupt_TAD_PsionicDominance);ActionResource(Interrupt_TAD_PsionicDominance_Charge,1,0)"
 
 <!--MIND SANCTUARY-->
 

@@ -306,7 +306,7 @@ data "StatusType" "BOOST"
 using "MF_ABSORB_INTELLECT_1"
 data "DescriptionParams" "6"
 data "Boosts" "RollBonus(SavingThrow,-6);RollBonus(Attack,-6)"
-data "TickFunctors" "ApplyStatus(TAD_ABSORB_INTELLECT_TECHNICAL,100,1)"
+data "TickFunctors" "RemoveStatus(TAD_ABSORB_INTELLECT_TECHNICAL)"
 data "OnApplyFunctors" "RegainHitPoints(SELF,3d12)"
 
 <!--SURVIVAL INSTINCT-->

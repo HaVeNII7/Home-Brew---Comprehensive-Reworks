@@ -1,5 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <contentList>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">MISC DIFFICULTY TEXT</content>
 
 	<content contentuid="0d725d8aae6a4d4fba9768e69b7difficulty" version="1">Difficulty</content>
 	<content contentuid="hc46a669cgdbedg4bb4g8bfbg7940e7dd74d1" version="5">Honour Mode</content>
@@ -16,15 +18,6 @@
 	<content contentuid="h2c549d89g09d2g46cbgac4egfefddd259dcc" version="2">Intended for players new to HomeBrew.</content>
 	<content contentuid="h044c5afbgd615g4f0bg9f78gd65dfcbc7e3d" version="2">A moderate challenge suitable for most players.</content>
 	<content contentuid="hba73bf80g7f60g4074g9f45gc1ad48c4aafc" version="2">Various creatures receive new passives and effects.</content>
-
-	<content contentuid="h748905a7g11d7g46a7ga281g5141levelcap" version="1">Level Cap: Act 1</content>
-	<content contentuid="hafff5523g8fbag49c3g98fcg54f1levelcap" version="1">Adjust the maximum level attainable in Act 1. Once this level has been reached, XP gained in Act 1 will no longer contribute to your characters growth.</content>
-
-	<content contentuid="h748905a7g11d7g46a7ga281g5142levelcap" version="1">Level Cap: Act 2</content>
-	<content contentuid="hafff5523g8fbag49c3g98fcg54f2levelcap" version="1">Adjust the maximum level attainable in Act 2. Once this level has been reached, XP gained in Act 2 will no longer contribute to your characters growth.</content>
-
-	<content contentuid="h748905a7g11d7g46a7ga281g5143levelcap" version="1">Level Cap: Act 3</content>
-	<content contentuid="hafff5523g8fbag49c3g98fcg54f3levelcap" version="1">Adjust the maximum level attainable in Act 3. Once this level has been reached, XP gained in Act 3 will no longer contribute to your characters growth.</content>
 
 	<content contentuid="h1952cae3g352ag4808gb08fg44f9f57b53f7" version="1">Explorer</content>
 	<content contentuid="h0391e720g05e0g4aefga7adgc720138eef0d" version="1">A balanced adventure emphasising story.
@@ -114,8 +107,6 @@ Fine tune difficulty via "Adjust Difficulty" below.</content>
 Set your own rules and forge a unique journey.
 Fine tune difficulty via "Custom Settings" below.</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">HALL OF HEROES CHALLENGE</content>
-
 	<content contentuid="h46c00fa7gbb38g480fg9a0fgb4232bec8658" version="1">Hall of Heroes: Info</content>
 	<content contentuid="hc84c257fg484bg490cgab0dg6026185bdebe" version="1">Hall of Heroes: Info</content>
 	<content contentuid="h98f4af19g94b7g4821g9043g5e89b45bd8f6" version="1">This challenge is reserved for seasoned adventurers who possess the courage, skill, and determination to rise above the ordinary.
@@ -184,8 +175,6 @@ Honoured Adventurers:
 
 	</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">DEIFIC PANTHEON CHALLENGE</content>
-
 	<content contentuid="ha7b56d19gf9e2g5af1gad0egf886932db2fc" version="1">Deific Pantheon: Info</content>
 	<content contentuid="hf156f892g1334g5ed4gb109g02ebf329e581" version="1">Beyond the trials of ordinary heroes lies the Deific Pantheon - a challenge reserved for those who would dare stand among legends.
 
@@ -210,8 +199,139 @@ Let their names be celebrated for all ages, their victories remembered throughou
 - bleah11
 - Moep
 - Storm_Rising7
+- Nodnod
 
 	</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">XP REQUIRED</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900001" version="1">Experience Required: Level 1</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba90000a" version="1">Adjust the amount of experience required in order to reach level 2.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900102" version="1">Experience Required: Level 2</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900202" version="1">Adjust the amount of experience required in order to reach level 3.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900103" version="1">Experience Required: Level 3</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900203" version="1">Adjust the amount of experience required in order to reach level 4.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900104" version="1">Experience Required: Level 4</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900204" version="1">Adjust the amount of experience required in order to reach level 5.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900105" version="1">Experience Required: Level 5</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900205" version="1">Adjust the amount of experience required in order to reach level 6.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900106" version="1">Experience Required: Level 6</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900206" version="1">Adjust the amount of experience required in order to reach level 7.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900107" version="1">Experience Required: Level 7</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900207" version="1">Adjust the amount of experience required in order to reach level 8.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900108" version="1">Experience Required: Level 8</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900208" version="1">Adjust the amount of experience required in order to reach level 9.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900109" version="1">Experience Required: Level 9</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900209" version="1">Adjust the amount of experience required in order to reach level 10.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900110" version="1">Experience Required: Level 10</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900210" version="1">Adjust the amount of experience required in order to reach level 11.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900111" version="1">Experience Required: Level 11</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900211" version="1">Adjust the amount of experience required in order to reach level 12.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900112" version="1">Experience Required: Level 12</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900212" version="1">Adjust the amount of experience required in order to reach level 13.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900113" version="1">Experience Required: Level 13</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900213" version="1">Adjust the amount of experience required in order to reach level 14.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900114" version="1">Experience Required: Level 14</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900214" version="1">Adjust the amount of experience required in order to reach level 15.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900115" version="1">Experience Required: Level 15</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900215" version="1">Adjust the amount of experience required in order to reach level 16.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900116" version="1">Experience Required: Level 16</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900216" version="1">Adjust the amount of experience required in order to reach level 17.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900117" version="1">Experience Required: Level 17</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900217" version="1">Adjust the amount of experience required in order to reach level 18.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900118" version="1">Experience Required: Level 18</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900218" version="1">Adjust the amount of experience required in order to reach level 19.</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900119" version="1">Experience Required: Level 19</content>
+	<content contentuid="f6c593109b374f5794571916131d1ba900219" version="1">Adjust the amount of experience required in order to reach level 20.</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">REGIONAL LEVEL CAP</content>
+
+	<content contentuid="h748905a7g11d7g46a7ga281g5144levelcap" version="1">Level Cap Reached</content>
+	<content contentuid="hafff5523g8fbag49c3g98fcg54f4levelcap" version="1">Affected creature has reached the level cap for this area. Further experience gained while in this area will be multiplied by their Regional Cap Multiplier.</content>
+
+    <content contentuid="h748905a7g11d7g46a755555ghardlevelcap" version="1">Level Cap - Maximum Level</content>
+    <content contentuid="hafff5523g8555559c3g98fcghardlevelcap" version="1">Adjust the maximum level attainable. Once this level has been reached, characters can no longer gain experience, regardless of Regional Level Caps or the Regional Cap Multiplier. Set to 0 in order to disable the maximum level cap entirely.</content>
+
+    <content contentuid="h748905a7g11d7g46a755555g5141levelcap" version="1">Regional Cap Multiplier</content>
+    <content contentuid="hafff5523g8555559c3g98fcg54f1levelcap" version="1">Adjust the percentage of experience you gain once a Regional Level Cap has been reached. Setting the slider to 1 means experience is never reduced. Open the dropdown menu below to adjust the level caps for individual regions throughout the game.</content>
+
+    <content contentuid="h748905a7g11d7g46a7ga281g5141levelcap" version="1">Level Cap - Act 1: Main</content>
+    <content contentuid="hafff5523g8fbag49c3g98fcg54f1levelcap" version="1">Adjust the maximum level attainable in the Wilderness. Once this level has been reached, XP gained in these areas will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="hb19cba45g06d4g4a57gbf8bg72fceba0aacb" version="1">Level Cap - Act 1: Risen Road</content>
+    <content contentuid="hf857bfcfg20e7g478fgb7a8gd1600d2eea1d" version="1">Adjust the maximum level attainable in the Risen Road. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h5a32e2a1g51d6g4609g867cgad17380141fc" version="1">Level Cap - Act 1: Goblin Camp</content>
+    <content contentuid="h1e006b76gf164g44c2gbd42g04d571744c20" version="1">Adjust the maximum level attainable in the Goblin Camp. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="hcc18baccg7796g4febg87eagc6d22deb8724" version="1">Level Cap - Act 1: Sunlit Wetlands</content>
+    <content contentuid="h7cd14f70g7c86g4997g8b66g3901bc108ad9" version="1">Adjust the maximum level attainable in the Sunlit Wetlands. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h3d3f0f20g7cb9g44b8ga469ge3eb56f3ecb5" version="1">Level Cap - Act 1: Underdark</content>
+    <content contentuid="h706fb1f8g92a4g4cd9gabb1g636989eee7e8" version="1">Adjust the maximum level attainable in the Underdark. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h748905a7g11d7g46a7ga281g5141levelcab" version="1">Level Cap - Act 1: Grymforge</content>
+    <content contentuid="hafff5523g8fbag49c3g98fcg54f1levelcab" version="1">Adjust the maximum level attainable in the Grymforge. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h45ec3be8g661ag49deg9bd7ga0ec17757d11" version="1">Level Cap - Act 1: Mountain Pass</content>
+    <content contentuid="hb5e333dag420eg451cga604g55fdc24e32b4" version="1">Adjust the maximum level attainable in the Mountain Pass. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="hac3c2711g0f81g4eaaga661g8a74db511b54" version="1">Level Cap - Act 1: Creche Y'llek</content>
+    <content contentuid="hbdfac9dbgdcb6g44a5g9d28g5f046f61d0bc" version="1">Adjust the maximum level attainable in Creche Y'llek. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h748905a7g11d7g46a7ga281g5142levelcap" version="1">Level Cap - Act 2: Main</content>
+    <content contentuid="hafff5523g8fbag49c3g98fcg54f2levelcap" version="1">Adjust the maximum level attainable in the main Shadow-Cursed Lands. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h99e50dc4g3b6cg4749ga312ge6e0cc5c730b" version="1">Level Cap - Act 2: Moonrise Towers</content>
+    <content contentuid="h61b6da2cg60f0g4a73g9de2gabe80940d2c2" version="1">Adjust the maximum level attainable within Moonrise Towers. Once this level has been reached, XP gained in these areas will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h748905a7g11d7g46a7ga281g5141levelcaa" version="1">Level Cap - Act 2: Gauntlet of Shar</content>
+    <content contentuid="hafff5523g8fbag49c3g98fcg54f1levelcaa" version="1">Adjust the maximum level attainable in the Gauntlet of Shar. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h5c7124a4g29a0g43f0gb8e6g0bcf6385598d" version="1">Level Cap - Act 2: Mind Flayer Colony</content>
+    <content contentuid="h10dfdda4g0d89g4762g982egc6123a8f8f07" version="1">Adjust the maximum level attainable in the Mind Flayer Colony. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h748905a7g11d7g46a7ga281g5143levelcap" version="1">Level Cap - Act 3: Main</content>
+    <content contentuid="hafff5523g8fbag49c3g98fcg54f3levelcap" version="1">Adjust the maximum level attainable in Act 3's main city areas. Once this level has been reached, XP gained in these areas will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="hbc8bab7cg738fg4ae9gb400g3a453fdde84c" version="1">Level Cap - Act 3: Temple of Bhaal</content>
+    <content contentuid="hd67123c0gb67ag48b8g8938g45f98f836231" version="1">Adjust the maximum level attainable in the Temple of Bhaal. Once this level has been reached, XP gained in these areas will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="hd50a62b1g0bdag456egae60g0e43be4b7a11" version="1">Level Cap - Act 3: Steel Watch Foundry</content>
+    <content contentuid="h4e655c12gd15cg4956g9671gc8240124bd66" version="1">Adjust the maximum level attainable in the Steel Watch Foundry. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h041b40beg619ag4a7bga733g976bdfebf986" version="1">Level Cap - Act 3: Wyrm's Lair</content>
+    <content contentuid="hd8d82d83g982bg43e3gbdd0gecb95d840c67" version="1">Adjust the maximum level attainable in the Dragon's Sanctum. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="hbe176addgce93g463bgad2fg391c293063b9" version="1">Level Cap - Act 3: Cazador's Palace</content>
+    <content contentuid="ha938a831g5d79g4e67gbe3agdb3415897598" version="1">Adjust the maximum level attainable in Cazador's Palace. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h51f50d74g65deg4d98ga967ga4118c7e1751" version="1">Level Cap - Act 3: House of Hope</content>
+    <content contentuid="hbfe93d57gd336g46a4g98a0g163835717ce9" version="1">Adjust the maximum level attainable in the House of Hope. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h18381150g10cbg4ef9g93fegb764d17bb979" version="1">Level Cap - Act 3: Sorcerous Sundries</content>
+    <content contentuid="ha58af3c1g2accg4774gb568gfdbc1a289133" version="1">Adjust the maximum level attainable in Sorcerous Sundries. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
+
+    <content contentuid="h72dc4cd4g86b9g476cgb7f9g45d718ffb109" version="1">Level Cap - Act 3: Endgame</content>
+    <content contentuid="h5479bc9eg5c15g4e40ga2fcgc5f21946f607" version="1">Adjust the maximum level attainable in the final battles of Act 3. Once this level has been reached, XP gained in this area will be multiplied by the Regional Cap Multiplier slider above. Set to 20 for no regional restriction.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">MYTHIC DIFFICULTY</content>
 
@@ -232,125 +352,126 @@ Difficulty is set and cannot be changed.</content>
 	<content contentuid="hb80200a7g8e69g4f66gbc18gs6666dcdeath" version="1">Enables the most punishing Mythic mechanics, such as Perilous Wounds, Destabilized Souls, and other mechanics which can lead to permanent ability score degredation or the permanent death of companions.</content>
 
 	<content contentuid="957ba11249774ae19941f337058395be00001" version="4">Mythic: Dangerous Encounter</content>
-	<content contentuid="957ba11249774ae19941f337058395be0000a" version="4">This creature has a +[1] bonus to the first &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; it makes each round when resisting a condition which would directly target it. In addition, upon &lt;LSTag Tooltip="Downed"&gt;Downing&lt;/LSTag&gt; a member of your party, the Downed party member will receive an additional stack of Exhaustion.&lt;br&gt;&lt;br&gt;This creature cannot be &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt; while above 67% of their maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.</content>
+	<content contentuid="957ba11249774ae19941f337058395be0000a" version="4">This creature gains a +[1] bonus to the first three &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; it makes each round. Alternatively, it may expend these bonuses to halve incoming damage. Upon dealing damage to an enemy, it deals additional damage equal to 5% of their total Hit Points.</content>
 	<content contentuid="957ba11249774ae19941f337058395be00002" version="4">Mythic: Fatal Encounter</content>
-	<content contentuid="957ba11249774ae19941f337058395be0000b" version="4">This creature has a +[1] bonus to the first three &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; it makes each round. In addition, upon &lt;LSTag Tooltip="Downed"&gt;Downing&lt;/LSTag&gt; a member of your party, the Downed party member will immediately die. In addition, they gain a +[2] bonus to their Initiative.&lt;br&gt;&lt;br&gt;This creature cannot be &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt; while above 34% of their maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.</content>
-	<content contentuid="1666457afc624dcb9a8f2c9f2d906dac00001" version="4">Critically Viable</content>
-	<content contentuid="1666457afc624dcb9a8f2c9f2d906dac0000a" version="4">Affected creature is now susceptible to being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.</content>
+	<content contentuid="957ba11249774ae19941f337058395be0000b" version="4">This creature gains a +[1] bonus to the first seven &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; it makes each round. Alternatively, it may expend these bonuses to halve incoming damage. Upon dealing damage to an enemy, it deals additional damage equal to 10% of their total Hit Points.&lt;br&gt;&lt;br&gt;In addition, this creature will always act first in combat, and begins combat with &lt;LSTag Type="Status" Tooltip="LOCKDOWN_CONDITION_DESCRIPTION"&gt;Lockdown Immunity&lt;/LSTag&gt; active.</content>
 
 	<content contentuid="957ba11249774ae19941f337058395be000z1" version="4">Mythic: Lesser Resistance</content>
-	<content contentuid="957ba11249774ae19941f337058395be000za" version="4">Affected creature has a +[1] bonus to the first &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; it makes each round.</content>
+	<content contentuid="957ba11249774ae19941f337058395be000za" version="4">Affected creature gains a +[1] bonus to the first three &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; it makes each round. Alternatively, it may expend these bonuses to halve incoming damage.</content>
 	<content contentuid="957ba11249774ae19941f337058395be000z2" version="4">Mythic: Greater Resistance</content>
-	<content contentuid="957ba11249774ae19941f337058395be000zb" version="4">Affected creature has a +[1] bonus to the first three &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; it makes each round.</content>
+	<content contentuid="957ba11249774ae19941f337058395be000zb" version="4">Affected creature gains a +[1] bonus to the first seven &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; it makes each round. Alternatively, it may expend these bonuses to halve incoming damage.&lt;br&gt;&lt;br&gt;In addition, this creature will always act first in combat, and begins combat with &lt;LSTag Type="Status" Tooltip="LOCKDOWN_CONDITION_DESCRIPTION"&gt;Lockdown Immunity&lt;/LSTag&gt; active.</content>
 	<content contentuid="hd9d90cafgbde7g4752gaa6egb9d312237ecb" version="4">Mythic Resistance</content>
-	<content contentuid="hcd1dcb91gab8ag4c4fg87f0gbf514599268d" version="4">Increase a &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; result by [1].</content>
+	<content contentuid="hcd1dcb91gab8ag4c4fg87f0gbf514599268d" version="4">Increase a &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; result by [1], or halve an instance of incoming damage.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted00" version="1">Exhaustion</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfenvigorated" version="1">Envigoration</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfenvperilous" version="1">Perilous Wound</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity00" version="1">Toxicity</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetrevives00" version="1">Destabilized Soul</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed00" version="1">Demoralized</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfmoraleboost" version="1">Morale Boost</content>
 
-	<content contentuid="h748905a7g11d7g46a7ga281g5144levelcap" version="1">Level Cap Reached</content>
-	<content contentuid="hafff5523g8fbag49c3g98fcg54f4levelcap" version="1">Affected creature has reached the level cap for this act. Experience gained while in this act will no longer contribute to reaching a higher level.</content>
-
-<content contentuid="0000000000000000000000000000000000000" version="1">EXHAUSTION</content>
+<content contentuid="0000000000000000000000000000000000000" version="1">MYTHIC DIFFICULTY EXHAUSTION</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted01" version="1">Exhaustion I: Winded</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0a" version="1">Affected creature is winded. Their breathing grows heavier, and strain begins to take hold, though their effectiveness remains intact.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0a" version="1">Affected creature is winded. Their breathing grows heavier, and strain begins to take hold, though their effectiveness remains intact.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted02" version="1">Exhaustion II: Faltering</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0b" version="1">Affected creature is faltering. Their endurance begins to fail, and maintaining peak performance becomes increasingly difficult.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0b" version="1">Affected creature is faltering. Their endurance begins to fail, and maintaining peak performance becomes increasingly difficult.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted03" version="1">Exhaustion III: Drained</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0c" version="1">Affected creature is drained. Fatigue spreads through their body, warning of an impending physical consequence.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0c" version="1">Affected creature is drained. Fatigue spreads through their body, warning of an impending physical consequence.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted04" version="1">Exhaustion IV: Fatigued</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0d" version="1">Affected creature is fatigued. Dangerous levels of exhaustion have begun to take hold.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted04" version="1">Exhaustion I: Fatigued</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0d" version="1">Affected creature is fatigued. Dangerous levels of exhaustion have begun to take hold.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted05" version="1">Exhaustion V: Debilitated</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0e" version="1">Affected creature is debilitated. Their body feels sluggish and addled.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted05" version="1">Exhaustion II: Debilitated</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0e" version="1">Affected creature is debilitated. Their body feels sluggish and addled.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted06" version="1">Exhaustion VI: Crippled</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0f" version="1">Affected creature is crippled. Their body struggles to respond.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted06" version="1">Exhaustion III: Crippled</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0f" version="1">Affected creature is crippled. Their body struggles to respond.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted07" version="1">Exhaustion VII: Collapsing</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0g" version="1">Affected creature is in a state of collapse. Systems within their body have begun to give out.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Finally, their &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; is reduced by [3]% and their Initiative is reduced by 10.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted07" version="1">Exhaustion IV: Collapsing</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0g" version="1">Affected creature is in a state of collapse. Systems within their body have begun to give out.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Finally, their &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; is reduced by [3]% and their Initiative is reduced by 10.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted08" version="1">Exhaustion VIII: Broken</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0h" version="1">Affected creature is broken. Their physical and mental state has deteriorated to the brink of total failure.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Finally, their &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; is reduced by [3]%, their Initiative is reduced by 10, and their maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; are reduced by [4]%.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted08" version="1">Exhaustion V: Broken</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0h" version="1">Affected creature is broken. Their physical and mental state has deteriorated to the brink of total failure.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Finally, their &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; is reduced by [3]%, their Initiative is reduced by 10, and their maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; are reduced by [4]%.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted09" version="1">Exhaustion IX: Losing Consciousness</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0i" version="1">Affected creature is losing consciousness. Their body begins to shut down as exhaustion overwhelms their ability to remain conscious.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Finally, their &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; is reduced by [3]%, their Initiative is reduced by 10, and their maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; are reduced by [4]%.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt; or &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt; or drinking a potion, one stack of Exhaustion will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted09" version="1">Exhaustion VI: Losing Consciousness</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0i" version="1">Affected creature is losing consciousness. Their body begins to shut down as exhaustion overwhelms their ability to remain conscious.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. In addition, they cannot use their &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; while in combat. Furthermore, all Attack Rolls made toward them are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Finally, their &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; is reduced by [3]%, their Initiative is reduced by 10, and their maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; are reduced by [4]%.&lt;br&gt;&lt;br&gt;Further Exhaustion is accumulated by being &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;, or by taking damaging actions while under a state of &lt;LSTag Type="Status" Tooltip="MYTHIC_DAMAGE_CAP"&gt;Exhaustive Blowback&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;, all stacks of Exhaustion will be removed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted10" version="1">Exhaustion X: Death</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted10" version="1">Exhaustion VII: Death</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfexhausted0j" version="1">Affected creature's body has shut down, killing them instantly.</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">STRESS</content>
+<content contentuid="0000000000000000000000000000000000000" version="1">MYTHIC DIFFICULTY STRESS</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed01" version="1">Stress I: Reluctant</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0a" version="1">Affected creature is feeling reluctant. Their resolve wavers, and doubt begins to creep into their thoughts, though their effectiveness remains intact.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0a" version="1">Affected creature is feeling reluctant. Their resolve wavers, and doubt begins to creep into their thoughts, though their effectiveness remains intact.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed02" version="1">Stress II: Nervous</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0b" version="1">Affected creature is feeling nervous. Their composure weakens, and maintaining focus becomes increasingly difficult.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0b" version="1">Affected creature is feeling nervous. Their composure weakens, and maintaining focus becomes increasingly difficult.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed03" version="1">Stress III: Tense</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0c" version="1">Affected creature is feeling tense. Psychological strain builds within their mind, warning of an impending mental breakdown.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0c" version="1">Affected creature is feeling tense. Psychological strain builds within their mind, warning of an impending mental breakdown.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed04" version="1">Stress IV: Worried</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0d" version="1">Affected creature is feeling worried. Mounting stress has now begun to undermine their confidence.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed04" version="1">Stress I: Worried</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0d" version="1">Affected creature is feeling worried. Mounting stress has now begun to undermine their confidence.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed05" version="1">Stress V: Anxious</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0e" version="1">Affected creature is feeling anxious. Their thoughts race uncontrollably, disrupting their ability to press on.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed05" version="1">Stress II: Anxious</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0e" version="1">Affected creature is feeling anxious. Their thoughts race uncontrollably, disrupting their ability to press on.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed06" version="1">Stress VI: Fractured</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0f" version="1">Affected creature is feeling fractured. Their mental stability deteriorates, leaving them vulnerable to further breakdown.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed06" version="1">Stress III: Fractured</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0f" version="1">Affected creature is feeling fractured. Their mental stability deteriorates, leaving them vulnerable to further breakdown.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed07" version="1">Stress VII: Unraveling</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0g" version="1">Affected creature's psyche is unraveling. Their thoughts fragment, and their ability to respond coherently begins to fail.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken and they will take [3].&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed07" version="1">Stress IV: Unraveling</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0g" version="1">Affected creature's psyche is unraveling. Their thoughts fragment, and their ability to respond coherently begins to fail.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken and they will take [3].&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed08" version="1">Stress VIII: Breaking</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0h" version="1">Affected creature is nearing psychological collapse. Their will falters as overwhelming stress consumes their ability to function.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken and they will take [3]. Finally, they are unable to speak.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed08" version="1">Stress V: Breaking</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0h" version="1">Affected creature is nearing psychological collapse. Their will falters as overwhelming stress consumes their ability to function.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken and they will take [3]. Finally, they are unable to speak.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed09" version="1">Stress IX: Shattered Psyche</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0i" version="1">Affected creature's psyche has shattered. Their mind can no longer withstand the overwhelming stress, and their ability to function begins to deteriorate rapidly.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken and they will take [3]. Finally, they are unable to speak and may flee in &lt;LSTag Type="Status" Tooltip="FEARED"&gt;Terror&lt;/LSTag&gt; at the beginning of each turn.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, or by starting your turn while Blinded, Confused, Cursed, Diseased, Frightened, Incapacitated, Mad, or Poisoned.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, landing a killing blow, or landing a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed09" version="1">Stress VI: Shattered Psyche</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0i" version="1">Affected creature's psyche has shattered. Their mind can no longer withstand the overwhelming stress, and their ability to function begins to deteriorate rapidly.&lt;br&gt;&lt;br&gt;They have a -[1] penalty to all &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while in combat. In addition, they cannot utilize their &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; while in combat. Furthermore, at the beginning of each turn in combat, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; will be broken and they will take [3]. Finally, they are unable to speak and may flee in &lt;LSTag Type="Status" Tooltip="FEARED"&gt;Terror&lt;/LSTag&gt; at the beginning of each turn.&lt;br&gt;&lt;br&gt;Further Stress is accumulated by rolling a Critical Miss, by being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;, by starting your turn with a debilitating condition, or by starting your turn surrounded by enemies while not tagged as a preferred target.&lt;br&gt;&lt;br&gt;Upon ending combat, all stacks of Stress will be removed. Stacks may also be removed once per turn by landing a killing blow, a Critical Hit, or by being healed.</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed10" version="1">Stress X: Death</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed10" version="1">Stress VII: Death</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gf0stressed0j" version="1">Affected creature's mind has reached its breaking point, killing them instantly.</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">TOXICITY</content>
+<content contentuid="0000000000000000000000000000000000000" version="1">MYTHIC DIFFICULTY TOXICITY</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity01" version="1">Toxicity I: Tainted</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0a" version="1">Affected creature's bloodstream carries trace amounts of foreign toxin. Their body detects the contamination, but its natural defenses remain sufficient to maintain normal function.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0a" version="1">Affected creature's bloodstream carries trace amounts of foreign toxin. Their body detects the contamination, but its natural defenses remain sufficient to maintain normal function.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity02" version="1">Toxicity II: Contaminated</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0b" version="1">Affected creature's blood is contaminated with accumulating toxins. Their internal systems begin diverting resources to containment, and the chemical burden continues to grow.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0b" version="1">Affected creature's blood is contaminated with accumulating toxins. Their internal systems begin diverting resources to containment, and the chemical burden continues to grow.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity03" version="1">Toxicity III: Saturated</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0c" version="1">Affected creature's body is saturated with toxic compounds. Their organs strain to process the buildup, and further exposure risks destabilizing their biological equilibrium.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0c" version="1">Affected creature's body is saturated with toxic compounds. Their organs strain to process the buildup, and further exposure risks destabilizing their biological equilibrium.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity04" version="1">Toxicity IV: Nauseated</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0d" version="1">Affected creature's body begins violently rejecting the toxic accumulation within their system. Their metabolism destabilizes as chemical defenses falter.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for one turn.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0d" version="1">Affected creature's body begins violently rejecting the toxic accumulation within their system. Their metabolism destabilizes as chemical defenses falter.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for one turn.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity05" version="1">Toxicity V: Rejection</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0e" version="1">Affected creature's biological defenses begin actively rejecting further chemical intrusion. Their bloodstream reacts aggressively to additional toxins, causing immediate harm.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for two turns.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0e" version="1">Affected creature's biological defenses begin actively rejecting further chemical intrusion. Their bloodstream reacts aggressively to additional toxins, causing immediate harm.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for two turns.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity06" version="1">Toxicity VI: Chemical Instability</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0f" version="1">Affected creature's internal chemistry destabilizes as toxin levels overwhelm regulatory functions. Their organs struggle to maintain equilibrium under the mounting biochemical strain.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for three turns and prevent further healing for one turn.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0f" version="1">Affected creature's internal chemistry destabilizes as toxin levels overwhelm regulatory functions. Their organs struggle to maintain equilibrium under the mounting biochemical strain.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for three turns and prevent further healing for one turn.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity07" version="1">Toxicity VII: Toxic Shock</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0g" version="1">Affected creature enters toxic shock as their bloodstream becomes critically compromised. Vital systems begin to falter under the overwhelming chemical assault.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for three turns and prevent further healing for three turns.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0g" version="1">Affected creature enters toxic shock as their bloodstream becomes critically compromised. Vital systems begin to falter under the overwhelming chemical assault.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for three turns and prevent further healing for three turns.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity08" version="1">Toxicity VIII: Systemic Overload</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0h" version="1">Affected creature suffers systemic overload as toxin saturation exceeds survivable limits. Biological processes begin to fail as the body loses its ability to regulate internal chemistry.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for three turns and permanently prevent further healing upon digestion.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0h" version="1">Affected creature suffers systemic overload as toxin saturation exceeds survivable limits. Biological processes begin to fail as the body loses its ability to regulate internal chemistry.&lt;br&gt;&lt;br&gt;Drinking further potions will cause this creature to take [1] and accumulate a stack of Stress. In addition, they will fall &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for three turns and permanently prevent further healing upon digestion.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity09" version="1">Toxicity IX: Organ Failure</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0i" version="1">Affected creature's organs begin shutting down as toxic compounds flood every system. Circulation spreads irreversible damage, and survival becomes increasingly unlikely.&lt;br&gt;&lt;br&gt;Drinking further potions will immediately kill this creature.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, one stack will be removed.</content>
+	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0i" version="1">Affected creature's organs begin shutting down as toxic compounds flood every system. Circulation spreads irreversible damage, and survival becomes increasingly unlikely.&lt;br&gt;&lt;br&gt;Drinking further potions will immediately kill this creature.&lt;br&gt;&lt;br&gt;Upon taking a &lt;LSTag Tooltip="ShortRest"&gt;Short Rest&lt;/LSTag&gt;, all stacks will be removed.</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity10" version="1">Toxicity X: Death</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfetoxicity0j" version="1">Affected creature's body collapses under catastrophic toxic overload, killing them instantly.</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">MYTHIC DIFFICULTY DAMAGE CAP</content>
+
+	<content contentuid="6b27901eb6e64510a095ff54a447e7cd00001" version="1">Exhaustive Blowback</content>
+	<content contentuid="6b27901eb6e64510a095ff54a447e7cd0000a" version="1">Affected creature has thoroughly exhausted themselves. Taking further damaging actions will cause them to accrue a stack of Exhaustion.</content>
+	<content contentuid="6b27901eb6e64510a095ff54a447e7cd00001" version="1">Exhaustive Blowback</content>
+	<content contentuid="6b27901eb6e64510a095ff54a447e7cd0000a" version="1">Affected creature has thoroughly exhausted themselves. Taking further damaging actions will cause them to accrue a stack of Exhaustion.</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">MYTHIC DIFFICULTY REVIVE LIMIT</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfresurrect01" version="1">Destabilized Soul</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfresurrect0a" version="1">Affected creature's soul has become destabilized. They feel lighter, as if they have lost something they'll never get back.&lt;br&gt;&lt;br&gt;This creature may be brought back to life just two more times.</content>
@@ -361,7 +482,7 @@ Difficulty is set and cannot be changed.</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfresurrect03" version="1">Shattered Soul</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01gfresurrect0c" version="1">Affected creature's soul has been irrevocably shattered. Their essence is now fleeting, and the weave is poised to claim them at any moment.&lt;br&gt;&lt;br&gt;This creature cannot be resurrected ever again.</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">PERILOUS WOUNDS</content>
+<content contentuid="0000000000000000000000000000000000000" version="1">MYTHIC DIFFICULTY PERILOUS WOUNDS</content>
 
 	<content contentuid="h6376a4a4g7cd7g4768g9d01bludgeoning01" version="1">Shattered Forearm</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01bludgeoning0a" version="1">Affected creature has suffered a perilous wound! Their Strength has been reduced by 1.</content>
@@ -561,12 +682,482 @@ Difficulty is set and cannot be changed.</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01thunder06" version="1">Voice Left Shattered</content>
 	<content contentuid="h6376a4a4g7cd7g4768g9d01thunder0f" version="1">Affected creature has suffered a perilous wound! Their Charisma has been reduced by 1.</content>
 
-<content contentuid="0000000000000000000000000000000000000" version="1">STRAIN</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gffatiguedd06" version="1">Strained</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gffatiguedd0f" version="1">Affected creature is unable to take further damaging actions until the end of their current turn.</content>
+<content contentuid="0000000000000000000000000000000000000" version="1">MISC CUSTOM MODE SETTINGS</content>
 
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gffatiguedd00" version="1">Strain</content>
-	<content contentuid="h6376a4a4g7cd7g4768g9d01gffatigueddzz" version="1">You are too strained to take further damaging actions until the end of your current turn.</content>
+	<content contentuid="ba494b93a92a411eb14635fc729c2f54multi" version="1">Disable Damage Scaling</content>
+	<content contentuid="ba494b93a92a411eb14635fc729c2multihit" version="1">When checked, bonuses to your damage will apply to all damage rolls, rather than just the first instance of damage per target.</content>
+
+	<content contentuid="hafff5523g8555559c3g9801geepartylimit" version="1">Maximum Party Size</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeepartylimit" version="1">Adjust the maximum number of party members allowed at any given time.</content>
+
+	<content contentuid="hafff5523g8555559c3g9801geeinitiative" version="1">Initiative Die Size</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeeinitiative" version="1">Adjust the size of the Initiative die rolled to determine turn order when combat starts.</content>
+	<content contentuid="hafff5523g8555559c3g9801geeinitiatid4" version="1">D4</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeeinitiatid4" version="1">Initiative will be rolled with a D4.</content>
+	<content contentuid="hafff5523g8555559c3g9801geeinitiatid6" version="1">D6</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeeinitiatid6" version="1">Initiative will be rolled with a D6.</content>
+	<content contentuid="hafff5523g8555559c3g9801geeinitiatid8" version="1">D8</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeeinitiatid8" version="1">Initiative will be rolled with a D8.</content>
+	<content contentuid="hafff5523g8555559c3g9801geeinitiati10" version="1">D10</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeeinitiati10" version="1">Initiative will be rolled with a D10.</content>
+	<content contentuid="hafff5523g8555559c3g9801geeinitiati12" version="1">D12</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeeinitiati12" version="1">Initiative will be rolled with a D12.</content>
+	<content contentuid="hafff5523g8555559c3g9801geeinitiati20" version="1">D20</content>
+	<content contentuid="hafff5523g8555559c3g98fcgeeinitiati20" version="1">Initiative will be rolled with a D20.</content>
+
+	<content contentuid="ba494b93a92a411eb14635fc729c2extraded" version="1">Disable Companion Resurrection</content>
+	<content contentuid="ba494b93a92a411eb14635fc729c2helladed" version="1">When checked, companions cannot be resurrected, and will permanently die the first time that they are killed. They will leave the party, and their quest will immediately fail.</content>
+
+	<content contentuid="hafff5523g8555559c3g980shortrestlimit" version="1">Short Rests Available</content>
+	<content contentuid="hafff5523g8555559c3g98fshortrestlimit" version="1">Adjust the number of Short Rests you are able to take per Long Rest.</content>
+	<content contentuid="h179c7064g4eccg43c0gb380g396b345cb8a8" version="1">Restore 50% of your &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and recover your class based resources.</content>
+	<content contentuid="h3bcbb7a6ge501g4dfdg88f1g23fa9f89c038" version="1">Restore 50% of your &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and recover your class based resources.</content>
+	<content contentuid="h5f8707edgc150g4445gaefeg8fe0236fca03" version="1">Restore 50% of your &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and recover your class based resources.</content>
+	<content contentuid="h9425fb12g8a1fg4aaeg8872g55770351e977" version="1">Restore 50% of your &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and recover your class based resources.</content>
+	<content contentuid="h4126ffbfga055g4bbcgac93g8462ec3759e3" version="1">Restore your &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; and recover your class based resources.</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">MISC SCRIPT EXTENDER</content>
+
+	<content contentuid="h000369c5gafe0g556dg8a7dg0df4614dbbc8" version="1">Next</content>
+	<content contentuid="h019a2b2eg5e83g50c3g8215g61d040c98b65" version="1">Players gain an additional Action per point.</content>
+	<content contentuid="h034b1791g9d7eg5002gb1b9g80444c2250c6" version="1">Dangerous Encounters - Difficulty</content>
+	<content contentuid="h03814696gdb4cg5b38ga69cgfd2dd5f2dce7" version="1">Normal Encounters - Attack Rolls</content>
+	<content contentuid="h0383af5fgc4edg5ea1gbb27gd38deae864bd" version="1">Dangerous Encounters - Use Proficiency Bonus for Damage Reduction</content>
+	<content contentuid="h042a3cd4g11b2g5bf0g8e95g75d83b6da285" version="1">NPC Hit Points</content>
+	<content contentuid="h0464a8acgf5b9g5faeg94d7g424ed2029f2c" version="1">Confirm</content>
+	<content contentuid="h0541ab76g885eg5ee4g9df2g3155ac9f0f27" version="1">Saving preset…</content>
+	<content contentuid="h055fe476gd9f4g56ddg9168g78dff2495d19" version="1">Change Equipment</content>
+	<content contentuid="h07e68d21g9c7ag5f81g948ega95c77e5dee9" version="1">Settings - Use Proficiency Bonus for Attack Rolls</content>
+	<content contentuid="h08dc4f71ga97eg5b2cga0dbgd7a71e71ffca" version="1">Build Presets</content>
+	<content contentuid="h090b43beg32cdg5a1egb35cg805633608b75" version="1">Spell School</content>
+	<content contentuid="h0cef2fe5g90ecg57d9gb318g84091c363789" version="1">Check All</content>
+	<content contentuid="h0f358463gfc29g566ag929dg45000050fd24" version="1">Fatal Encounters - Action Points</content>
+	<content contentuid="h0f4f2465g45d6g51e0gba2ag8c8d3d0e79d8" version="1">Charisma Save</content>
+	<content contentuid="h0f64d933ge32ag5f56g9064gdef6ad48736e" version="1">Full Respec</content>
+	<content contentuid="h11c7f63dg4d0bg5371g90b3gb567906ebd87" version="1">Class passives and maneuvers</content>
+	<content contentuid="h11d74477gb1dfg5ab0gb295g05fe8a54ddec" version="1">Completing temporary BG3 selections automatically…</content>
+	<content contentuid="h125acc04gdaa5g530bg829egc8486df15598" version="1">Delete</content>
+	<content contentuid="h12dac776g36f3g50b9g86a9g8f42b3f7ba05" version="1">Equipment selection could not be confirmed.</content>
+	<content contentuid="h13058994gb02dg5f96ga24cg42b5365338e1" version="1">Waiting for the server...</content>
+	<content contentuid="h1402fa5bgbf40g5b81gba92g416c495a6f40" version="1">Choose a saved build to assign and apply.</content>
+	<content contentuid="h1506b54bgd111g568eg8973ga4ee909133d3" version="1">Replace the saved preset named </content>
+	<content contentuid="h16c2239ag0864g5157gb6edg55fb5e289d88" version="1">Standard</content>
+	<content contentuid="h179a83cbgc8cbg5935g8a57g4a2d91983419" version="1">Starting Equipment</content>
+	<content contentuid="h1982c714ga7ccg5881g890ag22667e09b0fa" version="1">Values are based on your currently selected difficulty preset. Select "Custom" to manually adjust each value.</content>
+	<content contentuid="h1bf38e1ag539eg5554g8528geab3fb00bbf6" version="1">When enabled, players gain a bonus to their Attack Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h1c754352gcae8g5524g972dg49c9ace3bae9" version="1">Normal Encounters - Use Proficiency Bonus for Damage</content>
+	<content contentuid="h1cda57a3g7fbcg5dbegb69fg061fd25e4bbc" version="1">Off</content>
+	<content contentuid="h1d77b2b1g311dg5162gbd2cgc380cb3337e5" version="1">Tripled</content>
+	<content contentuid="h1db5dcbegc81eg5417g8f1ag324f96fd09f3" version="1">Load Character Appearance</content>
+	<content contentuid="h1ed5c9bdg6a20g51e1g8cf3gf2fedc1930d7" version="1">When enabled, Fatal NPCs gain a bonus to their Attack Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h1f047e74g3023g557fgb7f1gf7590b3c3985" version="1">When enabled, Dangerous NPCs gain a bonus to their Damage Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h1f2cea7eg85e4g5f88g93a1g2bd47feb96b2" version="1">Fatal Encounters - Saving Throws</content>
+	<content contentuid="h202c9637g70aeg5269gbef0gb08e8628dc4a" version="1">Waiting for BG3 character identification. Buttons will become available once identified.</content>
+	<content contentuid="h205f674dgba5ag5ffcg8435g9da6216fe44e" version="1">When enabled, players gain a bonus to their Spell Save DC equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h21cfbdd5g242fg5d43g9f5fg403ede5ea656" version="1">Lightning</content>
+	<content contentuid="h22aac908g0075g597fga3a7ge6aa90d3a1c0" version="1">Damage Type</content>
+	<content contentuid="h2313edc7gff4bg5755gb6d2gb250517f755a" version="1">When enabled, players gain a bonus to their Damage Reduction equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h24699c46g4217g5b34ga599gba1232697945" version="1">Cold</content>
+	<content contentuid="h24a448c9gdcbfg52a2gb179gce48227c1a2e" version="1">Dangerous Encounters - Use Proficiency Bonus for Saving Throws</content>
+	<content contentuid="h24f32cfdg438fg545bgacfcg8ec44f55ccbd" version="1">Range: </content>
+	<content contentuid="h263f247cg8978g5be2ga01dge813ed1cfe6b" version="1">When enabled, Normal NPCs gain a bonus to their Saving Throws equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h2a5def93g31f9g5866g9beag9565fd4d4b17" version="1">Save Build</content>
+	<content contentuid="h2b5ecd4fgd357g5728gb1dbg008a11056272" version="1">Mythic difficulty features cannot be enabled through a Custom difficulty. Continuing will lock you out of Mythic difficulty features for the remainder of your run. Continue?</content>
+	<content contentuid="h2bbeaf77gc305g5ae4ga996gdf024d3c4714" version="1">Fatal NPCs gain an additional Action per point.</content>
+	<content contentuid="h2be54a43g2572g5ac0g865ag0b8bc6140696" version="1">Changes the Hit Point scaling curve for normal NPCs.</content>
+	<content contentuid="h2c6fa23ag65e4g51c5g96e1g39d7b3d43376" version="1">Fatal Encounters - Damage Reduction</content>
+	<content contentuid="h2cc68040g6e7cg5db6gbe49g8b098c25a4ce" version="1">Settings - Damage</content>
+	<content contentuid="h2d0ec0ebg09dbg57beg9390gb4d543914f1f" version="1">Choose how you want to rebuild your character.</content>
+	<content contentuid="h2d36aaa2g9f87g54c1g80edg6320c52cc2b6" version="1">BG3's Cancel control is unavailable here. Use the game's Cancel/Back control to exit.</content>
+	<content contentuid="h2e214702g8bc7g5608g8b09g97f9f5f00e8a" version="1">Build import failed: </content>
+	<content contentuid="h2e662b0bg35dcg5607g8fdbgf8bc4f07e92d" version="1">When enabled, Normal NPCs gain a bonus to their Attack Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h2f2068d9gbd7ag524agae5bg64961ca9af9e" version="1">Replace</content>
+	<content contentuid="h30a480fcg3a02g514egb123gd42df8cbfa14" version="1">A preset with this name already exists. Select Replace to overwrite it.</content>
+	<content contentuid="h30c87d82g60c8g59ceg9f94g0d674e8cd154" version="1">Dangerous Encounters - Armour Class</content>
+	<content contentuid="h31556914g3517g51f9gad6bg587b1f89f4dc" version="1">Dangerous NPCs gain an additional Bonus Action per point.</content>
+	<content contentuid="h31d01b87gc2e0g5923gbce8g6238f89ca4c0" version="1">Select a matching race, subrace, and body type to load an appearance.</content>
+	<content contentuid="h331e5b8fg8985g5d6dgaf16g0f40e1a291d6" version="1">Formidable</content>
+	<content contentuid="h3362b3c2gde15g5dd0gabc1g902e3917c64c" version="1">Dangerous Encounters - Use Proficiency Bonus for Attack Rolls</content>
+	<content contentuid="h34ba0e2ag403cg5b9eg9510g6357f1b76348" version="1">Normal Encounters - Armour Class</content>
+	<content contentuid="h3589fb6eg7a1ag54f0ga81bg50c7fc784a3f" version="1">When enabled, Normal NPCs gain a bonus to their Armour Class equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h35db81a1g9e76g5d32ga289gc37bdda3f405" version="1">Preset hidden. Reopen Respec to refresh the list.</content>
+	<content contentuid="h360497e4gc389g55ecgb6aagbc123acd6284" version="1">Dangerous Encounters - Attack Rolls</content>
+	<content contentuid="h38206c9fga7cbg56b6ga39ega52ff4714013" version="1">Normal Encounters - Damage</content>
+	<content contentuid="h38c667a9g88ebg57acg9104ga377cdd15fba" version="1">Abjuration</content>
+	<content contentuid="h3a0e6931g2404g53f5gb4cag37650eea0990" version="1">Applying preset...</content>
+	<content contentuid="h3ab74841ga24cg5331gb9dfg121ceca5d08e" version="1">Unable to confirm this equipment selection.</content>
+	<content contentuid="h3aeb8012geedbg5b82g8f5bg91f87ad625b6" version="1">Settings - Saving Throws</content>
+	<content contentuid="h3b1f2f05gb788g5e68g94ddg1500ad722983" version="1">When enabled, Dangerous NPCs gain a bonus to their Spell Save DC equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h3cf30143g410eg5cb7gbdccga4a520d9eeac" version="1">Extra Resource</content>
+	<content contentuid="h3e5cc603g6df4g5cefg8972gdf25825f4892" version="1">Delete "</content>
+	<content contentuid="h3f3b3f96g4f3cg50b0g9260gf5866e766cee" version="1">When enabled, Dangerous NPCs gain a bonus to their Saving Throws equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h3fee4880ga281g51acgbfb0g5593994991b6" version="1">Necromancy</content>
+	<content contentuid="h4084d1e8g5038g50b9g9a83g76c19860744c" version="1">Changes the Hit Point scaling curve for Fatal NPCs.</content>
+	<content contentuid="h40e140f4g3d74g5ff3g8644g7eef5612eec5" version="1">NPC Stats</content>
+	<content contentuid="h42a994acgd149g5faegb96cgc60d7d6a3657" version="1">Settings - Spell Save DC</content>
+	<content contentuid="h431b5decg3f80g5de7g96dfg97c187d2582a" version="1">Dangerous Encounters - Bonus Action Points</content>
+	<content contentuid="h440e6a63g4158g5e1bg99fag9b17181e10c3" version="1">Spell Filtering</content>
+	<content contentuid="h44a4a2c6g8c05g5318ga3e0ge71c19837ee5" version="1">Preset Saved</content>
+	<content contentuid="h452ebc01g4c6cg56b0gae23gfe4ca020c790" version="1">Attack Roll</content>
+	<content contentuid="h4574805dg5f8bg5ccbgae7bgcf98be3668d8" version="1">Fatal Encounters - Use Proficiency Bonus for Spell Save DC</content>
+	<content contentuid="h45ce2c30g4860g546dg9dfega1b52721a73a" version="1">Concentration</content>
+	<content contentuid="h45fefe5ag4c18g5a84gab8fgc11e9f2bb9da" version="1">Normal Encounters - Use Proficiency Bonus for Armour Class</content>
+	<content contentuid="h4659532eg1b78g5296ga83eg0563b7653cba" version="1">HISTORICAL CHARACTER BUILD</content>
+	<content contentuid="h47fa5fccg0f5fg5c7agb32bg706631e46535" version="1">When enabled, Dangerous NPCs gain a bonus to their Armour Class equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h48222ff6g955eg588fgaf02g5b6801fa52f1" version="1">Dangerous Encounters - Reaction Points</content>
+	<content contentuid="h48b9aa6cg3b83g588eg8557gfd2fe43a19a3" version="1">Settings - Multiplier</content>
+	<content contentuid="h496269b5g9c40g5eeegb985g39d46fefec8d" version="1">Load</content>
+	<content contentuid="h49abf5bag4fe6g581agb69bg41adc8c50353" version="1">Poison</content>
+	<content contentuid="h4a81ee24g3cf6g52cag9dc7g1f96ed285361" version="1">Load Build</content>
+	<content contentuid="h4b111657geba1g5008g8122g9e002123ae72" version="1">Presets fine tune enemy HP, stats, and resources.</content>
+	<content contentuid="h4de04d49gbd47g5d9agab52g3459000df702" version="1">Wisdom Save</content>
+	<content contentuid="h4ed9ba04g553ag547bga194gaf3e319e4b58" version="1">Uncheck All</content>
+	<content contentuid="h4fb3fa1dg00d0g578dga49cg91f17dfe6219" version="1">Save Character Build</content>
+	<content contentuid="h508f8417ged2dg5d80g80b4gd1022c5c3fe5" version="1">Action</content>
+	<content contentuid="h509bdabcg4e1ag54c1gb89fg4b4b248998b5" version="1">Fatal Encounters - Damage</content>
+	<content contentuid="h5153a496g1cffg51f6g95b6g106658bd63a9" version="1">Changing to a Custom difficulty is permanent. You cannot return to a preset difficulty once confirmed.</content>
+	<content contentuid="h519a1ce2g0875g5a85gb6e0g576738d7be66" version="1">Normal NPCs gain an additional Action per point.</content>
+	<content contentuid="h51d8e0cag2ff8g5840gb341g4efcaa5b4014" version="1">Normal Encounters - Damage Reduction</content>
+	<content contentuid="h52145e8bgd669g5a7fgb801g6f0baed6de34" version="1">Fatal Encounters - Use Proficiency Bonus for Armour Class</content>
+	<content contentuid="h529b3276g451ag5c07g83bfgeaa215fff86a" version="1">Fatal NPCs gain an additional Bonus Action per point.</content>
+	<content contentuid="h52a8e16fg53f2g5588ga794gbf408247bc08" version="1">Preset Loaded</content>
+	<content contentuid="h5358de64g6b79g5604g9ef2g38484e490e42" version="1">Select</content>
+	<content contentuid="h53f133fbgb169g5cbaga555g18d61a525c57" version="1">Piercing</content>
+	<content contentuid="h5420b6d1gfe7eg5f2dga8fcg1da5756f25fa" version="1">Preparing preserved levels; waiting for character backup...</content>
+	<content contentuid="h543845b0gc5e5g5e19g89d9g9a2cea66440c" version="1">Validating and applying saved build…</content>
+	<content contentuid="h54936fdcg13c0g586dgad06g9c4810103e71" version="1">Save Character Appearance</content>
+	<content contentuid="h558910d8gc008g589ag8605g8dff043f9efb" version="1">Fatal Encounters - Armour Class</content>
+	<content contentuid="h55fdb20fge060g5672g8b16ged5e963f510a" version="1">Character identity has not been verified; no changes were made.</content>
+	<content contentuid="h55fde784g3332g5d51gac2bg9f72dceb10a1" version="1">Titanic</content>
+	<content contentuid="h5a0bd1e7g7952g5668ga77bg2a9acc90d004" version="1">Force</content>
+	<content contentuid="h5a756ad1g14c9g52c9gb916gbd7d4148e972" version="1">Select the first level to rebuild. Your earlier levels are preserved.</content>
+	<content contentuid="h5b03b88dgf684g520bga1ebg8f73a5dbd69d" version="1">Normal NPCs gain a +1 bonus to their Saving Throws per point.</content>
+	<content contentuid="h5e420455gcb7eg5175gbffbg18dde4de8aaf" version="1">Normal NPCs gain an additional Bonus Action per point.</content>
+	<content contentuid="h5ed082e9g362eg5118g891agb619d8b74848" version="1">BG3 could not automatically finish this level: </content>
+	<content contentuid="h600ff6a5g647dg536agb3edg808b39357e8a" version="1">Fatal NPCs gain a +1 bonus to their Saving Throws per point.</content>
+	<content contentuid="h60384650g8b42g50e4gb8f9g7cda0a2f84e9" version="1">Bludgeoning</content>
+	<content contentuid="h6071bb55g654fg5d87ga87eged8416898a85" version="1">Settings - Damage Reduction</content>
+	<content contentuid="h60bdd68eg719dg5df6gaa82g65aee1569fe5" version="1">Open Native Level Editor</content>
+	<content contentuid="h613e9f83g7ea8g567ag9f84g0861eec24779" version="1">Equipment selection was not confirmed; the previous choice was restored.</content>
+	<content contentuid="h63907d01g4036g5553g9cd5g6a798f663613" version="1">Select Delete again to hide this preset. The original JSON remains recoverable.</content>
+	<content contentuid="h63ac3444g59abg5a40ga81cg43b13276b3b5" version="1">Confirm Partial Respec</content>
+	<content contentuid="h650edaf8g106ag5501gb4bbg5e2a571dde92" version="1">Settings - Use Proficiency Bonus for Saving Throws</content>
+	<content contentuid="h65a69aa3g4976g5d9bgaeccga3cd46ef462c" version="1">Difficulty Details</content>
+	<content contentuid="h65b33a36g069eg59cdg9555gad732965e474" version="1">BG3 could not confirm the build automatically: </content>
+	<content contentuid="h65f6353cg4ca4g5271ga33fg053bf1844c8c" version="1">Dangerous Encounters - Action Points</content>
+	<content contentuid="h669f342eg5cd1g59a6g9953gbf0c0be25134" version="1">The active character definition could not be resolved. No passive was applied.</content>
+	<content contentuid="h66cbeceagb458g54bega260gc6d8178240a2" version="1">Players gain a +1 bonus to their Saving Throws per point.</content>
+	<content contentuid="h676e6710g427ag5d56g84f6gc5ce48333f5f" version="1">Divination</content>
+	<content contentuid="h677cd818g2422g522egbe17g75da21806920" version="1">Apply Selective Respec (Fallback)</content>
+	<content contentuid="h69aceb0fgd498g5cabg995egc21226b157d9" version="1">Select a compatible build, then click Apply Build Choices to level up automatically.</content>
+	<content contentuid="h6b2a404cgc148g506bga07cgd145234d3b00" version="1">The game could not complete the initial respec automatically. </content>
+	<content contentuid="h6c08780ag785bg5d44g8bd9g67bff07bb0b7" version="1">Illusion</content>
+	<content contentuid="h6c5d0a0bg954dg518agb31eg105717a9eab9" version="1">Custom Difficulty</content>
+	<content contentuid="h6d6346d3gc4abg521aga8b5g8096891e5c05" version="1">Bonus Action</content>
+	<content contentuid="h6e6138efg84c6g5db6ga081ga41c9ff2c4df" version="1">Close</content>
+	<content contentuid="h6e9f9d65g21cfg52c4gaf7fgfa7fd9523a7b" version="1">Normal Encounters - Saving Throws</content>
+	<content contentuid="h6ecaaf60g10f1g5b17gb879g74dc716cadbc" version="1">The starting equipment service cannot identify this creation session yet.</content>
+	<content contentuid="h725b2a79g3852g511fg99a6gb3cf6e189c1b" version="1">Preserved class passives</content>
+	<content contentuid="h72653bb5g05e9g5f8fgabf2g532bde43daaf" version="1">Choose an equipment slot, then select an item.</content>
+	<content contentuid="h72e2b8b9gb5acg50e2gb2b2gc495db0ca90b" version="1">Roll Type</content>
+	<content contentuid="h7362622egd1e7g53c5ga2ddge4d404840798" version="1">Load Appearance</content>
+	<content contentuid="h741026fage3b4g51e0gb31dgfc7a0792777c" version="1">Dangerous Encounters - Saving Throws</content>
+	<content contentuid="h74dd160cgaba3g516eg8c9dgc7b8c236a438" version="1">Player Hit Points</content>
+	<content contentuid="h74dd51b1g05beg527aga9e8g0a9751d44321" version="1">Replace the saved preset named [1]?</content>
+	<content contentuid="h76d4e07dg01a3g5cb1g81fdg50b64585bc20" version="1">The server did not acknowledge the backup. No automatic respec was started. You can retry or go Back.</content>
+	<content contentuid="h770bb40cg8fa0g52dcga567g5188f0333d06" version="1">Save Appearance</content>
+	<content contentuid="h7829db87g7b18g5463g90abg601c5396fc8d" version="1">Quadrupled</content>
+	<content contentuid="h784bd222g4dfag5c31ga3adg93a1d64ea416" version="1">No server reply. Check Server/_Init.lua and HB_AbilityBase_ServerPassives.txt.</content>
+	<content contentuid="h787a9f50g1bfeg5300gaf69g2422a6225fc2" version="1">Players gain a +1 bonus to their Damage Reduction per point.</content>
+	<content contentuid="h78a74822gadc3g5646gb088g14594fdfbe72" version="1">Normal NPCs gain a +1 bonus to their Damage Rolls per point.</content>
+	<content contentuid="h792a262dg9d90g5b05g8693g2e2b4d0e77d7" version="1">Players gain a +1 bonus to their Attack Rolls per point.</content>
+	<content contentuid="h79c715eage5e0g51beg829fg5ea1ae768fcd" version="1">Normal Encounters - Use Proficiency Bonus for Damage Reduction</content>
+	<content contentuid="h7a3019bcgedb2g515bgb9deg62ad077dc72e" version="1">Choose Highlighted</content>
+	<content contentuid="h7e36a1a2g0ee7g59cbgb845gbfe8f95789d3" version="1">Partial Respec Complete</content>
+	<content contentuid="h7e402cf6gb81cg59beg8fd2g8e9d5c4656ee" version="1">No builds saved yet.</content>
+	<content contentuid="h7f174dd4g91d9g5afcga7edgdefd3887a752" version="1">Fire</content>
+	<content contentuid="h7f5d9fccg52b6g5f48ga65bgeb70ff8df58a" version="1">Apply Build Choices</content>
+	<content contentuid="h8061a492g88e2g5255ga281g47430e3a4109" version="1">Overwhelming</content>
+	<content contentuid="h828c7827ge86dg5391gac6bg0edd249c5e5a" version="1">Dangerous NPCs gain a +1 bonus to their Damage Reduction per point.</content>
+	<content contentuid="h83cf3432gd9a2g50a7g94d9g601029da84f7" version="1">Normal NPCs gain a +1 bonus to their Attack Rolls per point.</content>
+	<content contentuid="h849f5a44g536fg5d7ega0a6g4d69f1f839be" version="1">When enabled, Normal NPCs gain a bonus to their Damage Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h85cc746cged47g5ea5ga9c2g93cec70b010f" version="1">Intelligence Save</content>
+	<content contentuid="h85fe13d7g4c42g53fcg8116gf2116133b680" version="1">&lt;</content>
+	<content contentuid="h8602b644g43ecg52f3gb7afge0e9711c3ffb" version="1">When enabled, Fatal NPCs gain a bonus to their Spell Save DC equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h865cd379gab69g534agb940g83ef6680b1a1" version="1">Recorded historical selections</content>
+	<content contentuid="h8695df44g14eeg520cg846agd2238684a948" version="1">Settings - Use Proficiency Bonus for Armour Class</content>
+	<content contentuid="h872ecabfgc664g5940g9a2cg79ec25cac648" version="1">Radius: </content>
+	<content contentuid="h875dcb02g9e8cg5606g96f2gdc843725ac38" version="1">Doubled</content>
+	<content contentuid="h8799dc42g0a15g51c2ga370g22144055572a" version="1">Spell School: </content>
+	<content contentuid="h89815d33g47d6g5fc0g8b56g5659b2521918" version="1">Game Over</content>
+	<content contentuid="h89c28127g2706g5e65g9cb0g15d651709d02" version="1">When enabled, Dangerous NPCs gain a bonus to their Damage Reduction equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h8a8e2559gfd52g5020gb53bgcc0fc6da2a92" version="1">Category</content>
+	<content contentuid="h8ba91020gf036g5ab1gb309g2fdaf542f584" version="1">Checking equipment selection…</content>
+	<content contentuid="h8d0297c4g1e7dg52efg9957gba664ddd3dd8" version="1">Honour Mode</content>
+	<content contentuid="h8e9e9ed7g5f5dg566fg9882ga1432b6aad04" version="1">Dangerous NPCs gain an additional Reaction per point.</content>
+	<content contentuid="h8f88d9a6g7a7dg5c09g8294ga78364592d9d" version="1">Respec could not be applied: </content>
+	<content contentuid="h91dd696fg66e2g5b7ega1ffg3dc55c184d3a" version="1">Legendary</content>
+	<content contentuid="h9353add9g6241g5fc1gb055gbb4a65527708" version="1">Level: 1/1</content>
+	<content contentuid="h9439997ag022dg5900g885dg9a20953ab572" version="1">Normal Encounters - Reaction Points</content>
+	<content contentuid="h956b86aege01cg5175g86fagaf2ed9c1139c" version="1">Normal NPCs gain an additional Reaction per point.</content>
+	<content contentuid="h9581604fg3886g5669ga969g7170bd63eca8" version="1">Nightmare</content>
+	<content contentuid="h9669d712g1a12g5c43ga1bcg88a721b4309f" version="1">Reaction</content>
+	<content contentuid="h9710fcd5gcb1dg5544g9bc0gd4d114d7481c" version="1">Pending changes</content>
+	<content contentuid="h9783adbdg1993g5a8eg9d09g8a3b0fad2d8b" version="1">Impossible</content>
+	<content contentuid="h98166803g5368g5d56g9253g483069c8fbaa" version="1">Checking </content>
+	<content contentuid="h98bbf295g3c2ag55b3gbec4g34e6a0aeab4e" version="1">All Damage Types</content>
+	<content contentuid="h9a01c570gb517g5ff4g9d71g9e8b03f6bb8b" version="1">Select a saved build.</content>
+	<content contentuid="h9b187396g1339g53c2g8e53g5a2eae4af7d1" version="1">Fatal Encounters - Bonus Action Points</content>
+	<content contentuid="h9b6e6658g53b2g51a3g9404g2e8f3af37c4b" version="1">Respec</content>
+	<content contentuid="h9c80afb6g572dg572cga97fg3a0586fdc2e8" version="1">Difficulty Preset</content>
+	<content contentuid="h9c913e42g12dcg5c94g8816g1b0561a33115" version="1">When enabled, Fatal NPCs gain a bonus to their Damage Reduction equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="h9cb34e34g1debg57a4g92c6ga1299f78a079" version="1">Normal Encounters - Use Proficiency Bonus for Saving Throws</content>
+	<content contentuid="h9cdeb5efg42cag5fd9g995cg20997f96b82c" version="1">&gt;</content>
+	<content contentuid="h9d9ea25cg7fa1g5824g83a3g5b204571bcc2" version="1">BG3's native Respec exit command was unavailable. Use Escape or the game's Cancel/Back control.</content>
+	<content contentuid="h9e407053gddecg5837g8ad5gedc3acaf3d46" version="1">Save committed levels only.</content>
+	<content contentuid="h9ef96d04gac96g534ag9702g1018cf126123" version="1">Normal Encounters - Spell Save DC</content>
+	<content contentuid="h9fbfa04fgd9ceg5638gb6a0gb49b2242f905" version="1">Reset Slot</content>
+	<content contentuid="h9fdeefb1g3086g57a3ga338g275f29011783" version="1">When enabled, Fatal NPCs gain a bonus to their Saving Throws equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="ha01d206bg2a00g5a4fg9a0ag9ca80b815a62" version="1">Dangerous NPCs gain a +1 bonus to their Damage Rolls per point.</content>
+	<content contentuid="ha2a68bf0gda4dg5211g80a2g5b4aad763cb3" version="1">On</content>
+	<content contentuid="ha3c8109bg2237g5e70g9d7bg8ad073771712" version="1">Dangerous Encounters - Damage</content>
+	<content contentuid="ha43494ccgc889g54f8g9db3g53341a1643a1" version="1">Normal Encounters - Action Points</content>
+	<content contentuid="ha63834cfgfb7bg5eadgb145g25ad7bb78d8c" version="1">Clear</content>
+	<content contentuid="ha6aca81egb629g5d46g8f89g638cf58e65a7" version="1">Cannot import build: </content>
+	<content contentuid="ha782514bg2285g5d4agaabegf64221cd2611" version="1">Choose the first level you want to rebuild. Earlier levels will be preserved.</content>
+	<content contentuid="ha7cb0786g974eg5704g879dg19b7a3a39af7" version="1">Constitution Save</content>
+	<content contentuid="ha8f0f173g0f4ag5eaegbab1ga0a4e197ce05" version="1">Normal NPCs gain a +1 bonus to their Damage Reduction per point.</content>
+	<content contentuid="ha99ec2edg2f9ag52acg9115g95c4b435edb5" version="1">Normal NPCs gain a +1 bonus to their Armour Class per point.</content>
+	<content contentuid="haa074072gb5d5g5e33gad9dg4861f6e6f6a9" version="1">Clear Swap</content>
+	<content contentuid="haa22b582ge48bg5e53g96c8g1a12fd1a10ac" version="1">Players gain a +1 bonus to their Damage Rolls per point.</content>
+	<content contentuid="haa441722g26b3g5ecbgab70g5dca30bcf76d" version="1">Choose a category and setting, then adjust its value. Confirm saves all changes.</content>
+	<content contentuid="haaa968d5ga719g5da0gbd5cg73d09dcfb1e2" version="1">When enabled, Fatal NPCs gain a bonus to their Damage Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hab2434fegf4edg50eagacd5g8d738c8f6cf1" version="1">Dangerous NPCs gain a +1 bonus to their Attack Rolls per point.</content>
+	<content contentuid="hac6b9781g62dcg54bbg9a9aga05744af2c3c" version="1">Save</content>
+	<content contentuid="had1f14b4g05ecg52d5gb60cg3d065f17b3dd" version="1">Quintupled</content>
+	<content contentuid="had236179g3701g5346g906dg70858604a6fa" version="1">Strength Save</content>
+	<content contentuid="had30cb4bg8f46g5fefga2f3g15d286dca1bc" version="1">When enabled, players gain a bonus to their Damage Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hae6f32d7gd5adg599cg999ag025bae3d278d" version="1">Fatal Encounters - Attack Rolls</content>
+	<content contentuid="haf607d1dg721ag502dg82f1g953f50593c12" version="1">Saving historical build…</content>
+	<content contentuid="hb01e0861gf48dg5639ga7b5g20a91bf6c629" version="1">Settings - Bonus Action Points</content>
+	<content contentuid="hb0b085cag5867g537fgb6fagc66c08ed1858" version="1">Search by Name</content>
+	<content contentuid="hb0d4c2edge042g5243ga795gce9d38b764c6" version="1">Players gain a +1 bonus to their Spell Save DC per point.</content>
+	<content contentuid="hb11a2107gb01ag54cag90f6g6efa3322ca71" version="1">Class</content>
+	<content contentuid="hb122ba22g0e6ag5301gaaf4ge835699ea580" version="1">Settings - Armour Class</content>
+	<content contentuid="hb1c9df80gc894g5e21gb07eg3c86fc0aa3eb" version="1">Normal Encounters - Bonus Action Points</content>
+	<content contentuid="hb2a707d0gd870g56b9gb2a5g4c3ae97c5334" version="1">When enabled, Normal NPCs gain a bonus to their Damage Reduction equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hb4a6ffbcg2b9eg5251gbc5bg9f7e958620ac" version="1">Player Stats</content>
+	<content contentuid="hb4a8a6e2g3228g50c7g90acgda3c5ef3d8e4" version="1">Adjust Difficulty</content>
+	<content contentuid="hb523313cgc0dbg544dg9e31gce1fb3c15be7" version="1">Preset hidden. Close and reopen the Builds menu to refresh the list.</content>
+	<content contentuid="hb55e886cgf735g592dg946fg41fad59ce777" version="1">Difficulty Details - [1]</content>
+	<content contentuid="hb571db82g6c57g5105ga8f4gf97dc3c9e789" version="1">Necrotic</content>
+	<content contentuid="hb85482a7g4841g5217g99edg4e6abd6efedc" version="1">Damage Type: </content>
+	<content contentuid="hb8df5d8cgc612g53c5g8acfg90593372edf9" version="1">Extreme</content>
+	<content contentuid="hba382b9agb399g5de7ga978gef3f8792a46a" version="1">Select Delete again to hide </content>
+	<content contentuid="hbabbc80ag5a7bg5590g9437gd1d1d87d38c0" version="1">When enabled, players gain a bonus to their Saving Throws equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hbb66e752g9ef7g5112g964dg62e87839c034" version="1">Equipment Slots</content>
+	<content contentuid="hbc04e84cgc8e8g5e1bgabb0g14155f42aba5" version="1">Settings</content>
+	<content contentuid="hbc13c88cg8264g5c06ga0fbg8a71033de264" version="1">Fatal Encounters - Spell Save DC</content>
+	<content contentuid="hbcf7d677ged47g5ba7ga3cegfe94f841c5d1" version="1">This character has no higher-level progression to restore. Starting-level choices must be applied through BG3.</content>
+	<content contentuid="hbd8e104ag3ad7g5aa0gbe78g4cd8400058c9" version="1">Players gain a +1 bonus to their Armour Class per point.</content>
+	<content contentuid="hbe174fe7gb194g5238ga61cg9b02e65f1ee3" version="1">BG3's respec screen is unavailable. Use the game's Cancel/Back control to exit.</content>
+	<content contentuid="hbe505a68g5976g5db8g90d3g7c375c9978c1" version="1">Fatal Encounters - Use Proficiency Bonus for Saving Throws</content>
+	<content contentuid="hbfaf9227gfd85g54e3ga464gb22853c9cdfc" version="1">Slashing</content>
+	<content contentuid="hc00efafageff8g50a5g8cf9g122619201bb0" version="1">Not Concentration</content>
+	<content contentuid="hc0f47902g2dd9g5fe7g9086g717fa9dc0849" version="1">Fatal NPCs gain a +1 bonus to their Spell Save DC per point.</content>
+	<content contentuid="hc2476b48g7ac2g5f50ga367g348c8df53d9d" version="1">Settings - Use Proficiency Bonus for Damage</content>
+	<content contentuid="hc324e7c3g6f75g5e47g94beg8736597401a2" version="1">Cannot load build: </content>
+	<content contentuid="hc3435124gaf54g5b13g9af1g5dbd20d91ed5" version="1">Enabled</content>
+	<content contentuid="hc365a12dgfbeeg5d11gaf2bg894e502658cf" version="1">Settings - Use Proficiency Bonus for Damage Reduction</content>
+	<content contentuid="hc426c89fg7413g5c64g9924g6870c30e210d" version="1">Normal</content>
+	<content contentuid="hc487f0f6gda33g570cgad71g5e5e1db6abbc" version="1">Dangerous Encounters - Damage Reduction</content>
+	<content contentuid="hc6a1ff77g0cddg5f24gb6a7g4d71528e1d91" version="1">Selective Respec</content>
+	<content contentuid="hc6db1527ge661g5d5ag8862gca0cf650af87" version="1">Normal Encounters - Use Proficiency Bonus for Attack Rolls</content>
+	<content contentuid="hc707f80cgbf9eg5ac0gbf73gace1ef11d563" version="1">Select a matching Class and Subclass in order to load a build.
+If you are a higher level than the build you select, it cannot be loaded.</content>
+	<content contentuid="hc7b99fe2ge5c8g5353gb8dfg22d93d960792" version="1">Could not preserve the saved build.</content>
+	<content contentuid="hc7c92144g2227g5f0eg984dgde4c1fce3d3d" version="1">Changes the Hit Point scaling curve for Dangerous NPCs.</content>
+	<content contentuid="hc7e0d6beg9001g5237g9361g22dd0bf15147" version="1">When enabled, players gain a bonus to their Armour Class equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hc8991716g226eg5bd4gb5a9g92e6459966be" version="1">Build load timed out before confirmation. No automatic respec was started.</content>
+	<content contentuid="hc8db98f9g9854g5859gaa9eg334bd227c8a1" version="1">Deleting preset…</content>
+	<content contentuid="hc9fa13cegcd0bg5889g8808g3f4acf9a5cdb" version="1">When enabled, Dangerous NPCs gain a bonus to their Attack Rolls equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hcb74a6bag5329g5f77g8d48g8a2f3e30d7e0" version="1">Preset Name</content>
+	<content contentuid="hcb8d9d37g86a7g5ea5gb74fg0c35d1f1f607" version="1">Settings - Action Points</content>
+	<content contentuid="hcbef7b00g1f48g5e49g9b92g4ba03d3ad555" version="1">Class/Subclass Changed - Switching to Full Respec</content>
+	<content contentuid="hcbf0959bgd1f8g5294gac4cg5d534cb8e3bf" version="1">Fatal NPCs gain a +1 bonus to their Damage Rolls per point.</content>
+	<content contentuid="hccb81cb8g2207g588egbf6eg521ac815bcd6" version="1">Feats, Ability Scores, Spells &amp; Skills (Experimental)</content>
+	<content contentuid="hcd02ae3ag5377g55a6gb692g546c114bb04b" version="1">Dangerous NPCs gain a +1 bonus to their Spell Save DC per point.</content>
+	<content contentuid="hcea357c1g73fbg56e8gacacg2ef2e04e42b7" version="1">Previous</content>
+	<content contentuid="hd0f50950gb2c4g5fc4g96bag54671b96aa5a" version="1">Passive backend unavailable: </content>
+	<content contentuid="hd28069b5g7c07g5902g95begd7b986c58c28" version="1">Fatal Encounters - Reaction Points</content>
+	<content contentuid="hd2c82a09gbc2dg5bf5g83e9g64dc9a8fecf2" version="1">Select Build</content>
+	<content contentuid="hd40e788egc0e5g5084g8b65gf216cc99659b" version="1">Settings - Use Proficiency Bonus for Spell Save DC</content>
+	<content contentuid="hd41c138aga2b8g50afg906cg02f355d205bd" version="1">Fatal NPCs gain a +1 bonus to their Damage Reduction per point.</content>
+	<content contentuid="hd50b64e9gb58cg5f05g92ebg618c30bfa6f1" version="1">Dangerous NPCs gain an additional Action per point.</content>
+	<content contentuid="hd5257784ga45dg577fg8a3cg2bcbb7910060" version="1">Back</content>
+	<content contentuid="hd5e81a2fgb3f0g5aa4g85bag9f7e2630f0d8" version="1">No presets saved yet.</content>
+	<content contentuid="hd703ae8dg7b06g5d08g9939geceea03024a7" version="1">Fatal Encounters - Difficulty</content>
+	<content contentuid="hd72d6da3g7f75g5ea9gb205g81f072f19160" version="1">Dangerous Encounters - Use Proficiency Bonus for Spell Save DC</content>
+	<content contentuid="hd732f7beg8a1cg53bfg9523g8b5262b68d17" version="1">Select a difficulty preset.</content>
+	<content contentuid="hd75e3959g0c09g524ag9306g830bbfe19163" version="1">Dangerous Encounters - Use Proficiency Bonus for Damage</content>
+	<content contentuid="hd7771968g00bfg5bf0gbd56gfef27d5e2448" version="1">Fatal NPCs gain a +1 bonus to their Armour Class per point.</content>
+	<content contentuid="hd7ad10c5g511dg590ega920gd7cc5e95964b" version="1">BG3's original Respec screen is unavailable. Use the game's Cancel/Back control.</content>
+	<content contentuid="hd7c9a207g2712g520dg853cg2c158b10b915" version="1">Dexterity Save</content>
+	<content contentuid="hd8ce968fg3582g54c3gb2d2gde08b22d19b9" version="1">Ascendant</content>
+	<content contentuid="hd9172c62g7e6bg5276g975bge4143967d36a" version="1">Cannot contact starting equipment service: </content>
+	<content contentuid="hda426435g4a59g53a1g8adeg6c15f1952027" version="1">Choices at this level</content>
+	<content contentuid="hdbaee973g80e1g5712g99c6g8ffbbba6e77d" version="1">Radiant</content>
+	<content contentuid="hdbbc8028gf7c6g59e8ga11bgf5372bf29a2d" version="1">Multiplies player Hit Points by a set value.</content>
+	<content contentuid="hdbfc3a68g44fbg5792gaeefg62861e35e018" version="1">Saving build before native level-one respec...</content>
+	<content contentuid="hdcb76cf8gb8dcg5deegb1f5ga330e9029288" version="1">Cancel</content>
+	<content contentuid="hdcfd11d5g89bag51b0g8098ge27488fbdc72" version="1">Action Resource</content>
+	<content contentuid="hdd1a68f7gc920g5164gb96dg3036c81c3c56" version="1">Dangerous Encounters - Use Proficiency Bonus for Armour Class</content>
+	<content contentuid="hdd259031gcc49g57ffg9b3cg858170522a2a" version="1">Dangerous NPCs gain a +1 bonus to their Armour Class per point.</content>
+	<content contentuid="hddff1225g7485g571dga092ge1e508593f05" version="1">Fatal Encounters - Use Proficiency Bonus for Damage Reduction</content>
+	<content contentuid="hde39b5a8ga526g5c4ega744g91f812883ce3" version="1">The native Selective Respec screen could not be opened. Exit respec and retry; see HB_NativeLevelScreen_Diagnostics.txt.</content>
+	<content contentuid="hde5737f8g6a04g5494g8ce9g1c5560c77a46" version="1">Normal NPCs gain a +1 bonus to their Spell Save DC per point.</content>
+	<content contentuid="hdeeea187g78b1g5b5dga266g09f78850d58a" version="1">Selective Respec edits are validated before your build is restored.</content>
+	<content contentuid="he037fff0gc1fag5876gb55fgf9c0c6ed7c8f" version="1">Review Changes</content>
+	<content contentuid="he1771212g832ag5fe0gad1egbc438b550dd8" version="1">Fatal Encounters - Use Proficiency Bonus for Attack Rolls</content>
+	<content contentuid="he28197e6gcc2eg5801g8e5bgef49d6e51580" version="1">Dangerous NPCs gain a +1 bonus to their Saving Throws per point.</content>
+	<content contentuid="he337b044g4c81g5270gad9fg2b1d6aae2a5b" version="1">Delete "[1]"?</content>
+	<content contentuid="he3b8cf85gbf17g5678gb607g1a1942481b05" version="1">Fatal NPCs gain a +1 bonus to their Attack Rolls per point.</content>
+	<content contentuid="he40c9cbbg685bg5cbdg961cg00e4a202edc5" version="1">Psychic</content>
+	<content contentuid="he49b0b39ga563g57beg97e2gcfeb4796d01e" version="1">Transmutation</content>
+	<content contentuid="he6b7dfafg3f34g5419ga78eg89988c7fe38e" version="1">Acid</content>
+	<content contentuid="he7ce229egef85g5a1cgba96g5663bfbffc85" version="1">Partial Respec</content>
+	<content contentuid="he7fa98d6g3346g566egb972g6d3a3b42abe9" version="1">Validating level choices and restoring the build.</content>
+	<content contentuid="he820a608g5ebcg53c9gb709ged23edb0012b" version="1">Dangerous Encounters - Spell Save DC</content>
+	<content contentuid="he8447b2eg33d1g5511gbbdeg4b860eb74561" version="1">All Schools</content>
+	<content contentuid="he8bd3a3ag535eg5fd9g9161g979f9a5b1457" version="1">Open Historical Editor</content>
+	<content contentuid="he9030d9ega1ddg52c4gae66g2726bfe72a3c" version="1">Adjust the base value of your selected Ability Score. By decreasing the value of an Ability, you gain points which may then be spent to increase another.
+
+This feature is intended for either challenge or role play purposes, and can drastically impact HomeBrew's intended balance.</content>
+	<content contentuid="he9dffc54gb3b7g5317gb8adgf65f1fd0dbcd" version="1">No saved appearance settings could be verified. Available changes were kept.</content>
+	<content contentuid="hea25c998g63f0g5ea5g8da7gea93a13356e4" version="1">Non-Damaging</content>
+	<content contentuid="hea2fdd68g001ag53dag9769g5401693ffd8a" version="1">Custom Difficulty Settings</content>
+	<content contentuid="heb36c822ga9efg58d1g818fg526567e06bbc" version="1">Players gain an additional Bonus Action per point.</content>
+	<content contentuid="hebd967a8ge0a1g5349g9fa6g2bf543bbecb9" version="1">No Roll</content>
+	<content contentuid="hebdb8e2bgc46fg55abg992fg80dd23df06ba" version="1">Asking BG3 to complete this level automatically…</content>
+	<content contentuid="hed7fa191g4a34g5f02g97d6geba575fb7108" version="1">Infernal</content>
+	<content contentuid="hf08abc1bgead2g5e2fgb8efg41c757b46f86" version="1">Assign</content>
+	<content contentuid="hf0c00538g7abag51a1ga1cag0655ed59df32" version="1">Fatal NPCs gain an additional Reaction per point.</content>
+	<content contentuid="hf1204d8cg64a4g5580g80edg869a1cfc7bc4" version="1">Fatal Encounters - Use Proficiency Bonus for Damage</content>
+	<content contentuid="hf1f2e72dgffb1g55ddg8ab9g38bbd111eb4a" version="1">NPC Resources</content>
+	<content contentuid="hf2b1aa3ag6f83g579eg82cbgd76a6b1ddfcd" version="1">Confirm Delete</content>
+	<content contentuid="hf32c6283gf05ag5f33g92b3gc211f9e2d7dc" version="1">Stage Swap</content>
+	<content contentuid="hf3fccea1g75e9g58fcg93a5gf870e095d05b" version="1">Settings - Reaction Points</content>
+	<content contentuid="hf4490558g4f87g5d33gaeaeg8e12a17809e2" version="1">Equipment selection is not available until your creation character is ready.</content>
+	<content contentuid="hf4b3bf4cgdb74g5788g8709g6c25f575733a" version="1">Players gain an additional Reaction per point.</content>
+	<content contentuid="hf4e1d0b8g77deg5a5egb71ag4a5f1c236a34" version="1">Normal Encounters - Difficulty</content>
+	<content contentuid="hf5ba6d77g9508g53d2g986dgd80234ebbc52" version="1">When enabled, Normal NPCs gain a bonus to their Spell Save DC equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hf5fccda1g7509g592agb826ga8e783f68543" version="1">Builds</content>
+	<content contentuid="hf6c7246bg583fg5bdfgb336ge4e6958b6306" version="1">Build Name</content>
+	<content contentuid="hf818e63agc752g5485g8693g1bbd77b6e16b" version="1">Thunder</content>
+	<content contentuid="hf81e4566g881cg5a06gb800g1ce41a60f1d8" version="1">Custom Settings</content>
+	<content contentuid="hf8f22dd6g8318g5f74g8bc4g306d9b504dad" version="1">Class Progression</content>
+	<content contentuid="hf9e013cbgf7d8g5215g8585g30d79bb47ac7" version="1">Player Resources</content>
+	<content contentuid="hfa1dbcdbgfd24g5e32g9d66g7678fea33dbe" version="1">Historical selections are staged here; apply them together in Edit Build.</content>
+	<content contentuid="hfa92a933g8331g54bfg97e8g24dc574f56cc" version="1">Settings - Attack Rolls</content>
+	<content contentuid="hfbdcbf59g406cg54e8gbcd2g27c802eaaa6f" version="1">When enabled, Fatal NPCs gain a bonus to their Armour Class equal to their own Proficiency Bonus.
+This overrides the fixed-value slider below.</content>
+	<content contentuid="hfc82670dg278bg50b1g8b3bg2aac50ce55e5" version="1">Difficulty is locked while Honour Mode is enabled.</content>
+	<content contentuid="hfcb6e371g1645g5131gae46g2fe0c8062ef1" version="1">Continue</content>
+	<content contentuid="hfcda84cfged94g585dg9d38g4c6acc740172" version="1">The native Selective Respec screen is unavailable. Exit respec and retry; see HB_NativeLevelScreen_Diagnostics.txt.</content>
+	<content contentuid="hfe4a2d80gb6f1g50f9gb309gaa792a211d71" version="1">Conjuration</content>
+	<content contentuid="hfe87b072g537eg5ce5g92f9gc59d101b816a" version="1">Normal Encounters - Use Proficiency Bonus for Spell Save DC</content>
+	<content contentuid="hff924bf8g5402g59edg8526gebcc82eaf3cf" version="1">Enchantment</content>
+	<content contentuid="hffc9765cg0ce4g5255ga9a5g457f8f33eb5f" version="1">Evocation</content>
+
+	<content contentuid="h03030524g1e12g5a6fga9d0g97126b462e2b" version="1">Elements</content>
+	<content contentuid="h0373663bg2e9cg50a3gb09dg1453cf15318a" version="1">Preview BG3 Feat Menu</content>
+	<content contentuid="h07ff30e6g73ccg5347g93a5g91f0cd1631f7" version="1">Use Tested Checkbox Menu</content>
+	<content contentuid="h09f40e0ag716dg5d19g89beg7e2e2df8c0a4" version="1">Choose a Cantrip</content>
+	<content contentuid="h1301ef07g52bbg5a11gad81g731eef7966b2" version="1">Recorded spell choice · native selector · server checks rank and provenance</content>
+	<content contentuid="h23f6e658g5422g5538gbb2cge46bce964778" version="1">Current spellbook · acquisition level unknown · view only</content>
+	<content contentuid="h2b8f187dgef1fg5d0agbbedg2ded2846f075" version="1">Genuine feat preview · eligibility unverified · view only</content>
+	<content contentuid="h2dde1c38g7f42g5d6bg84f3g4cba1d838ae6" version="1">Select a checked choice, then its replacement.</content>
+	<content contentuid="h3b8a4f9dg929cg5dacg93bdga2784baa4a14" version="1">Level: [1]/[2]</content>
+	<content contentuid="h3bb0a785g0ddeg5bdfgb4c9gc235cf5ee283" version="1">Choose four distinct feat skills. Click any checked skill to uncheck it; click it again to restore it, or choose new skills to fill the empty slots.</content>
+	<content contentuid="h3d805ff4g297dg5b06gb630g31e02c20d7df" version="1">Spell edits are staged for server validation; unknown choices may be rejected.</content>
+	<content contentuid="h46e61dabgace6g55c4gb4c7gbb2da4cbf989" version="1">Cantrips</content>
+	<content contentuid="h476c792egb379g5f68g8a90g4db3286151bf" version="1">No selectable choices were recorded at this level.</content>
+	<content contentuid="h48382061gd374g5d09g8d32g0f90e9cd9a5e" version="1">Recorded class at this level: [1]</content>
+	<content contentuid="h5e31e61cgf01eg5a48g92d9g4999536f604b" version="1">Edit both Accord cantrips in one native selector. Remove selected cantrips, then fill both slots.</content>
+	<content contentuid="h62e768abg3bd5g5ce7gad99g13ec2103e4be" version="1">[1] ([2]/[3])</content>
+	<content contentuid="h6c286073gd16eg59a0gbc38gd350b8943656" version="1">Current Spellbook (Level Unknown)</content>
+	<content contentuid="h70087999gb97cg5e64g9bffg9fba83473255" version="1">Spell School: [1]</content>
+	<content contentuid="h70c214deg8bbbg50f4g9190gdd9268ebd490" version="1">Feat edits are staged for server validation; some choices may be rejected.</content>
+	<content contentuid="h769cb4a7gd1a2g5072gbdfeg1338202b5d57" version="1">Extra Resource </content>
+	<content contentuid="h7949f061g0aa1g5fddg8df4g1da1f14ff77c" version="1">Spell choices not detected; showing all Spells.</content>
+	<content contentuid="h8465499bg1b80g55d1gb158g3baeb84c215b" version="1">Observed Spells (View Only)</content>
+	<content contentuid="h8743c36dg889bg58bfgaeb9gbf5f344e3879" version="1">Maneuvers are powerful attacks that utilize your Superiority Dice.</content>
+	<content contentuid="h8920c409gb52bg5303gbae7g330129d95198" version="1"> · Current build: [1]</content>
+	<content contentuid="h8edb13e8g3a8cg51aegac4dg200873a9357c" version="1">Current spellbook spells. Their acquisition level and original source cannot be determined from this list. View only; not historical choices.</content>
+	<content contentuid="h936e099bg26efg58fag9fccg8c84974c5d53" version="1">Some damage types could not be identified.</content>
+	<content contentuid="ha012bd50g7617g58d2gb019g2a2b12a496d3" version="1">Level-up history unavailable · no historical edits can be safely staged</content>
+	<content contentuid="ha7db4a20g2303g51c3g875bgb5adeeb1206f" version="1">Choose the spells granted by the selected feat.</content>
+	<content contentuid="haab4a258g6af0g5a1fgbd7egcb9d42599c13" version="1">Historical spell selection is read-only until its recorded source can be verified.</content>
+	<content contentuid="had358ebdg9447g56d6ga911g3e8bb1c939ae" version="1">Select two different elements for the new Elemental Adept feat.</content>
+	<content contentuid="haeafdf28g76b7g5be8gb2b6g775257cdf962" version="1">Level-up history unavailable</content>
+	<content contentuid="hb377e806ged67g5a9fgb3f5g9baf08d29a40" version="1">Recorded choices are view-only at this level.</content>
+	<content contentuid="hbbf92919g1ad2g56dcg86fag2e2889c0b0e8" version="1">Progression Spells (Read Only)</content>
+	<content contentuid="hbc759842g9b4ag5858ga3c3g282e06936ce5" version="1">No matching Spells.</content>
+	<content contentuid="hc4679f28g7a04g56f0g95f1g2dce08d91a3e" version="1">Damage Type: [1]</content>
+	<content contentuid="hc679d616g64a9g576dgb501g5bd00a19d1f6" version="1">[1] pending edits · Review before applying</content>
+	<content contentuid="hce247a16ga19fg51d3g9f80g658bcc570284" version="1">These IDs occur in progression records at this level. They may be automatic class or subclass grants, not player choices. View only.</content>
+	<content contentuid="hd502a2e6gdff4g5ad2ga324g73a6ea8e9fe1" version="1">Select the new Multifaceted archetype, trait and four skills.</content>
+	<content contentuid="hdb8ba6fdg3763g5f91g9c3eg6ab8dfd7f1c9" version="1">Some spell schools could not be identified.</content>
+	<content contentuid="hdba655b4g14ecg5662ga343gc5ab7a6b789b" version="1">Some spell action costs could not be identified.</content>
+	<content contentuid="hdbe95b55g78a1g5b3dg96ceg96860a0ab8bd" version="1">Some spell rolls could not be identified.</content>
+	<content contentuid="hdd27c418gfdebg5f60g8301g43b6f137c537" version="1">Choose two different cantrips for the new Accord feat. Checked cantrips can be removed.</content>
+	<content contentuid="hddee7297g390fg5272g9703ge149ad1e6129" version="1">Choices Pending at Later Level</content>
+	<content contentuid="he95ff291g7eb3g544ag8c13g3692ecf5ce13" version="1">Feat Skills: Multifaceted</content>
+	<content contentuid="hea2f1e1ag7e9bg5debga922g90d05176c7bb" version="1">Progression spells · observed game records · view only (not proven selections)</content>
+	<content contentuid="heb3dc3e4gf47fg5367ga45dgb1935e5ab10a" version="1">Select two different passives for the new feat.</content>
+	<content contentuid="hee730eb1g4d38g5a35g8b9fg497007e09bfc" version="1">Select Delete again to hide [1]. The JSON file can also be deleted manually.</content>
+	<content contentuid="hf6c16394gaddag5c94g922cg08445037b8d4" version="1">Choose a Spell</content>
+	<content contentuid="hfc4ba0abg8053g5b31g94fbg86717348541c" version="1">Choose all secondary passives required by the new feat.</content>
+	<content contentuid="hfe9197e3g8bd0g5eebgb4f6g92c13554e72a" version="1">Choose a replacement to stage a historical edit.</content>
+	<content contentuid="hdad1e54fg07afg5844g84bagf15c7fc94ef9" version="1">No build assigned</content>
+	<content contentuid="hc7440f88gbff0g5372g8d44gaa9cd26640bf" version="1">Selected Build: [1]</content>
+
+	<content contentuid="b7635556ed8a4fb9a3b488e485c7152c00001" version="1">Honour Mode</content>
+	<content contentuid="b7635556ed8a4fb9a3b488e485c7152c00002" version="1">Spell School: All Schools</content>
+	<content contentuid="b7635556ed8a4fb9a3b488e485c7152c00003" version="1">Damage Type: All Damage Types</content>
+	<content contentuid="b7635556ed8a4fb9a3b488e485c7152c00004" version="1">Your party has been defeated…</content>
+	<content contentuid="b7635556ed8a4fb9a3b488e485c7152c00005" version="1">Partial Respec Complete</content>
+	<content contentuid="b7635556ed8a4fb9a3b488e485c7152c00006" version="1">Back</content>
+	<content contentuid="b7635556ed8a4fb9a3b488e485c7152c00007" version="1">Continue</content>
+
+	<content contentuid="f6c593109b374f5794571916131d1ba900300" version="1">Experience Requirements</content>
+	<content contentuid="hf4a35e55g70dag4ff9g96cbg4561c4c95f09" version="1">Regional Level Caps</content>
+	<content contentuid="h436aeeb2g69c5g43dcg914cg2344fb470001" version="1">Save Settings</content>
+	<content contentuid="h436aeeb2g69c5g43dcg914cg2344fb470002" version="1">Load Settings</content>
+	<content contentuid="h436aeeb2g69c5g43dcg914cg2344fb470003" version="1">No saved difficulty presets.</content>
 
 </contentList>

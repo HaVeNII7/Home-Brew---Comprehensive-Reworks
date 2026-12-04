@@ -200,9 +200,9 @@
 	<content contentuid="h21e0c285g77d7g4573g8b55gfb72243328a1" version="1">Affected creature is protected by a vengeful aura. &lt;br&gt;&lt;br&gt;Aggressors recieve three stacks of &lt;LSTag Type="Status" Tooltip="MAG_RADIANT_RADIATING_ORB"&gt;Radiating Orb&lt;/LSTag&gt; when they damage the creature with a melee attack.</content>
 
 	<content contentuid="h15927ab8ga1f6g48dcga9abgfae62d3dff49" version="1">Sacred Weapon</content>
-	<content contentuid="ha966a6f3g23bdg4601ga9a9g19aef4128526" version="2">Illuminate your weapon with a holy radiance. It will receive a bonus to &lt;LSTag Tooltip="AbilityModifier"&gt;Attack Rolls&lt;/LSTag&gt; equal to the wielders &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt; and emit a bright light across [1].</content>
+	<content contentuid="ha966a6f3g23bdg4601ga9a9g19aef4128526" version="2">Illuminate your weapons with a holy radiance. Both your main-hand and off-hand weapons will receive a bonus to &lt;LSTag Tooltip="AbilityModifier"&gt;Attack Rolls&lt;/LSTag&gt; and their base damage equal to the wielders &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt;, and emit a bright light across [1].</content>
 	<content contentuid="h4ac2da0fgc744g47c7gabb3gdaca2aed57cf" version="1">Sacred Weapon</content>
-	<content contentuid="h35572396g0398g4fa5g9a19ga44db89fe53f" version="1">Affected weapon adds its wielders &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt; to &lt;LSTag Tooltip="AbilityModifier"&gt;Attack Rolls&lt;/LSTag&gt;. It has become magical and emits radiant light across [1].</content>
+	<content contentuid="h35572396g0398g4fa5g9a19ga44db89fe53f" version="1">Affected weapons base damage has increased by the wielder's &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt;, and it is added to &lt;LSTag Tooltip="AbilityModifier"&gt;Attack Rolls&lt;/LSTag&gt; made with this weapon as well. It emits radiant light across [1].</content>
 
 	<content contentuid="h298b9a29g5657g4aa9gaad6gasd2f1s2df15" version="1">Sacred Oath</content>
 	<content contentuid="hb2400634gf3e4g46f1gb93dgsd4f6s4df484" version="3">You may target three separate creatures when casting &lt;LSTag Type="Spell" Tooltip="Target_HolyRebuke"&gt;Holy Rebuke&lt;/LSTag&gt;. Additionally, dealing damage with your &lt;LSTag Type="Spell" Tooltip="Shout_SacredWeapon"&gt;Sacred Weapon&lt;/LSTag&gt; restores your &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;. The value restored is equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt;.</content>
@@ -214,14 +214,14 @@
 	<content contentuid="hb2400634gf3e4g46f1gb93dg1asdf4dasdf5" version="3">When taking damage while &lt;LSTag Type="Spell" Tooltip="Target_HolyRebuke"&gt;Holy Rebuke&lt;/LSTag&gt; is active, your aggressor takes [1]. In addition, your &lt;LSTag Type="Spell" Tooltip="Shout_SacredWeapon"&gt;Sacred Weapon&lt;/LSTag&gt; now inflicts one stack of &lt;LSTag Type="Status" Tooltip="MAG_RADIANT_RADIATING_ORB"&gt;Radiating Orb&lt;/LSTag&gt; when you deal damage.</content>
 
 	<content contentuid="ha12ebad1gfaf7g4b82g827fg125b781e62a7" version="2">Aura of Courage</content>
-	<content contentuid="h6dc7d859g0635g4fc0gabbfg80e4218d0c89" version="4">During combat, you emit an aura granting &lt;LSTag Type="Status" Tooltip="HEROISM"&gt;Heroism&lt;/LSTag&gt; to yourself and allies, as well &lt;LSTag Tooltip="Immune"&gt;Immunity&lt;/LSTag&gt; to all fear based status effects.</content>
+	<content contentuid="h6dc7d859g0635g4fc0gabbfg80e4218d0c89" version="4">During combat, you emit an aura granting &lt;LSTag Type="Status" Tooltip="HEROISM_6"&gt;Heroism&lt;/LSTag&gt; to yourself and allies, as well &lt;LSTag Tooltip="Immune"&gt;Immunity&lt;/LSTag&gt; to all fear based status effects.</content>
 	<content contentuid="h619c3982ga449g4c32gbd32g7259e2bdac53" version="2">Aura of Courage</content>
 	<content contentuid="h2d139c7bgeb89g44cbgaed4g688c42570f41" version="5">Affected creature is emitting an aura across [1] which grants both this creature and allies &lt;LSTag Type="Status" Tooltip="HEROISM"&gt;Heroism&lt;/LSTag&gt;, as well as &lt;LSTag Tooltip="Immune"&gt;Immunity&lt;/LSTag&gt; to all fear based status effects.</content>
 	<content contentuid="hac89c8ceg3aaag4f93ga5bfg52a93dc45905" version="2">Aura of Courage</content>
 	<content contentuid="h883a2333g00cag41c3gbc95g563f6c765164" version="4">Has &lt;LSTag Type="Status" Tooltip="HEROISM"&gt;Heroism&lt;/LSTag&gt; as well as &lt;LSTag Tooltip="Immune"&gt;Immunity&lt;/LSTag&gt; to all fear based status effects while within [1] of the Paladin responsible for this status.</content>
 
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad22d3d1f1d5" version="1">Pure Radiance</content>
-	<content contentuid="hb2400634gf3e4g46f1gb93dg136s6d5f4d54" version="3">When making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against a creature afflicted with stacks of &lt;LSTag Type="Status" Tooltip="MAG_RADIANT_RADIATING_ORB"&gt;Radiating Orb&lt;/LSTag&gt;, you roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deal an additional [1] if they are a non-allied target. This bonus does not apply to damage dealt with your off-hand weapon.</content>
+	<content contentuid="hb2400634gf3e4g46f1gb93dg136s6d5f4d54" version="3">When making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against a creature afflicted with stacks of &lt;LSTag Type="Status" Tooltip="MAG_RADIANT_RADIATING_ORB"&gt;Radiating Orb&lt;/LSTag&gt;, you roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; and deal an additional [1] if they are a non-allied target.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">OATHBOUND CRUSADER</content>
 
@@ -256,11 +256,11 @@
 	<content contentuid="h32aa4439g4e6eg4398gb2f1g160c7ceab346" version="6">Has &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to damage from spells while within [1] of the Paladin responsible for this status.</content>
 
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad3a822d3f45" version="1">I Am Vengeance</content>
-	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4ss6d85" version="3">Once per combat encounter, erupt in radiant fury. Your weapon attacks deal an additional [1] for three turns and all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; you make are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;In addition, upon casting, &lt;LSTag Type="Status" Tooltip="Tooltip_Condemned"&gt;Condemned&lt;/LSTag&gt; may be triggered again.</content>
+	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4ss6d85" version="3">Once per combat encounter, erupt in radiant fury. Your weapon attacks deal an additional [1] for one turn.</content>
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad3a8af00001" version="1">Visage of Vengeance</content>
-	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4a0000a" version="3">Erupt in radiant fury. Your main-hand weapon attacks deal an additional [1] and all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; are made with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Upon casting, &lt;LSTag Type="Status" Tooltip="Tooltip_Condemned"&gt;Condemned&lt;/LSTag&gt; may be triggered again.</content>
+	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4a0000a" version="3">Erupt in radiant fury. Your weapon attacks deal an additional [1].</content>
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad3a8af000z1" version="1">Visage of Vengeance</content>
-	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4a000za" version="3">Affected creature has erupted in radiant fury. Their main-hand weapon attacks deal an additional [1] and they make all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
+	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4a000za" version="3">Affected creature has erupted in radiant fury. Their weapon attacks deal an additional [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">OATHBREAKER</content>
 
@@ -278,11 +278,11 @@
 	<content contentuid="h058b7513g6ddcg4f92gafc7gd608373e8c13" version="1">Affected creature suffers from an imposing sense of dread. &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; made against them roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Upon dying, the affected creature's dread will then manifest as a shadow, allied to whomever applied this condition. Shadows are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.</content>
 
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad3a8afasdfs" version="1">Vicious Condemnation</content>
-	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4d2398u" version="3">Upon killing a target, you inflict upon them a terrible curse, shattering their mind into fragments which become trapped within your equipped weapons and cause you to deal an additional [1]. While their mind remains trapped in your weapon, dealing damage with it may &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; other creatures.</content>
+	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4d2398u" version="3">Upon killing a target, you inflict upon them a terrible curse, shattering their mind into fragments which become trapped within both your main-hand and off-hand weapons, increasing their base damage by [1]. While their mind remains trapped in your weapon, dealing damage with it may &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; other creatures.</content>
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad3a82422545" version="1">Vicious Condemnation</content>
-	<content contentuid="hb2400634gf3e4g46f1gb93dg1330asd66987" version="3">Affected creature deals an additional [1] with their main-hand weapon and may &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; other creatures upon dealing damage.</content>
+	<content contentuid="hb2400634gf3e4g46f1gb93dg1330asd66987" version="3">Affected creature deals an additional [1] with their weapon and may &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; other creatures upon dealing damage.</content>
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad3a82415d56" version="1">Vicious Condemnation</content>
-	<content contentuid="hb2400634gf3e4g46f1gb93dg1330asdf8584" version="3">Affected weapon deals an additional [1] and may &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; other creatures upon dealing damage.</content>
+	<content contentuid="hb2400634gf3e4g46f1gb93dg1330asdf8584" version="3">Affected weapons base damage has increased by [1], and it may &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frighten&lt;/LSTag&gt; other creatures upon dealing damage.</content>
 
 	<content contentuid="hb27de5a4g2331g490cgbbd5g86200d79a878" version="1">Turn the Living</content>
 	<content contentuid="h3961da1bg0e72g49a3gb0c0g2e5d38aasdf5" version="3">Afflict all enemies within [1] of you with &lt;LSTag Type="Status" Tooltip="SPITEFUL_SUFFERING_1"&gt;Spiteful Suffering&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Additionally, all corpses within [1] of you will immediately be raised as Shadow servants until the end of your current combat encounter.</content>
@@ -297,7 +297,7 @@
 	<content contentuid="h8aa4cdf9ga9e7g46d5gb7a1gb32901defe3c" version="2">Aura of Hate</content>
 	<content contentuid="h1b60bee0geb62g4184ga679g1e7f6de42926" version="3">Affected creature is emitting an aura across [1] which grants this creature, &lt;LSTag Type="Status" Tooltip="UNHOLY_SUBJUGATION"&gt;Subjugated&lt;/LSTag&gt; creatures, and allied Undead an additional [2] to all damage dealt to non-allied targets.</content>
 	<content contentuid="hfa4ad8dfge9efg4f7fg8bc2g664c49a83964" version="2">Aura of Hate</content>
-	<content contentuid="hb90cac90gf224g4f5dg85aeg85fb08a983d9" version="3">Deals an additional [2] to non-allied targets while within [1] of the Paladin responsible for this status.</content>
+	<content contentuid="hb90cac90gf224g4f5dg85aeg85fb08a983d9" version="3">Affected creature deals an additional [2] to non-allied targets while within [1] of the Paladin responsible for this status.</content>
 
 	<content contentuid="h298b9a29g5657g4aa9gaad6gad3a8af1a141" version="1">Oathbreaker Supreme</content>
 	<content contentuid="hb2400634gf3e4g46f1gb93dg1330e4asd141" version="3">Afflicting a creature with &lt;LSTag Type="Status" Tooltip="SPITEFUL_SUFFERING_1"&gt;Spiteful Suffering&lt;/LSTag&gt; now &lt;LSTag Type="Status" Tooltip="FEARED"&gt;Terrifies&lt;/LSTag&gt; them for one turn.</content>
@@ -401,7 +401,7 @@
 	<content contentuid="fe6f4159abae42539029e284001d12de0000i" version="3">At the start of each turn, you have a 33% chance to restore a &lt;LSTag Type="ActionResource" Tooltip="WarPriestActionPoint"&gt;Crusader's Smite&lt;/LSTag&gt; charge.</content>
 
 	<content contentuid="fe6f4159abae42539029e284001d12de00001" version="3">Divine Health</content>
-	<content contentuid="fe6f4159abae42539029e284001d12de0000a" version="3">Gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Poison and Necrotic damage. Once per turn, landing a killing blow on an enemy will restore +1d6 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
+	<content contentuid="fe6f4159abae42539029e284001d12de0000a" version="3">Gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Poison and Necrotic damage. Once per turn, landing a killing blow on an enemy will restore 1d12 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
 
 	<content contentuid="fe6f4159abae42539029e284001d12de00002" version="3">Divine Resurgence</content>
 	<content contentuid="fe6f4159abae42539029e284001d12de0000b" version="3">While in combat, restore one &lt;LSTag Type="ActionResource" Tooltip="WarPriestActionPoint"&gt;Crusader's Smite&lt;/LSTag&gt; charge every three turns.</content>
@@ -409,7 +409,7 @@
 	<content contentuid="fe6f4159abae42539029e284001d12de000zb" version="3">Affected creature will recover one &lt;LSTag Type="ActionResource" Tooltip="WarPriestActionPoint"&gt;Crusader's Smite&lt;/LSTag&gt; charge when this status expires.</content>
 
 	<content contentuid="fe6f4159abae42539029e284001d12de00003" version="3">Divine Sense</content>
-	<content contentuid="fe6f4159abae42539029e284001d12de0000c" version="3">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; against Aberrations, Fey, Fiends and Undead.</content>
+	<content contentuid="fe6f4159abae42539029e284001d12de0000c" version="3">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage rolls against Aberrations, Fey, Fiends and Undead.</content>
 
 	<content contentuid="fe6f4159abae42539029e284001d12de00004" version="3">Divine Shielding</content>
 	<content contentuid="fe6f4159abae42539029e284001d12de0000d" version="3">Upon taking damage, become &lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to that type of damage for three turns.</content>
@@ -447,10 +447,10 @@
 	<content contentuid="fe6f4159abae42539029e284001d12deafiow" version="3">Affected creature will recover one &lt;LSTag Type="ActionResource" Tooltip="ChannelOath"&gt;Channel Oath&lt;/LSTag&gt; charge when this status expires.</content>
 
 	<content contentuid="fe6f4159abae42539029e284001d12de00010" version="3">Principle of Belief</content>
-	<content contentuid="fe6f4159abae42539029e284001d12de0000j" version="3">When dealing damage to non-allied Aberrations, Fey, Fiends, or Undead, you deal an additional +12 damage. This bonus does not apply to damage dealt with your off-hand weapon.</content>
+	<content contentuid="fe6f4159abae42539029e284001d12de0000j" version="3">When dealing damage to non-allied Aberrations, Fey, Fiends, or Undead, you deal an additional +12 damage.</content>
 
 	<content contentuid="h3e63e6aag19b0g400agb559g2e125483261f" version="3">Repel the Damned</content>
-	<content contentuid="h90dc6c92g4bdag440cg8119g6a95df4567cf" version="3">All enemies within [1] of you take damage at the start of their turns equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt;. The type of damage dealt changes depending on your choice of subclass.</content>
+	<content contentuid="h90dc6c92g4bdag440cg8119g6a95df4567cf" version="3">All enemies within [1] of you take damage at the start of their turns equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;. The type of damage dealt changes depending on your choice of subclass.</content>
 
 	<content contentuid="h3e63e6aag19b0g400agb559g2e125489a321" version="3">Resplendent Reverb</content>
 	<content contentuid="h90dc6c92g4bdag440cg8119g6a95df4adf44" version="3">Healing another creature with a Spell immediately causes an additional heal for yourself equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
@@ -462,9 +462,9 @@
 	<content contentuid="fe6f4159abae42539029e284001d12de0000s" version="3">Once per turn, upon killing an enemy with a Smite, automatically gain &lt;LSTag Type="Status" Tooltip="HEROISM"&gt;Heroism&lt;/LSTag&gt; for three turns.</content>
 
 	<content contentuid="9b7b811b9c3043e189f945540bf5116e2a623" version="3">Stalwart Resolve</content>
-	<content contentuid="9b7b811b9c3043e189f945540bf5116easdf9" version="3">All elemental damage taken is reduced by an amount equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt;.</content>
+	<content contentuid="9b7b811b9c3043e189f945540bf5116easdf9" version="3">All elemental damage taken is reduced by an amount equal to your level.</content>
 
 	<content contentuid="fe6f4159abae42539029e284001d12de00020" version="3">Visage of Sanctity</content>
-	<content contentuid="fe6f4159abae42539029e284001d12de0000t" version="3">Gain a bonus to &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt;.</content>
+	<content contentuid="fe6f4159abae42539029e284001d12de0000t" version="3">Gain a bonus to &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Charisma Modifier&lt;/LSTag&gt;.</content>
 
 </contentList>

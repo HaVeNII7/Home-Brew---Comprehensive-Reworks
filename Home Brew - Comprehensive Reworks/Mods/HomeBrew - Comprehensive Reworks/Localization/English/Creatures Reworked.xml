@@ -60,7 +60,7 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">DWARF</content>
 
 	<content contentuid="h184ab785gdae3g4b7ega249ge4329170adkd" version="5">Heritage of the Arsenal</content>
-	<content contentuid="h63415200gb6c7g41c2g9d2dg8a0341es0d93" version="1">Gain a +2 bonus to all damage dealt with weapons.</content>
+	<content contentuid="h63415200gb6c7g41c2g9d2dg8a0341es0d93" version="1">Gain a +2 bonus to damage dealt with your weapons.</content>
 
 	<content contentuid="h184ab785gdae3g4b7ega249ge432917akdud" version="5">Heritage of the Armoury</content>
 	<content contentuid="h63415200gb6c7g41c2g9d2dg8a0341e10d9d" version="1">Reduce all damage taken by 2.</content>
@@ -486,7 +486,7 @@
 	<content contentuid="h3344d3e6gb749g4bd5ga9e9g75f0desd5f21" version="5">Displacement</content>
 	<content contentuid="h38d3f000g4a2eg4682g9wsefe845de868545" version="1">While unubscured, Displacer Beasts may cause their targets to go &lt;LSTag Type="Status" Tooltip="MADNESS"&gt;Mad&lt;/LSTag&gt; when dealing damage to them.</content>
 	<content contentuid="ha87e063cg90aag4085g94bbg77b7f89b339e" version="5">Illusory Copy</content>
-	<content contentuid="h50825fb4g9c1ag4146g9efeg7164023ebf01" version="1">Create an illusory Displacer Beast at a location you can see. Upon taking damage, the illusion will immediately fade. Your illusory Displacer Beasts are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.</content>
+	<content contentuid="h50825fb4g9c1ag4146g9efeg7164023ebf01" version="1">Create an illusory Displacer Beast at a location you can see. Upon taking damage, the illusion will immediately fade. Your illusory Displacer Beasts are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="ha87e063cg90aag4085g94bbg77b7f2d5f6e2" version="5">Illusory Displacement</content>
 	<content contentuid="h50825fb4g9c1ag4146g9efeg716406s8e6f8" version="1">Teleport a creature to an area you can see, rending their mind in the process. Allies will take no damage from this action. If your destination target is also a creature, your two targets will swap places.</content>
 
@@ -650,7 +650,7 @@
 	<content contentuid="h59181596g722cg4118ga15eg8d9416f88889" version="2">Static Discharge: Electroshock</content>
 	<content contentuid="hb6048001g3fc8g4af4g91b1g2a1ac8a22eb4" version="4">Affected creature is standing near a statically charged Bernard. It takes [1] each turn, can't take &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reactions&lt;/LSTag&gt;, and will take an additional [2] if it attacks Bernard.&lt;br&gt;&lt;br&gt;No effect if the affected creature is &lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to Lightning damage.</content>
 	<content contentuid="h102f6a97g9a5eg4f48gadb8gb5b4ec28f1c3" version="2">Static Discharge: Supercharge</content>
-	<content contentuid="h38fc824ag71d8g4f2agb813gcaef1111fc4b" version="3">Affected creature is statically charged. They deal an additional [1].</content>
+	<content contentuid="h38fc824ag71d8g4f2agb813gcaef1111fc4b" version="3">Affected creature is statically charged. They deal an additional [1] with melee weapon attacks.</content>
 
 	<content contentuid="h102f6a97g9a5eg4f48gadb8gb5b4ecphases" version="2">Grounding Wire</content>
 	<content contentuid="h38fc824ag71d8g4f2agb813gcaef11phases" version="3">While &lt;LSTag Type="Status" Tooltip="STATIC_DISCHARGE_AURA"&gt;Static Discharge Aura&lt;/LSTag&gt; is active, Bernard is unable to be forcibly moved.</content>
@@ -724,6 +724,11 @@
 	<content contentuid="hd6a22528g779cg47b5gb337gda5b959fa2a3" version="3">When damaged, this creature will escape to the Ethereal plane. They return to the battlefield at the start of their next turn.</content>
 	<content contentuid="h23097a99g1be1g4449g90b7g27dd421608fb" version="1">Ethereal Escape</content>
 	<content contentuid="h356f45c3g6e77g44e4g87feg4b436c9c00c2" version="3">Affected creature has travelled to the Ethereal Plane.</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">KUATOA</content>
+
+	<content contentuid="h627199c4g94e9g4a78gbb93g7acc22529c92" version="2">Shell Shocked</content>
+	<content contentuid="hbee8d795g4981g44aaga222g95d411af6259" version="8">Dealing damage with your weapon deals an additional [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">LORROAKAN</content>
 
@@ -838,8 +843,15 @@
 
 <content contentuid="0000000000000000000000000000000000000" version="1">RAPHAEL</content>
 
-	<content contentuid="28ec90123456789ddfe49ca3979e990phases" version="1">Flame of the Hells</content>
-	<content contentuid="66cf45123456789939d25f55db21671phases" version="1">When damaged by another creature, your aggressor immediately takes [1].</content>
+	<content contentuid="28ec90123456789ddfe49ca3979e990phases" version="1">Contractual Obligation</content>
+	<content contentuid="66cf45123456789939d25f55db21671phases" version="1">When damaged by a mortal creature, they will immediately die. This contract has no effect should Raphael choose to engage in combat.</content>
+
+<content contentuid="0000000000000000000000000000000000000" version="1">SAVARSH KETHK</content>
+
+	<content contentuid="h7a3f0b2dg0540g4256g96aag38bb2f381a22" version="3">Mental Instruction</content>
+	<content contentuid="ha3df4413gbefdg4db3gaa4dgec8079ff8b02" version="4">Give one of your students telepathic instructions to psionically empower them.</content>
+	<content contentuid="h4e85f79bgb159g4301gb12cg4ff804e7b126" version="2">Mental Instruction</content>
+	<content contentuid="habee1482gbb49g4b00gbca2gef9bd53c3622" version="5">Affected creature has received instruction from Sa'varsh Kethk.&lt;br&gt;&lt;br&gt;They have [1] and deal an additional [2].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">THISOBALD THORM</content>
 
@@ -849,13 +861,6 @@
 	<content contentuid="66cf453af14e44979a725f55db2167zphases" version="1">Summon three loyal Patrons for assistance.</content>
 
 	<content contentuid="ha7d434d7g73f6g4057g8d80g9e2d3e5f2e54" version="1">Confused Drunkard</content>
-
-<content contentuid="0000000000000000000000000000000000000" version="1">SAVARSH KETHK</content>
-
-	<content contentuid="h7a3f0b2dg0540g4256g96aag38bb2f381a22" version="3">Mental Instruction</content>
-	<content contentuid="ha3df4413gbefdg4db3gaa4dgec8079ff8b02" version="4">Give one of your students telepathic instructions to psionically empower them.</content>
-	<content contentuid="h4e85f79bgb159g4301gb12cg4ff804e7b126" version="2">Mental Instruction</content>
-	<content contentuid="habee1482gbb49g4b00gbca2gef9bd53c3622" version="5">Affected creature has received instruction from Sa'varsh Kethk.&lt;br&gt;&lt;br&gt;They have [1] and deal an additional [2].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">VAMPIRES</content>
 

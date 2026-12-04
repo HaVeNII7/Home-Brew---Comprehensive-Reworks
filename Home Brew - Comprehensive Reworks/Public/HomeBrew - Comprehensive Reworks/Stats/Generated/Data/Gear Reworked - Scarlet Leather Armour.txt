@@ -8,7 +8,7 @@ data "ValueOverride" "500"
 data "Rarity" "Rare"
 data "Unique" "1"
 data "Boosts" "UnlockSpell(Target_Web_SpiderstepBoots)"
-data "PassivesOnEquip" "ScarletsWeb;ScarletsWeb_Disabler"
+data "PassivesOnEquip" "ARM_Light;ScarletsWeb;ScarletsWeb_Disabler"
 data "UseCosts" "ReactionActionPoint:1;Attunement:2"
 data "StatusOnEquip" "ATTUNEMENT2"
 

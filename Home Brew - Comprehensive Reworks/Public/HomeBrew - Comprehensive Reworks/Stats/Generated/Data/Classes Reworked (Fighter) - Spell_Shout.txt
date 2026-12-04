@@ -49,14 +49,6 @@ data "Requirements" "Combat"
 data "PrepareEffect" "49dd385f-fd25-4372-8628-30b775af7c79"
 data "CastEffect" "2550e2bb-c9f9-4440-9cd4-146a03f2e9bc"
 data "Sheathing" "DontChange"
-data "CombatAIOverrideSpell" "Shout_ActionSurge_NPC"
-
-new entry "Shout_ActionSurge_NPC"
-type "SpellData"
-data "SpellType" "Shout"
-using "Shout_ActionSurge"
-data "SpellProperties" "ApplyStatus(ACTION_SURGE,100,1)"
-data "RequirementConditions" "not HasStatus('DASH') and HasEnemyWithinRange('SG_Incapacitated',9,nil,1,context.Target,context.Source) and (HasPassive('ActionSurge',context.Source))"
 
 <!--ARCANE ARCHER-->
 

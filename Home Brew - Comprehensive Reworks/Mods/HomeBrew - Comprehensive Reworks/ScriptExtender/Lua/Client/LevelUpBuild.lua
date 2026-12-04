@@ -1,3 +1,4 @@
+local HB_UILoc = Ext.Require("Shared/HB_UILocalization.lua")
 local Files=Ext.Require('Shared/PresetFiles.lua')
 local Builds=Ext.Require('Shared/BuildPresetData.lua')
 local DIR='HomeBrew/BuildPresets'
@@ -51,7 +52,7 @@ local function QueueUI(work)
     if not ok then Trace('SAFE_UI_QUEUE_ERROR '..tostring(why)) end
     return ok
 end
-local function FindWidget(name, alternate)
+local function FindWidgets(name, alternate, secondName, secondAlternate)
     if not Ext.UI or not Ext.UI.GetRoot then return nil end
     local root=Ext.UI.GetRoot()
     local start=root and (Read(root,'ContentRoot') or (function()
@@ -60,25 +61,38 @@ local function FindWidget(name, alternate)
     end)())
     if not start then return nil end
     local nodes={start};local n=1
-    local fallback=nil
+    local first,second,fallback,secondFallback=nil,nil,nil,nil
     while n<=#nodes and n<=2500 do
         local node=nodes[n];n=n+1
         local current=Read(node,'Name')
-        if current==name then return node end
-        if alternate and current==alternate and not fallback then fallback=node end
+        if not first then
+            if current==name then first=node
+            elseif alternate and current==alternate and not fallback then fallback=node end
+        end
+        if secondName and not second then
+            if current==secondName then second=node
+            elseif secondAlternate and current==secondAlternate and not secondFallback then secondFallback=node end
+        end
+        if first and (not secondName or second) then return first,second end
         local count=math.min(tonumber(Read(node,'VisualChildrenCount')) or 0,120)
         for i=1,count do
             local ok,child=pcall(function() return node:VisualChild(i) end)
             if ok and child then nodes[#nodes+1]=child end
         end
     end
-    return fallback
+    return first or fallback,second or secondFallback
 end
-local function Native()
-    local w=FindWidget('CharacterLevelUp','CharacterLevelUp_c')
-    local vm=w and Read(w,'DataContext')
+local function FindWidget(name, alternate)
+    local widget=FindWidgets(name,alternate)
+    return widget
+end
+local function NativeContext(widget)
+    local vm=widget and Read(widget,'DataContext')
     if tostring(Read(vm,'Type') or '')~='gui::DCCharacterLevelUp' then return nil end
     return vm
+end
+local function Native()
+    return NativeContext(FindWidget('CharacterLevelUp','CharacterLevelUp_c'))
 end
 local function RequestNativeExitForDirect()
     local info=pendingNativeExit
@@ -201,14 +215,14 @@ end
 local function Discover(vm)
     selectedFiles={}
     local files,why=Files.Discover(DIR)
-    if not files then vm.HB_Status=tostring(why);return end
+    if not files then vm.HB_Status=tostring(why);return false end
     local seen={}
     for _,file in ipairs(files) do
         local key=tostring(file):lower()
         if not seen[key] then
         seen[key]=true
         local preset=Files.Read(DIR,file)
-        if preset and Builds.Validate(preset) and preset.Version==2 then
+        if preset and Builds.Validate(preset) and preset.Version==2 and preset.Deleted~=true then
             selectedFiles[#selectedFiles+1]=file
             local row=Ext.UI.Instantiate('HB_LevelUpBuildRow_v1')
             row.Name=preset.Name
@@ -222,17 +236,18 @@ local function Discover(vm)
     vm.HB_CanLoad=false
     vm.HB_CanDelete=false
     deleteArmed=nil
+    return true
 end
 local function Request(vm,operation,details)
     if not lastLevel or (not lastActor and operation~='State') then
-        vm.HB_Status='Character identity has not been verified; no changes were made.'
+        vm.HB_Status=HB_UILoc("Character identity has not been verified; no changes were made.")
         return
     end
     if pending then return end
     pending=operation
     vm.HB_Busy=true
     vm.HB_CanApply=false
-    vm.HB_Status='Checking '..operation:lower()..'…'
+    vm.HB_Status=HB_UILoc("Checking ")..operation:lower()..'…'
     local message={Character=lastActor,TargetLevel=lastLevel,Operation=operation}
     for k,v in pairs(details or {}) do message[k]=v end
     Trace('REQUEST op='..operation..' actor='..tostring(lastActor or 'unresolved')
@@ -854,7 +869,7 @@ local function AutoFillStop(model,reason)
     if model then
         model.HB_Busy=false
         model.HB_CanApply=true
-        model.HB_Status='BG3 could not automatically finish this level: '..tostring(reason)
+        model.HB_Status=HB_UILoc("BG3 could not automatically finish this level: ")..tostring(reason)
     end
 end
 local function AutoFillNextPassive(native)
@@ -951,7 +966,7 @@ local function AutoFillStep(native,model)
     end
     autoFill.clicks=autoFill.clicks+1
     autoFill.waiting=details
-    if model then model.HB_Status='Completing temporary BG3 selections automatically…' end
+    if model then model.HB_Status=HB_UILoc("Completing temporary BG3 selections automatically…") end
 end
 local function AutoFillStart(model)
     if not lastActor or not lastLevel then return end
@@ -959,7 +974,7 @@ local function AutoFillStart(model)
     applyWhenComplete=false
     if model then
         model.HB_Busy=false
-        model.HB_Status='Completing temporary BG3 selections automatically…'
+        model.HB_Status=HB_UILoc("Completing temporary BG3 selections automatically…")
     end
     Trace('AUTO_FILL_START level='..tostring(lastLevel)
         ..' actor='..lastActor..' selectors='..AutoSelectorStatus(Native()))
@@ -970,36 +985,36 @@ local function Bind(vm)
     vm.HB_Visible=true;vm.HB_Open=false;vm.HB_SaveMode=false;vm.HB_LoadMode=false
     vm.HB_Name='';vm.HB_Status='';vm.HB_Assigned='No build assigned'
     vm.HB_CanApply=false;vm.HB_CanLoad=false;vm.HB_CanDelete=false
-    vm.HB_CanSave=true;vm.HB_SaveLabel='Save';vm.HB_DialogTitle='Build Presets'
+    vm.HB_CanSave=true;vm.HB_SaveLabel=HB_UILoc('Save');vm.HB_DialogTitle=HB_UILoc("Build Presets")
     vm.HB_Busy=false;vm.HB_Selected=-1
     vm.HB_OpenSave:SetHandler(function()
         local current=Live()
         if not current or pending then return end
         current.HB_Open=true;current.HB_SaveMode=true;current.HB_LoadMode=false
-        current.HB_DialogTitle='Save Character Build'
-        current.HB_Status='Save committed levels only.'
+        current.HB_DialogTitle=HB_UILoc("Save Character Build")
+        current.HB_Status=HB_UILoc("Save committed levels only.")
     end)
-    vm.HB_OpenLoad:SetHandler(function()
-        local current=Live()
-        if not current or pending then return end
+    local function OpenLoadPicker()
+        local current,host=Live()
+        if not current or not host or pending then return end
         -- The native Collection cannot safely be replaced with a Lua table.
         -- Instantiate a fresh typed VM on each open, so old rows are never retained.
-        local _,host=Live()
-        if not host then return end
         local ok,new=pcall(function()
             local replacement=Ext.UI.Instantiate('se::HB_LevelUpBuildVM_v1')
             Bind(replacement)
             replacement.HB_Assigned=tostring(Read(current,'HB_Assigned') or 'No build assigned')
             replacement.HB_CanApply=Read(current,'HB_CanApply')==true
             replacement.HB_Open=true;replacement.HB_SaveMode=false;replacement.HB_LoadMode=true
-            replacement.HB_DialogTitle='Select Build'
-            replacement.HB_Status='Choose a saved build to assign and apply.'
+            replacement.HB_DialogTitle=HB_UILoc("Select Build")
+            replacement.HB_Status=HB_UILoc("Choose a saved build to assign and apply.")
             host.DataContext=replacement
             return replacement
         end)
         if not ok then Trace('PICKER_REBIND_FAILED '..tostring(new));return end
-        Discover(new)
-    end)
+        local discovered=Discover(new)
+        return new,discovered
+    end
+    vm.HB_OpenLoad:SetHandler(OpenLoadPicker)
     vm.HB_Close:SetHandler(function()
         local current=Live()
         if not current or pending then return end
@@ -1028,7 +1043,15 @@ local function Bind(vm)
         local current=Live()
         if not current or not Read(current,'HB_LoadMode') or pending then return end
         local file=selectedFiles[(tonumber(Read(current,'HB_Selected')) or -1)+1]
-        if file then Request(current,'Assign',{File=file}) end
+        if file then
+            local preset,why=Files.Read(DIR,file)
+            if not preset or preset.Deleted==true then
+                current.HB_Status=tostring(why or 'Preset has been deleted.')
+                current.HB_CanLoad=false;current.HB_CanDelete=false
+                return
+            end
+            Request(current,'Assign',{File=file})
+        end
     end)
     vm.HB_Delete:SetHandler(function()
         local current=Live()
@@ -1037,15 +1060,20 @@ local function Bind(vm)
         if not file then return end
         if deleteArmed~=file then
             deleteArmed=file
-            current.HB_Status='Select Delete again to hide this preset. The original JSON remains recoverable.'
+            current.HB_Status=HB_UILoc("Select Delete again to hide this preset. The original JSON remains recoverable.")
             return
         end
         local ok,why=Files.Tombstone(DIR,file)
         if not ok then current.HB_Status=tostring(why);return end
-        current.HB_Status='Preset hidden. Close and reopen the Builds menu to refresh the list.'
-        selectedFiles[(tonumber(Read(current,'HB_Selected')) or -1)+1]=nil
         current.HB_CanDelete=false;current.HB_CanLoad=false
         deleteArmed=nil
+        local replacement,discovered=OpenLoadPicker()
+        if replacement and discovered then
+            replacement.HB_Status=HB_UILoc("Preset hidden.")
+        elseif not replacement then
+            current.HB_Selected=-1
+            current.HB_Status=HB_UILoc("Preset hidden. Close and reopen the Builds menu to refresh the list.")
+        end
         Trace('PRESET_HIDDEN file='..tostring(file))
     end)
     vm.HB_Apply:SetHandler(function()
@@ -1070,8 +1098,9 @@ local function Poll()
         Probe('disabled by PartialRespecEnabled')
         return
     end
-    local native=Native()
-    local widget=FindWidget('HB_LevelUpBuild','HB_LevelUpBuild_c')
+    local nativeWidget,widget=FindWidgets('CharacterLevelUp','CharacterLevelUp_c',
+        'HB_LevelUpBuild','HB_LevelUpBuild_c')
+    local native=NativeContext(nativeWidget)
     if not native or not widget then
         Probe('native='..tostring(native~=nil)..' overlay='..tostring(widget~=nil))
         if not native then lastNativeLevelProbe=nil end
@@ -1086,13 +1115,13 @@ local function Poll()
             lastActor=nil;lastLevel=nil;finishPending=false;pending=nil
             applyWhenComplete=false;finishingHandoff=false;autoFill=nil;lastNativeToken=nil
         end
-        return
+        return native~=nil
     end
     local nextLevel=tonumber(Read(native,'AvailableCharacterLevel'))
     local current=tonumber(Read(native,'CurrentCharacterLevel'))
     if not nextLevel or not current or nextLevel~=current+1 then
         Probe('native level not ready current='..tostring(current)..' target='..tostring(nextLevel))
-        return
+        return true
     end
     local nativeState=tostring(current)..'->'..tostring(nextLevel)
         ..' complete='..tostring(Read(native,'IsLevelUpComplete'))
@@ -1117,7 +1146,7 @@ local function Poll()
             local newModel=Ext.UI.Instantiate('se::HB_LevelUpBuildVM_v1')
             Bind(newModel)
             if not actor then
-                newModel.HB_Status='Waiting for BG3 character identification. Buttons will become available once identified.'
+                newModel.HB_Status=HB_UILoc("Waiting for BG3 character identification. Buttons will become available once identified.")
                 newModel.HB_CanApply=false
             end
             widget.DataContext=newModel
@@ -1125,7 +1154,7 @@ local function Poll()
         end)
         if not ok then
             Probe('BIND_ERROR level='..nextLevel..' reason='..tostring(created))
-            return
+            return true
         end
         model=created
         Probe('BOUND level='..current..'->'..nextLevel..' actor='..tostring(actor or 'unresolved'))
@@ -1133,7 +1162,7 @@ local function Poll()
         -- Ask the server to resolve its current controlled character, check
         -- ownership and level, and return the verified GUID before enabling actions.
         Request(model,'State')
-        if not actor then
+        if not actor and _G.HB_DebugDiagnostics == true then
             local owner=Read(native,'LevelUpCharacter')
             local keys={}
             if Ext.Types and Ext.Types.GetObjectProperties and owner then
@@ -1166,9 +1195,11 @@ local function Poll()
     end
     if model and Read(model,'HB_LoadMode')==true and not pending then
         local index=tonumber(Read(model,'HB_Selected'))
-        model.HB_CanLoad=index~=nil and index>=0 and selectedFiles[index+1]~=nil or false
-        if not model.HB_CanLoad then model.HB_CanDelete=false end
+        local canLoad=index~=nil and index>=0 and selectedFiles[index+1]~=nil or false
+        if Read(model,'HB_CanLoad')~=canLoad then model.HB_CanLoad=canLoad end
+        if not canLoad and Read(model,'HB_CanDelete')~=false then model.HB_CanDelete=false end
     end
+    return true
 end
 
 -- Compare the replicated character level against the authoritative server
@@ -1280,7 +1311,7 @@ channel:SetHandler(function(message)
         end
         if vm then
             vm.HB_Assigned=message.Name and message.Name~=''
-                and ('Selected Build: '..message.Name) or 'No build assigned'
+                and HB_UILoc('Selected Build: [1]', message.Name) or 'No build assigned'
             vm.HB_CanApply=message.File~=nil and message.File~='' and not finishingHandoff
             vm.HB_Status=message.File~=nil and message.File~=''
                 and 'Applies saved choices through your available level.'
@@ -1301,7 +1332,7 @@ channel:SetHandler(function(message)
             vm.HB_Open=false
             vm.HB_Busy=true
             vm.HB_CanApply=false
-            vm.HB_Status='Asking BG3 to complete this level automatically…'
+            vm.HB_Status=HB_UILoc("Asking BG3 to complete this level automatically…")
         end
         pendingNativeExit={actor=lastActor,target=lastLevel,injected=false,sent=false}
         Trace('DIRECT_LEVEL_NATIVE_EXIT_PENDING target='..tostring(lastLevel))
@@ -1346,9 +1377,14 @@ Ext.Events.Tick:Subscribe(function()
                 and not (_G.HB_EnableNestedMenuFallback == true and generation%1800==0) then
                 return
             end
-            local ok,why=pcall(Poll)
-            if not ok then Trace('POLL_ERROR '..tostring(why)) end
-            if pendingNativeExit then
+            local ok,nativePresent=pcall(Poll)
+            if not ok then Trace('POLL_ERROR '..tostring(nativePresent)) end
+            -- After the first exit injection, a successful positive native-page
+            -- lookup already proves the screen has not closed on this pass.
+            -- Keep the independent native lookup before acknowledging closure,
+            -- and whenever Poll was disabled or failed. Never infer closure
+            -- from MenuScope or a missing build overlay alone.
+            if pendingNativeExit and not (ok and nativePresent==true and pendingNativeExit.injected) then
                 local okay,errorText=pcall(RequestNativeExitForDirect)
                 if not okay then Trace('DIRECT_LEVEL_NATIVE_EXIT_ERROR '..tostring(errorText)) end
             end

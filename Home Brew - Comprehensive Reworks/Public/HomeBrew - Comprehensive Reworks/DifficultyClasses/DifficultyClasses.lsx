@@ -50,7 +50,7 @@
                     <attribute id="UUID" type="guid" value="ea049218-36a8-4440-a3fc-f3019a57c86b"/>
                 </node>
                 <node id="DifficultyClass">
-                    <attribute id="Difficulties" type="LSString" value="24"/>
+                    <attribute id="Difficulties" type="LSString" value="20"/>
                     <attribute id="Name" type="LSString" value="Act1_Impossible"/>
                     <attribute id="UUID" type="guid" value="63c8b98d-25dc-455a-84e3-c84d0c12263b"/>
                 </node>
@@ -90,7 +90,7 @@
                     <attribute id="UUID" type="guid" value="753ed8df-b5dc-4584-b9fa-de18c4c956b2"/>
                 </node>
                 <node id="DifficultyClass">
-                    <attribute id="Difficulties" type="LSString" value="24"/>
+                    <attribute id="Difficulties" type="LSString" value="20"/>
                     <attribute id="Name" type="LSString" value="Act2_NearlyImpossible"/>
                     <attribute id="UUID" type="guid" value="52918812-bc1c-43b5-881a-58443902f5fa"/>
                 </node>
@@ -125,7 +125,7 @@
                     <attribute id="UUID" type="guid" value="60916b01-ba4c-418e-9f30-19a669704b4d"/>
                 </node>
                 <node id="DifficultyClass">
-                    <attribute id="Difficulties" type="LSString" value="24"/>
+                    <attribute id="Difficulties" type="LSString" value="20"/>
                     <attribute id="Name" type="LSString" value="Act3_NearlyImpossible"/>
                     <attribute id="UUID" type="guid" value="7bf230a0-b68a-4c79-a785-79b498d6c36b"/>
                 </node>

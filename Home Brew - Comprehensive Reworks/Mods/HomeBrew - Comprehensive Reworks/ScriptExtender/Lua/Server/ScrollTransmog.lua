@@ -13,18 +13,41 @@ local WAIT_MS = 9000
 -- BG3 success display, but are verified and retired by unique ID so crafting
 -- does not multiply either reusable tool. The generated OBJ_Scroll_TransmogToken must be
 -- unstacked, quantity 1; never delete any pre-existing transmog token.
-local records = { 'HomeBrew Scroll Transmog; reusable tools, transmog-token native-result readback v18' }
+local records = { 'HomeBrew Scroll Transmog; reusable tools, transmog-token native-result readback v18; weapon-donor-root-native-serializer v2; summoned-cross-type-private-cache; dual-wield-load-guard v1; guarded-weapon-reversion-recovery v1; general-weapon-scripted-recipe-fallback v1; native-result-post-retire-gate-repair v1' }
 local waiting = nil
 local sequence = 0
--- Only like-for-like wearable equipment is supported. Weapons, jewelry, rings
--- and potentially special quest items are intentionally excluded for now.
+-- Preserve the proven armour/donor-root path byte-for-byte in behavior.
+-- New weapon transactions use a separate donor-root trial; previously saved
+-- source-root visual-only records keep their independent restoration route.
+-- Offhand shields are ARMOUR and are NOT accepted as weapon donors or sources.
+-- Jewelry, quest equipment with unknown mechanics and non-equipment are excluded.
+-- Equipable.Slot is an ECS enum (MeleeMainHand), whereas Osiris
+-- GetEquippedItem and weapon stat Slot use spaced names. Never pass the
+-- native enum directly into GetEquippedItem or our allowed-slot checks.
+local NATIVE_TO_OSIRIS_SLOT = {
+    MeleeMainHand='Melee Main Weapon', MeleeOffHand='Melee Offhand Weapon',
+    RangedMainHand='Ranged Main Weapon', RangedOffHand='Ranged Offhand Weapon',
+}
+local function osirisSlot(slot)
+    local value = tostring(slot or '')
+    return NATIVE_TO_OSIRIS_SLOT[value] or value
+end
+local WEAPON_SLOTS = {
+    ['Melee Main Weapon']=true, ['Melee Offhand Weapon']=true,
+    ['Ranged Main Weapon']=true, ['Ranged Offhand Weapon']=true,
+}
 local ALLOWED_SLOTS = {
     Breast=true, Helmet=true, Gloves=true, Boots=true, Cloak=true,
-    -- Camp equipment is restricted to its own native slot, never mixed with armor.
+    -- Camp equipment stays restricted to its own native slot.
     VanityBody=true, VanityBoots=true,
+    ['Melee Main Weapon']=true, ['Melee Offhand Weapon']=true,
+    ['Ranged Main Weapon']=true, ['Ranged Offhand Weapon']=true,
 }
+local function isWeaponSlot(slot)
+    return WEAPON_SLOTS[osirisSlot(slot)] == true
+end
 local function supportedSlot(slot)
-    return ALLOWED_SLOTS[tostring(slot)] == true
+    return ALLOWED_SLOTS[osirisSlot(slot)] == true
 end
 
 
@@ -33,9 +56,26 @@ local function report(message)
     records[#records + 1] = tostring(message)
     if #records > 110 then table.remove(records, 2) end
     local value=tostring(message):lower()
+    -- Write once on script start and on each user-triggered craft request.
+    -- This distinguishes an absent native ItemCombination recipe (no request)
+    -- from a rejected Lua preflight (REFUSED reason), without changing gameplay.
     if _G.HB_DebugDiagnostics == true or value:find('error',1,true)
         or value:find('failed',1,true) or value:find('refused',1,true)
-        or value:find('timeout',1,true) then
+        or value:find('timeout',1,true)
+        or value:find('handlers_registered',1,true)
+        or value:find('weapon_combo_category_',1,true)
+        or value:find('weapon_creation_stat_',1,true)
+        or value:find('native_combine_request',1,true)
+        or value:find('combine_result',1,true)
+        or value:find('weapon_optional_',1,true)
+        or value:find('craft_reusable_verified',1,true)
+        or value:find('weapon_generic_scripted_recipe',1,true)
+        or value:find('weapon_scripted_no_token_cleanup',1,true)
+        or value:find('craft_scripted_weapon_verified',1,true)
+        or value:find('load_dual_wield_',1,true)
+        or value:find('revert_',1,true)
+        or value:find('native_combined_v14',1,true)
+        or value:find('native_templates_combined_v14',1,true) then
         pcall(function() Ext.IO.SaveFile(LOG_PATH, table.concat(records, '\n') .. '\n') end)
     end
 end
@@ -45,6 +85,155 @@ local function read(container, field)
     local ok, value = pcall(function() return container[field] end)
     if ok then return value end
 end
+
+-- Weapon creation safety: isolate source stats at creation for EVERY
+-- donor-root weapon with a different stat, without altering armor.
+-- Prevent donor weapon stats from being used when the donor-shaped item is
+-- CREATED. The other mod
+-- demonstrates the donor-root visual route, but copying native components
+-- AFTER spawning cannot undo effects initialized from donor stats.
+--
+-- This temporarily substitutes the source stat on the shared DONOR ROOT
+-- template during one protected TemplateAddTo operation. Restoration is
+-- mandatory and immediate upon the matching spawn callback; a bounded timer
+-- restores it on timeout. This now applies to all different-stat
+-- donor-root weapon pairs; the armor branch remains unchanged.
+-- Disposable-save-only:
+-- the engine's
+-- global template cache may have side effects that are not testable offline.
+local creationStatLease = nil
+local function creationStatProbePair(tx)
+    -- Original weapon mechanics must be initialized at spawn time, not copied
+    -- after the donor's boost/passive/status lifecycle has run. A root whose
+    -- stat cannot be isolated is refused, never allowed through unaudited.
+    return tx and tx.kind == 'craft' and tx.weaponDonorRoot == true
+        and type(tx.originalStat) == 'string' and tx.originalStat ~= ''
+        and type(tx.donorStat) == 'string' and tx.donorStat ~= ''
+        and tx.originalStat ~= tx.donorStat
+end
+local function releaseCreationStatLease(tx, why)
+    local lease = creationStatLease
+    if not lease or lease.tx ~= tx then return true end
+    local ok, err = pcall(function() lease.template.Stats = lease.original end)
+    local after = read(lease.template, 'Stats')
+    local restored = ok and tostring(after or '') == lease.original
+    report('WEAPON_CREATION_STAT_RESTORE_V1 request=' .. tostring(tx.request)
+        .. ' trigger=' .. tostring(why)
+        .. ' restored=' .. tostring(restored)
+        .. ' old=' .. lease.original .. ' readback=' .. tostring(after)
+        .. ' error=' .. (ok and 'none' or tostring(err)))
+    if restored then
+        creationStatLease = nil
+        tx.creationStatReleased = true
+    else
+        -- Do not proceed with another crafting request when the global
+        -- donor root is not verified back to its original stat.
+        tx.creationStatRestoreFailed = true
+    end
+    return restored
+end
+local function acquireCreationStatLease(tx)
+    if not creationStatProbePair(tx) then return true, 'not-target-pair' end
+    if creationStatLease then return false, 'creation-stat-lease-already-active' end
+    if not Ext.Template or type(Ext.Template.GetRootTemplate) ~= 'function' then
+        return false, 'root-template-api-unavailable'
+    end
+    local found, template = pcall(Ext.Template.GetRootTemplate, tx.donorRoot)
+    if not found or not template then return false, 'donor-root-template-unavailable' end
+    local current = tostring(read(template, 'Stats') or '')
+    if current ~= tx.donorStat then
+        return false, 'donor-root-stat-unexpected:' .. current
+    end
+    local ok, err = pcall(function() template.Stats = tx.originalStat end)
+    local changed = ok and tostring(read(template, 'Stats') or '') == tx.originalStat
+    if not changed then
+        -- Undo a partial setter side effect before denying the transaction.
+        local returned = pcall(function() template.Stats = current end)
+        local after = tostring(read(template, 'Stats') or '')
+        local trulyRestored = returned and after == current
+        report('WEAPON_CREATION_STAT_ARM_REFUSED_V1 request=' .. tostring(tx.request)
+            .. ' setter=' .. tostring(ok) .. ' restored=' .. tostring(trulyRestored)
+            .. ' readback=' .. after .. ' error=' .. tostring(err))
+        if not trulyRestored then
+            -- A failed setter can still have a side effect. Retain the global
+            -- crafting lock and retry restoration in finishDenied.
+            creationStatLease = {tx=tx, template=template, original=current, root=tx.donorRoot}
+            tx.creationStatRestoreFailed = true
+        end
+        return false, 'donor-root-stat-override-unsupported'
+    end
+    creationStatLease = {tx=tx, template=template, original=current, root=tx.donorRoot}
+    report('WEAPON_CREATION_STAT_ARM_V1 request=' .. tostring(tx.request)
+        .. ' donorRoot=' .. tostring(tx.donorRoot)
+        .. ' originalDonorStat=' .. current .. ' creationStat=' .. tx.originalStat)
+    return true, 'armed'
+end
+
+-- Native weapon recipes need a real ComboCategory on the weapon stat.
+-- This is crafting metadata only: never alter weapon damage, flags, boosts,
+-- proficiency, slot, visuals, or any existing nonempty crafting category.
+local WEAPON_COMBO_CATEGORY = 'HB_TransmogWeapon'
+local weaponComboCategoryReady = false
+local function applyWeaponComboCategory(trigger)
+    if weaponComboCategoryReady then return end
+    if not Ext.Stats or type(Ext.Stats.GetStats) ~= 'function'
+        or type(Ext.Stats.Get) ~= 'function' then
+        report('WEAPON_COMBO_CATEGORY_UNAVAILABLE trigger=' .. tostring(trigger))
+        return
+    end
+    local ok, names = pcall(Ext.Stats.GetStats, 'Weapon')
+    if not ok or type(names) ~= 'table' then
+        report('WEAPON_COMBO_CATEGORY_ENUM_FAILED trigger=' .. tostring(trigger))
+        return
+    end
+    local matched, changed, already, occupied, rejected = 0, 0, 0, 0, 0
+    local sample = nil
+    for _, name in ipairs(names) do
+        local found, entry = pcall(Ext.Stats.Get, name)
+        if found and entry then
+            local slot = tostring(read(entry, 'Slot') or '')
+            local group = tostring(read(entry, 'Weapon Group') or '')
+            if isWeaponSlot(slot) and (group == 'SimpleMeleeWeapon'
+                or group == 'MartialMeleeWeapon' or group == 'SimpleRangedWeapon'
+                or group == 'MartialRangedWeapon') then
+                matched = matched + 1
+                local existing = read(entry, 'ComboCategory')
+                if existing == WEAPON_COMBO_CATEGORY then
+                    already = already + 1
+                elseif existing ~= nil and tostring(existing) ~= '' then
+                    occupied = occupied + 1
+                else
+                    local written = pcall(function() entry.ComboCategory = WEAPON_COMBO_CATEGORY end)
+                    if written and read(entry, 'ComboCategory') == WEAPON_COMBO_CATEGORY then
+                        if trigger ~= 'StatsLoaded' then
+                            -- The late fallback needs explicit client synchronization.
+                            local synced = pcall(function() entry:Sync() end)
+                            if not synced then
+                                report('WEAPON_COMBO_CATEGORY_LATE_SYNC_REFUSED stat=' .. tostring(name))
+                            end
+                        end
+                        changed = changed + 1
+                        if not sample then sample = tostring(name) end
+                    else
+                        rejected = rejected + 1
+                    end
+                end
+            end
+        end
+    end
+    weaponComboCategoryReady = (changed + already) > 0
+    report('WEAPON_COMBO_CATEGORY_SETUP trigger=' .. tostring(trigger)
+        .. ' eligible=' .. tostring(matched) .. ' assigned=' .. tostring(changed)
+        .. ' already=' .. tostring(already) .. ' existingPreserved=' .. tostring(occupied)
+        .. ' rejected=' .. tostring(rejected) .. ' sample=' .. tostring(sample))
+end
+Ext.Events.StatsLoaded:Subscribe(function()
+    weaponComboCategoryReady = false
+    applyWeaponComboCategory('StatsLoaded')
+end)
+Ext.Events.SessionLoading:Subscribe(function()
+    if not weaponComboCategoryReady then applyWeaponComboCategory('SessionLoading') end
+end)
 
 local function component(entity, name)
     if not entity then return nil end
@@ -59,7 +248,7 @@ end
 local function itemSlot(id)
     local e = entityFor(id)
     local slot = e and component(e, 'Equipable')
-    return slot and tostring(read(slot, 'Slot')) or nil
+    return slot and osirisSlot(read(slot, 'Slot')) or nil
 end
 
 local function root(id)
@@ -185,11 +374,76 @@ local function donorVisualData(donorRoot)
     return visualData
 end
 
+local function expectedDonorVisualSignature(donorRoot)
+    local visualData = donorVisualData(donorRoot)
+    return visualData and scalarSignature(visualData) or nil
+end
+
 local function itemVisualSignature(item)
     local entity = entityFor(item)
     local serverItem = component(entity, 'ServerItem')
     local visualData = snapshot(read(read(read(serverItem, 'Template'), 'Equipment'), 'Visuals'))
     return visualData and scalarSignature(visualData) or nil
+end
+
+-- Weapon models live on the root template's VisualTemplate, rather than the
+-- race-keyed Equipment.Visuals used by armour. Copy only this per-item field.
+local function weaponModelReference(donorRoot)
+    if type(donorRoot) ~= 'string' or donorRoot == '' then
+        return nil, 'weapon-donor-root-missing'
+    end
+    local ok, donor = pcall(Ext.Template.GetRootTemplate, donorRoot)
+    if not ok or not donor then return nil, 'weapon-donor-template-unavailable' end
+    local model = read(donor, 'VisualTemplate')
+    if model == nil then return nil, 'weapon-donor-visual-template-missing' end
+    local ref = tostring(model)
+    if not ref:match('^%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$') then
+        return nil, 'weapon-donor-visual-template-invalid:' .. ref
+    end
+    return ref
+end
+
+local function weaponModelSignature(reference)
+    return reference and 'weapon-model:' .. tostring(reference) or nil
+end
+
+local function expectedDonorWeaponModelSignature(donorRoot)
+    return weaponModelSignature(weaponModelReference(donorRoot))
+end
+
+local function itemWeaponModelSignature(item)
+    local e = entityFor(item)
+    local serverItem = component(e, 'ServerItem')
+    local template = read(serverItem, 'Template')
+    local model = template and read(template, 'VisualTemplate')
+    return model and weaponModelSignature(tostring(model)) or nil
+end
+
+local function transplantDonorWeaponModel(cache, donorRoot)
+    if not cache then return false, 'weapon-instance-template-missing' end
+    local model, err = weaponModelReference(donorRoot)
+    if not model then return false, err end
+    local sourceModel = read(cache, 'VisualTemplate')
+    if sourceModel == nil or tostring(sourceModel) == '' then
+        return false, 'source-weapon-visual-template-unreadable'
+    end
+    -- These fields must not move even if the engine invokes a template setter.
+    local fields = {'Stats', 'PhysicsTemplate', 'EquipmentTypeID', 'Icon',
+        'ParentTemplateId', 'MaterialPreset', 'ColorPreset'}
+    local baseline = {}
+    for _, field in ipairs(fields) do baseline[field] = tostring(read(cache, field)) end
+    local written, reason = pcall(function() cache.VisualTemplate = model end)
+    if not written or tostring(read(cache, 'VisualTemplate')) ~= model then
+        return false, 'weapon-instance-model-write-refused:' .. tostring(reason)
+    end
+    for _, field in ipairs(fields) do
+        if tostring(read(cache, field)) ~= baseline[field] then
+            return false, 'weapon-model-write-changed-' .. field
+        end
+    end
+    report('WEAPON_VISUAL_TEMPLATE_V1 model=' .. model
+        .. ' sourceModel=' .. tostring(sourceModel) .. ' donorRoot=' .. donorRoot)
+    return true, weaponModelSignature(model)
 end
 
 local function transplantDonorVisuals(cache, donorRoot)
@@ -240,42 +494,55 @@ local function cueDonorVisualRoot(itemId, sourceRoot, donorRoot)
     if not e then return false, 'visual-owner-not-resolved' end
     local visual = component(e, 'GameObjectVisual')
     if not visual then return false, 'game-object-visual-not-present' end
-    local old = snapshot(visual)
-    if not old or not scalarSignature(old) then
-        return false, 'game-object-visual-not-serializable'
+    -- Native visual components need not serialize to an ordinary Lua table.
+    -- Compare every exposed scalar field, not an opaque component proxy.
+    local fields = {'RootTemplateType', 'Icon', 'Scale', 'Type'}
+    local baseline = {}
+    for _, field in ipairs(fields) do
+        local value = read(visual, field)
+        if value == nil then return false, 'visual-field-unreadable:' .. field end
+        baseline[field] = tostring(value)
     end
     local originalVisualRoot = tostring(read(visual, 'RootTemplateId') or '')
-    -- Refuse foreign presentation overrides. Source item and donor appearance
-    -- are the only two identities that may be present in this transaction.
-    if originalVisualRoot ~= sourceRoot and originalVisualRoot ~= donorRoot then
-        return false, 'unexpected-current-visual-root:' .. originalVisualRoot
+    local uuidPattern = '^%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$'
+    if not originalVisualRoot:match(uuidPattern) or not tostring(donorRoot or ''):match(uuidPattern) then
+        return false, 'visual-root-invalid-or-unavailable:' .. originalVisualRoot
     end
+    -- The live renderer root is an engine-created visual identifier, not the
+    -- item's Osi.GetTemplate root. Do not require those identifiers to match.
     if originalVisualRoot ~= donorRoot then
         local wrote, err = pcall(function() visual.RootTemplateId = donorRoot end)
         if not wrote or tostring(read(visual, 'RootTemplateId')) ~= donorRoot then
             return false, 'visual-root-write-refused:' .. tostring(err)
         end
     end
-    local after = snapshot(visual)
-    if not after or tostring(after.RootTemplateId) ~= donorRoot then
-        return false, 'visual-root-readback-failed'
+    for _, field in ipairs(fields) do
+        if tostring(read(visual, field)) ~= baseline[field] then
+            return false, 'other-visual-component-field-changed:' .. field
+        end
     end
-    old.RootTemplateId = donorRoot
-    if scalarSignature(old) ~= scalarSignature(after) then
-        return false, 'other-visual-component-fields-changed'
+    local replicated, result = pcall(function() return e:Replicate('GameObjectVisual') end)
+    if not replicated or result == false then
+        pcall(function() visual.RootTemplateId = originalVisualRoot end)
+        return false, 'visual-component-replication-failed:' .. tostring(result)
     end
-    local replicated, reason = pcall(function() e:Replicate('GameObjectVisual') end)
-    if not replicated then return false, 'visual-component-replication-failed:' .. tostring(reason) end
-    -- Mechanical root and stat are validated by the outer transaction before
-    -- and after this cue, independently of GameObjectVisual.RootTemplateId.
+    report('WEAPON_RENDERER_CUE_V2 item=' .. tostring(itemId)
+        .. ' previousLiveRoot=' .. originalVisualRoot
+        .. ' donorRoot=' .. tostring(donorRoot)
+        .. ' rootType=' .. baseline.RootTemplateType
+        .. ' readbackRoot=' .. tostring(read(visual, 'RootTemplateId')))
+    -- Mechanical root and stat are independently verified by the transaction.
     return true, originalVisualRoot
 end
 
 local function sourceRootIdentityMatches(item, sourceRoot, sourceStat)
+    local e = entityFor(item)
+    local template = read(component(e, 'ServerItem'), 'Template')
     return type(sourceRoot) == 'string' and sourceRoot ~= ''
         and root(item) == sourceRoot
         and stat(item) == sourceStat
         and installedStat(item) == sourceStat
+        and template and tostring(read(template, 'Stats')) == sourceStat
 end
 
 -- The item Stats entry defines the expected proficiency group, but the donor
@@ -348,6 +615,223 @@ local function proficiencySignature(item)
     local itemStat = installedStat(item)
     if not itemStat then return nil, 'item-runtime-stat-unavailable' end
     return statsProficiency(itemStat)
+end
+
+-- Weapon models may influence grip, handedness, animation and projectile
+-- semantics independently of the source stat override. For the donor-root
+-- visual route, admit only weapons of the SAME concrete proficiency category,
+-- main/offhand slot and structural wield profile. This is more conservative
+-- than allowing a longsword to masquerade as a bow or greataxe.
+local WEAPON_WIELD_FLAGS = {
+    TwoHanded=true, Versatile=true, Light=true, Heavy=true, Finesse=true,
+    Reach=true, Ammunition=true, Loading=true, Thrown=true,
+}
+local WEAPON_GROUPS = {
+    SimpleMeleeWeapon=true, MartialMeleeWeapon=true,
+    SimpleRangedWeapon=true, MartialRangedWeapon=true,
+}
+local function weaponWieldProfile(stats)
+    local flags, err = normalizeProficiencyFlags(read(stats, 'Weapon Properties'))
+    if not flags then return nil, 'weapon-flags:' .. tostring(err) end
+    local present = {}
+    for flag in (flags .. ';'):gmatch('(.-);') do
+        if WEAPON_WIELD_FLAGS[flag] then present[#present + 1] = flag end
+    end
+    return table.concat(present, ';')
+end
+
+-- Weapon is a native ECS proxy that can contain engine-owned objects which
+-- Ext.Types.Serialize cannot always represent as plain Lua tables. New weapon
+-- outputs are constructed from the SOURCE root and retain the SOURCE stat.
+-- Validate that immutable identity and readable gameplay fields instead of
+-- serializing/unserializing or writing the opaque native Weapon component.
+local WEAPON_AUDIT_FIELDS = {
+    'DamageDice', 'DamageRange', 'WeaponRange', 'WeaponProperties',
+    'DamageType', 'WeaponType', 'WeaponGroup', 'VersatileDamage',
+    'WeaponDamage', 'DamageTypeList',
+}
+local function weaponFieldSignature(value)
+    local kind = type(value)
+    if kind == 'string' or kind == 'number' or kind == 'boolean' then
+        return kind .. ':' .. tostring(value)
+    end
+    local serialized = snapshot(value)
+    local signature = serialized and scalarSignature(serialized)
+    if signature then return signature end
+    if kind == 'userdata' then
+        local numericFlags = read(value, '__Value')
+        if type(numericFlags) == 'number' then return 'flags:' .. tostring(numericFlags) end
+        local label = tostring(value)
+        if label ~= '' and not label:find('0x%x+') and not label:find('Entity %(') then
+            return 'enum:' .. label
+        end
+    end
+end
+local function weaponComponentSignature(id)
+    local weapon = component(entityFor(id), 'Weapon')
+    if not weapon then return nil, 'weapon-component-missing' end
+    local itemRoot, itemStat, rootStat = root(id), installedStat(id), stat(id)
+    if not itemRoot or not itemStat or itemStat == '' or rootStat ~= itemStat then
+        return nil, 'weapon-root-or-stat-unverified'
+    end
+    local fields = {}
+    for _, field in ipairs(WEAPON_AUDIT_FIELDS) do
+        local value = read(weapon, field)
+        if value ~= nil then
+            local signature = weaponFieldSignature(value)
+            if signature then fields[#fields + 1] = field .. '=' .. signature end
+        end
+    end
+    -- The same root + stat is the critical invariant: it ensures that BG3
+    -- created the replacement's native weapon mechanics from the original
+    -- template, not the donor. Field readbacks add comparison when exposed.
+    return itemRoot .. '|' .. itemStat .. '|' .. table.concat(fields, ';'), #fields
+end
+
+local function sameWeaponMechanics(original, replacement)
+    local source, sourceWhy = weaponComponentSignature(original)
+    if not source then return false, 'source-' .. tostring(sourceWhy) end
+    local result, resultWhy = weaponComponentSignature(replacement)
+    if not result then return false, 'output-' .. tostring(resultWhy) end
+    if source ~= result then return false, 'weapon-component-differs-from-source' end
+    return true
+end
+
+-- The donor-root appearance trial intentionally has a different template
+-- identity from the original. Compare source weapon's readable functional
+-- fields, not the root UUID. Never treat a matching stat string alone as proof.
+local function weaponFunctionalSignature(id)
+    local native = component(entityFor(id), 'Weapon')
+    if not native then return nil, 'missing-native-weapon' end
+    local properties = {}
+    for _, name in ipairs(WEAPON_AUDIT_FIELDS) do
+        local v = read(native, name)
+        if v ~= nil then
+            local sig = weaponFieldSignature(v)
+            if not sig then return nil, 'unreadable-field:' .. name end
+            properties[#properties + 1] = name .. '=' .. sig
+        end
+    end
+    if #properties < 3 then return nil, 'insufficient-readable-weapon-fields:' .. #properties end
+    return table.concat(properties, ';'), #properties
+end
+
+local function sameDonorWeaponMechanics(original, replacement)
+    if not component(entityFor(original), 'Weapon') or not component(entityFor(replacement), 'Weapon') then
+        return false, 'weapon-component-missing'
+    end
+    local sourceStat = installedStat(original)
+    if not sourceStat or sourceStat ~= installedStat(replacement)
+        or stat(original) ~= sourceStat then
+        return false, 'weapon-installed-source-stat-not-matching'
+    end
+    local from, countOrError = weaponFunctionalSignature(original)
+    if not from then return false, 'source:' .. tostring(countOrError) end
+    local to, countOrErrorTo = weaponFunctionalSignature(replacement)
+    if not to then return false, 'output:' .. tostring(countOrErrorTo) end
+    if from ~= to then return false, 'weapon-native-fields-differ' end
+    return true, 'source-stats-and-' .. tostring(countOrError) .. '-native-fields-matched'
+end
+
+-- Transmog Enhanced demonstrates native component-to-component reserialization
+-- on donor-root equipment. Use this ONLY for a new weapon output and confirm
+-- the readable fields. Do not transfer the original's entity, template, root,
+-- visual, or live boost handles.
+local function copyDonorWeaponNative(source, destination, originalID, outputID)
+    local from = component(source, 'Weapon')
+    local to = component(destination, 'Weapon')
+    if not from or not to then return false, 'weapon-copy-component-missing' end
+    -- TryToReserializeObject is a private helper in Transmog Enhanced, not an
+    -- Ext.Utils API. Perform the same protected operation with BG3SE's real
+    -- Ext.Types functions, restricted to the disposable weapon output.
+    local serializeOk, payload = pcall(Ext.Types.Serialize, from)
+    if not serializeOk or payload == nil then
+        return false, 'native-weapon-serialize-refused:' .. tostring(payload)
+    end
+    local writeOk, writeResult = pcall(Ext.Types.Unserialize, to, payload)
+    if not writeOk or writeResult == false then
+        return false, 'native-weapon-unserialize-refused:' .. tostring(writeResult)
+    end
+    local replicated, replicateErr = pcall(function() destination:Replicate('Weapon') end)
+    if not replicated then return false, 'native-weapon-replicate-refused:' .. tostring(replicateErr) end
+    local verified, why = sameDonorWeaponMechanics(originalID, outputID)
+    report('WEAPON_DONOR_NATIVE_COPY_V1 result=' .. tostring(verified) .. ' detail=' .. tostring(why))
+    if not verified then return false, why end
+    return true, 'native-weapon-fields-copied-and-verified'
+end
+
+local function verifyCraftWeapon(tx, output)
+    if tx.weaponDonorRoot then return sameDonorWeaponMechanics(tx.original, output) end
+    return sameWeaponMechanics(tx.original, output)
+end
+
+local function isDonorWeaponMode(mode)
+    return mode == 'DonorRootWeaponV1' or mode == 'DonorRootWeaponV2'
+end
+
+local function compatibleWeaponDonor(target, donor, slot, sourceStat, donorStat)
+    if not isWeaponSlot(slot) then return false, 'not-a-weapon-slot' end
+    local sourceEntity, donorEntity = entityFor(target), entityFor(donor)
+    if not component(sourceEntity, 'Weapon') or not component(donorEntity, 'Weapon')
+        or component(sourceEntity, 'Armor') or component(donorEntity, 'Armor') then
+        return false, 'weapon-components-or-shield-category-mismatch'
+    end
+    local sourceSig, sourceFields = weaponComponentSignature(target)
+    local donorSig, donorFields = weaponComponentSignature(donor)
+    if not sourceSig or not donorSig then
+        return false, 'weapon-component-preflight:' .. tostring(sourceFields or donorFields)
+    end
+    report('WEAPON_COMPONENT_IDENTITY_V2 sourceFields=' .. tostring(sourceFields)
+        .. ' donorFields=' .. tostring(donorFields)
+        .. ' sourceRoot=' .. tostring(root(target))
+        .. ' donorRoot=' .. tostring(root(donor)))
+    local okS, sourceStats = pcall(Ext.Stats.Get, sourceStat)
+    local okD, donorStats = pcall(Ext.Stats.Get, donorStat)
+    if not okS or not okD or not sourceStats or not donorStats then
+        return false, 'weapon-stats-not-readable'
+    end
+    local groupS, groupD = tostring(read(sourceStats, 'Weapon Group') or ''),
+        tostring(read(donorStats, 'Weapon Group') or '')
+    if not WEAPON_GROUPS[groupS] or not WEAPON_GROUPS[groupD] then
+        return false, 'weapon-group-unsupported:' .. groupS .. ':' .. groupD
+    end
+    -- Different weapon types are only visual alternatives. Preserve source
+    -- gameplay fields by validating the clone against the SOURCE, not donor.
+    -- Still require both models to be in the same melee/ranged family and
+    -- to occupy the same physical equipment slot (no bows -> swords).
+    local meleeS, meleeD = groupS:find('Melee', 1, true) ~= nil,
+        groupD:find('Melee', 1, true) ~= nil
+    if meleeS ~= meleeD then
+        return false, 'weapon-melee-ranged-family-incompatible:' .. groupS .. ':' .. groupD
+    end
+    local statSlotS, statSlotD = tostring(read(sourceStats, 'Slot') or ''),
+        tostring(read(donorStats, 'Slot') or '')
+    if not isWeaponSlot(statSlotS) or statSlotS ~= statSlotD or statSlotS ~= slot then
+        return false, 'weapon-physical-slot-incompatible:' .. statSlotS .. ':' .. statSlotD
+    end
+    local profS, profSWhy = statsProficiency(sourceStat)
+    local profD, profDWhy = statsProficiency(donorStat)
+    if not profS or not profD or profS == '' or profD == '' then
+        return false, 'weapon-class-unreadable:' .. tostring(profSWhy or profS)
+            .. ':' .. tostring(profDWhy or profD)
+    end
+    local wieldS, wieldSWhy = weaponWieldProfile(sourceStats)
+    local wieldD, wieldDWhy = weaponWieldProfile(donorStats)
+    if not wieldS or not wieldD then
+        return false, 'weapon-wield-profile-unreadable:' .. tostring(wieldSWhy or wieldS)
+            .. ':' .. tostring(wieldDWhy or wieldD)
+    end
+    local crossProfile = groupS ~= groupD or profS ~= profD or wieldS ~= wieldD
+    if crossProfile then
+        report('WEAPON_CROSS_TYPE_TRIAL_V1 sourceGroup=' .. groupS
+            .. ' donorGroup=' .. groupD
+            .. ' sourceProficiency=' .. profS
+            .. ' donorProficiency=' .. profD
+            .. ' sourceWield=' .. wieldS
+            .. ' donorWield=' .. wieldD
+            .. ' gameplayOwner=source')
+    end
+    return true, groupS .. ':' .. profS .. ':' .. wieldS, crossProfile
 end
 
 -- Fingerprint only scalar/serializable flag data. If the native type cannot be
@@ -457,9 +941,40 @@ local function donorRootIdentityMatches(item, donorRoot, sourceStat)
         and template and tostring(read(template, 'Stats')) == sourceStat
 end
 
+-- The established armour route still spawns a donor-root clone. Weapons now
+-- spawn from the source root; their instance cache receives only donor visuals.
+-- Check both roots AND the exact cached appearance after each asynchronous
+-- equip/escrow transition. No donor-root stat override for new weapons.
+local function craftOutputMatches(tx, output, requireVisualCue)
+    if not tx or not itemExists(output) then return false end
+    if tx.weaponVisualOnly then
+        if not sourceRootIdentityMatches(output, tx.sourceRoot, tx.originalStat)
+            or itemWeaponModelSignature(output) ~= tx.appliedVisualSignature then
+            return false
+        end
+        if requireVisualCue then
+            local visual = component(entityFor(output), 'GameObjectVisual')
+            if not visual or tostring(read(visual, 'RootTemplateId') or '') ~= tx.donorRoot then
+                return false
+            end
+        end
+        return true
+    end
+    if tx.weaponDonorRoot then
+        return donorRootIdentityMatches(output, tx.donorRoot, tx.originalStat)
+            and itemWeaponModelSignature(output) == tx.appliedVisualSignature
+    end
+    return donorRootIdentityMatches(output, tx.donorRoot, tx.originalStat)
+        and itemVisualSignature(output) == tx.appliedVisualSignature
+end
+
 -- Clone only explicit gameplay components, not identity, template, physics or owner records.
 -- A component that cannot be read back exactly causes the entire craft to be refused.
 local REQUIRED = {'Data', 'Equipable', 'Armor'}
+local WEAPON_REQUIRED = {'Data', 'Equipable', 'Weapon'}
+local function requiredForSlot(slot)
+    return isWeaponSlot(slot) and WEAPON_REQUIRED or REQUIRED
+end
 local OPTIONAL = {'ItemBoosts', 'PassiveContainer', 'StatusImmunities', 'Value', 'DisplayName'}
 
 -- Engine components can contain opaque, scoped proxies and references that are
@@ -476,8 +991,8 @@ local function copyEquipable(source, destination)
     local original = component(source, 'Equipable')
     local target = component(destination, 'Equipable')
     if not original or not target then return false, 'equipable-component-missing' end
-    local slotBefore = tostring(read(original, 'Slot'))
-    if not supportedSlot(slotBefore) or tostring(read(target, 'Slot')) ~= slotBefore then
+    local slotBefore = osirisSlot(read(original, 'Slot'))
+    if not supportedSlot(slotBefore) or osirisSlot(read(target, 'Slot')) ~= slotBefore then
         return false, 'equipable-unsupported-or-mismatched-slot'
     end
     local fieldNames, count = {}, 0
@@ -521,7 +1036,7 @@ local function copyEquipable(source, destination)
         .. ' slot=' .. slotBefore .. ' count=' .. tostring(count)
         .. ' inspected=' .. tostring(ok))
     if not ok then return false, 'equipable-field-audit-failed:' .. tostring(fail) end
-    if tostring(read(target, 'Slot')) ~= slotBefore then
+    if osirisSlot(read(target, 'Slot')) ~= slotBefore then
         return false, 'equipable-slot-drift'
     end
     local replicated = pcall(function() destination:Replicate('Equipable') end)
@@ -555,16 +1070,346 @@ local function syncComponent(source, destination, name)
     return true, 'matched'
 end
 
+-- Source-root weapons inherit their stat-defined gameplay components from
+-- BG3. A live ItemBoosts/PassiveContainer proxy may contain engine-owned
+-- handles which cannot safely be copied as Lua tables. Compare the native
+-- source/clone state without writing those handles into another entity.
+-- Any difference or unreadable opaque value is refused, not ignored.
+local function equalNativeValues(a, b, path, depth, budget, seen)
+    if depth > 14 or budget.count >= 4096 then
+        return false, path .. ':inspection-limit'
+    end
+    budget.count = budget.count + 1
+    local ta, tb = type(a), type(b)
+    if ta ~= tb then return false, path .. ':type-' .. ta .. '-vs-' .. tb end
+    if ta == 'nil' or ta == 'string' or ta == 'number' or ta == 'boolean' then
+        return a == b, a == b and nil or (path .. ':value-mismatch')
+    end
+    if ta == 'userdata' then
+        local sa, sb = snapshot(a), snapshot(b)
+        if sa and sb then
+            return equalNativeValues(sa, sb, path .. '.native', depth + 1, budget, seen)
+        end
+        -- A native enum/UUID may be a scalar userdata; never mistake an
+        -- opaque component or entity-pointer address for a persistent value.
+        local ra, rb = tostring(a), tostring(b)
+        local uuid = '^[%x]+%-[%x]+%-[%x]+%-[%x]+%-[%x]+$'
+        local scalar = '^[%a_][%w_%.:]*$'
+        if ra == rb and (ra:match(uuid) or ra:match(scalar)) then
+            return true
+        end
+        return false, path .. ':opaque-native-value'
+    end
+    if ta ~= 'table' then return false, path .. ':unsupported-type-' .. ta end
+    if seen[a] or seen[b] then return false, path .. ':recursive-object' end
+    seen[a], seen[b] = true, true
+    local keyCount = 0
+    for k, v in pairs(a) do
+        local keyKind = type(k)
+        if keyKind ~= 'string' and keyKind ~= 'number' and keyKind ~= 'boolean' then
+            seen[a], seen[b] = nil, nil
+            return false, path .. ':opaque-table-key'
+        end
+        keyCount = keyCount + 1
+        if rawget(b, k) == nil and v ~= nil then
+            seen[a], seen[b] = nil, nil
+            return false, path .. '.' .. tostring(k) .. ':missing-from-output'
+        end
+        local equal, reason = equalNativeValues(v, rawget(b, k), path .. '.' .. tostring(k), depth + 1, budget, seen)
+        if not equal then
+            seen[a], seen[b] = nil, nil
+            return false, reason
+        end
+    end
+    local outputCount = 0
+    for _ in pairs(b) do outputCount = outputCount + 1 end
+    seen[a], seen[b] = nil, nil
+    if keyCount ~= outputCount then return false, path .. ':field-count-mismatch' end
+    return true
+end
+
+local function auditSourceRootWeaponOptional(source, destination, name)
+    local original, replacement = component(source, name), component(destination, name)
+    if not original and not replacement then return true, 'both-absent' end
+    if not original or not replacement then
+        return false, 'weapon-native-' .. name .. '-presence-mismatch'
+    end
+    local originalData, replacementData = snapshot(original), snapshot(replacement)
+    if not originalData or not replacementData then
+        return false, 'weapon-native-' .. name .. '-snapshot-unavailable'
+    end
+    local ok, equal, reason = pcall(equalNativeValues, originalData, replacementData,
+        name, 0, {count=0}, {})
+    if not ok then
+        return false, 'weapon-native-' .. name .. '-audit-error:' .. tostring(equal)
+    end
+    if not equal then
+        return false, 'weapon-native-' .. name .. '-not-equivalent:' .. tostring(reason)
+    end
+    return true, 'source-root-native-verified-without-copy'
+end
+
+-- A source weapon is equipped during preflight, while its source-root clone
+-- has only just spawned. Engine-owned boost/passive containers can be attached
+-- by the equip lifecycle; demanding their presence on an unequipped clone is
+-- not a valid like-for-like comparison. Capture the source state now, but do
+-- not skip the verification: audit the clone AFTER its equip has settled.
+-- Creation mirrors the small missing-container repair used by the reference
+-- weapon transmog, but NO live boost references are copied or serialized into
+-- a different entity. Armor never enters this code path.
+-- ItemBoosts stores runtime boost-entity handles. Their identities legitimately
+-- change when an equivalent weapon is spawned/equipped; compare each boost's
+-- engine-owned definition instead of comparing the handles or raw proxies.
+-- All values are captured while their owning weapon is still equipped, never
+-- dereference source handles after native Unequip has destroyed them.
+local function nativeArrayLength(array)
+    if array == nil then return nil end
+    local ok, length = pcall(function() return #array end)
+    if ok and type(length) == 'number' and length >= 0 and length <= 512
+        and length == math.floor(length) then
+        return length
+    end
+end
+
+local function stableBoostType(value)
+    if value == nil then return nil end
+    local s = tostring(value)
+    if s:match('^[%a_][%w_]*$') then return s end
+end
+
+local function boostDefinitionSignature(handle)
+    local ok, boostEntity = pcall(Ext.Entity.Get, handle)
+    if not ok or not boostEntity then return nil, 'boost-entity-not-resolvable' end
+    local info = component(boostEntity, 'BoostInfo')
+    if not info then return nil, 'boost-info-not-exposed' end
+    local boostType = stableBoostType(read(info, 'Type'))
+    if not boostType then return nil, 'boost-type-unreadable' end
+    local params = read(info, 'Params')
+    local serialized = params and snapshot(params)
+    if not serialized and type(params) == 'table' then serialized = params end
+    local paramsSignature = serialized and scalarSignature(serialized)
+    if not paramsSignature then return nil, 'boost-params-not-value-serializable' end
+    -- Prototype is stable for ordinary derived boosts, but a missing or
+    -- temporary prototype must not become an unverified dynamic exception.
+    local prototype = read(info, 'Prototype')
+    local prototypeValue = prototype and tostring(prototype) or ''
+    if not (prototypeValue == '' or prototypeValue:match('^%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$')) then
+        return nil, 'boost-prototype-not-stable'
+    end
+    return boostType .. '|' .. prototypeValue .. '|' .. paramsSignature
+end
+
+-- SE exposes some Boosts entries as native userdata rather than ordinary
+-- Lua tables. Try the declared native BoostEntry fields, a value-serialized
+-- BoostEntry, and finally a direct boost entity handle. An unrecognized entry
+-- still fails closed; never treat an opaque entity ID as boost equivalence.
+local function nativeBoostEntryProbe(entry)
+    local details = {'kind=' .. type(entry)}
+    local typeNameFunction = Ext.Types and read(Ext.Types, 'GetTypeName')
+    if type(typeNameFunction) == 'function' then
+        local ok, typeName = pcall(typeNameFunction, entry)
+        if ok and typeName then details[#details+1] = 'native=' .. tostring(typeName):sub(1, 80) end
+    end
+    local serialized = snapshot(entry)
+    if serialized then
+        local keys = {}
+        for key in pairs(serialized) do
+            if type(key) == 'string' or type(key) == 'number' then
+                keys[#keys+1] = tostring(key)
+            end
+        end
+        table.sort(keys)
+        details[#details+1] = 'serializedFields=' .. table.concat(keys, ','):sub(1, 160)
+    else
+        details[#details+1] = 'serializable=false'
+    end
+    for _, field in ipairs({'Type', 'Boosts', 'Handle', 'Boost', 'Entity', 'BoostInfo'}) do
+        local value = read(entry, field)
+        details[#details+1] = field .. '=' .. type(value)
+    end
+    local ok, entity = pcall(Ext.Entity.Get, entry)
+    details[#details+1] = 'directBoostInfo=' .. tostring(ok and entity ~= nil
+        and component(entity, 'BoostInfo') ~= nil)
+    return table.concat(details, ';')
+end
+
+local function groupBoostSignature(entry, groupIndex)
+    local group = entry
+    local entryType = stableBoostType(read(group, 'Type'))
+    local handles = read(group, 'Boosts')
+    if not entryType or handles == nil then
+        local serialized = snapshot(entry)
+        if serialized then
+            local serializedType = stableBoostType(read(serialized, 'Type'))
+            local serializedHandles = read(serialized, 'Boosts')
+            if serializedType and serializedHandles ~= nil then
+                group, entryType, handles = serialized, serializedType, serializedHandles
+            end
+        end
+    end
+    local count = nativeArrayLength(handles)
+    if entryType and count then
+        local groupSignatures = {}
+        for i = 1, count do
+            local handle = read(handles, i)
+            if handle == nil then return nil, 'boost-handle-missing:' .. groupIndex .. ':' .. i end
+            local signature, why = boostDefinitionSignature(handle)
+            if not signature then
+                return nil, 'boost-group-' .. groupIndex .. '-entry-' .. i .. ':' .. tostring(why)
+            end
+            groupSignatures[#groupSignatures+1] = signature
+        end
+        table.sort(groupSignatures)
+        return entryType .. '=' .. table.concat(groupSignatures, ';'), nil, #groupSignatures
+    end
+    -- An ItemBoosts array may expose the boost handle directly, without a
+    -- nested BoostEntry. A resolvable BoostInfo is required; mere userdata
+    -- or matching handle strings are not sufficient proof.
+    local direct, why = boostDefinitionSignature(entry)
+    if direct then return 'direct=' .. direct, nil, 1 end
+    return nil, 'boost-group-' .. groupIndex .. '-shape-unreadable:'
+        .. nativeBoostEntryProbe(entry) .. ';direct=' .. tostring(why)
+end
+
+local function nativeWeaponBoostSignature(itemEntity)
+    local boosts = component(itemEntity, 'ItemBoosts')
+    if not boosts then return nil, 'component-absent' end
+    local groups = read(boosts, 'Boosts')
+    local count = nativeArrayLength(groups)
+    if not count then
+        return nil, 'boost-groups-unavailable:' .. tostring(type(groups))
+    end
+    local signatures = {}
+    local total = 0
+    for i = 1, count do
+        local entry = read(groups, i)
+        if entry == nil then return nil, 'boost-group-' .. i .. '-absent' end
+        local signature, reason, entries = groupBoostSignature(entry, i)
+        if not signature then return nil, reason end
+        total = total + entries
+        if total > 512 then return nil, 'too-many-boosts' end
+        signatures[#signatures+1] = signature
+    end
+    table.sort(signatures)
+    return table.concat(signatures, '||'), 'groups=' .. count .. ',boosts=' .. total
+end
+
+local function prepareWeaponOptionalEquipAudit(tx, source, destination, name)
+    tx.weaponOptionalBefore = tx.weaponOptionalBefore or {}
+    local original = component(source, name)
+    local target = component(destination, name)
+    local sourceState = original and snapshot(original) or nil
+    if original and not sourceState then
+        return false, 'weapon-native-' .. name .. '-source-snapshot-unavailable'
+    end
+    local created, creationError = false, nil
+    if original and not target then
+        local ok, result = pcall(function() return destination:CreateComponent(name) end)
+        target = component(destination, name)
+        created = ok and target ~= nil
+        if not created then
+            creationError = tostring(result)
+        else
+            local replicated, replicationError = pcall(function() destination:Replicate(name) end)
+            if not replicated then
+                return false, 'weapon-native-' .. name .. '-component-replication-refused:' .. tostring(replicationError)
+            end
+        end
+    end
+    local boostSignature, boostAuditReason
+    if name == 'ItemBoosts' and original then
+        boostSignature, boostAuditReason = nativeWeaponBoostSignature(source)
+        report('WEAPON_BOOST_SOURCE_VALUE_V4 request=' .. tostring(tx.request)
+            .. ' verified=' .. tostring(boostSignature ~= nil)
+            .. ' detail=' .. tostring(boostAuditReason))
+        if not boostSignature then
+            return false, 'weapon-native-ItemBoosts-source-value-audit:' .. tostring(boostAuditReason)
+        end
+    end
+    tx.weaponOptionalBefore[name] = {
+        present = original ~= nil,
+        data = sourceState,
+        boostSignature = boostSignature,
+    }
+    report('WEAPON_OPTIONAL_PRE_EQUIP_V2 request=' .. tostring(tx.request)
+        .. ' name=' .. name .. ' sourcePresent=' .. tostring(original ~= nil)
+        .. ' clonePresent=' .. tostring(target ~= nil)
+        .. ' created=' .. tostring(created)
+        .. ' createError=' .. tostring(creationError)
+        .. ' audit=deferred-until-equipped')
+    -- We cannot conclude missing or different native boost components are a
+    -- loss until BG3 has actually equipped the newly constructed clone.
+    return true, 'weapon-native-' .. name .. '-deferred-until-equipped'
+end
+
 local function equippedSlot(actor, item, slot)
-    slot = slot or itemSlot(item) or 'Breast'
+    slot = osirisSlot(slot or itemSlot(item) or 'Breast')
     local ok, equipped = pcall(Osi.GetEquippedItem, actor, slot)
     return ok and sameEntity(equipped, item)
 end
 
 local function liveChestItem(actor, slot)
-    local ok, equipped = pcall(Osi.GetEquippedItem, actor, slot or 'Breast')
+    local ok, equipped = pcall(Osi.GetEquippedItem, actor, osirisSlot(slot or 'Breast'))
     if ok then return equipped end
 end
+
+local function verifyWeaponOptionalEquipAudit(tx, output)
+    local before = tx.weaponOptionalBefore
+    if type(before) ~= 'table' then return false, 'weapon-native-pre-equip-audit-missing' end
+    local newEntity = entityFor(output)
+    if not newEntity or not equippedSlot(tx.actor, output, tx.slot) then
+        return false, 'weapon-native-post-equip-item-not-equipped'
+    end
+    for _, name in ipairs({'ItemBoosts', 'PassiveContainer', 'StatusImmunities'}) do
+        local baseline = before[name]
+        if not baseline then return false, 'weapon-native-' .. name .. '-baseline-missing' end
+        local liveComponent = component(newEntity, name)
+        local livePresent = liveComponent ~= nil
+        report('WEAPON_OPTIONAL_POST_EQUIP_V2 request=' .. tostring(tx.request)
+            .. ' name=' .. name
+            .. ' sourcePresent=' .. tostring(baseline.present)
+            .. ' clonePresent=' .. tostring(livePresent))
+        if baseline.present ~= livePresent then
+            return false, 'weapon-native-' .. name .. '-equipped-presence-mismatch'
+        end
+        if baseline.present then
+            if name == 'ItemBoosts' then
+                if not baseline.boostSignature then
+                    return false, 'weapon-native-ItemBoosts-source-value-signature-missing'
+                end
+                local nowSignature, detail = nativeWeaponBoostSignature(newEntity)
+                report('WEAPON_BOOST_EQUIPPED_VALUE_V4 request=' .. tostring(tx.request)
+                    .. ' verified=' .. tostring(nowSignature ~= nil)
+                    .. ' detail=' .. tostring(detail)
+                    .. ' matchesSource=' .. tostring(nowSignature ~= nil
+                        and nowSignature == baseline.boostSignature))
+                if not nowSignature then
+                    return false, 'weapon-native-ItemBoosts-output-value-audit:' .. tostring(detail)
+                end
+                if nowSignature ~= baseline.boostSignature then
+                    return false, 'weapon-native-ItemBoosts-value-mismatch'
+                end
+            else
+                local newData = snapshot(liveComponent)
+                if not newData then
+                    return false, 'weapon-native-' .. name .. '-equipped-snapshot-unavailable'
+                end
+                local ok, equal, reason = pcall(equalNativeValues,
+                    baseline.data, newData, name, 0, {count=0}, {})
+                if not ok then
+                    return false, 'weapon-native-' .. name .. '-equipped-audit-error:' .. tostring(equal)
+                end
+                if not equal then
+                    return false, 'weapon-native-' .. name .. '-equipped-not-equivalent:' .. tostring(reason)
+                end
+            end
+        end
+        report('WEAPON_OPTIONAL_POST_EQUIP_MATCH_V2 request=' .. tostring(tx.request)
+            .. ' name=' .. name)
+    end
+    return true
+end
+
 
 local function sameOwner(owner, first, second, third)
     return ownedBy(owner, first)
@@ -693,6 +1538,40 @@ local function verifiedNativeResult(tx)
         and nativeResultMatches(tx, tx.nativeResult)
 end
 
+-- Transmog Enhanced uses RequestCanCombine/RequestProcessed and creates its
+-- own appearance copy instead of requiring a native ItemCombinationResult.
+-- HomeBrew retains the real native-token route whenever available. If a
+-- weapon combination has no recipe result, use the same guarded craft without
+-- inventing any OBJ_Scroll_TransmogToken. Armor never uses this fallback.
+-- A late/conflicting native candidate invalidates the fallback at EVERY gate.
+local function verifiedCraftResultOrScriptedWeapon(tx)
+    if not tx or tx.kind ~= 'craft' then return false end
+    if tx.weaponScriptedFallback == true then
+        return isWeaponSlot(tx.slot) and tx.nativeReplied == true
+            and tx.nativeAccepted == true and tx.nativeCandidate == nil
+            and tx.nativeResult == nil and not tx.rewardConflict
+    end
+    return verifiedNativeResult(tx)
+end
+
+-- A native result is deliberately deleted before the last settlement tick.
+-- verifiedNativeResult() is only valid while that item still exists. At the
+-- post-retirement gate, compare the exact ID verified BEFORE RequestDelete,
+-- and require that same item to be gone. A scripted weapon has no token and
+-- retains its separate no-candidate/no-conflict proof.
+local function verifiedCraftAfterRetirement(tx, nativeResultGone)
+    if not tx or tx.kind ~= 'craft' or nativeResultGone ~= true then return false end
+    if tx.weaponScriptedFallback == true then
+        return verifiedCraftResultOrScriptedWeapon(tx)
+    end
+    return tx.nativeReplied == true and tx.nativeAccepted == true
+        and not tx.rewardConflict
+        and type(tx.nativeRetireIssuedFor) == 'string'
+        and sameEntity(tx.nativeRetireIssuedFor, tx.nativeResult)
+        and sameEntity(tx.nativeRetireIssuedFor, tx.nativeCandidate)
+        and not itemExists(tx.nativeRetireIssuedFor)
+end
+
 local function revokeNativeResult(tx, reason)
     if not tx.nativeResult and tx.nativeCandidate then
         recordNativeResult(tx, tx.nativeCandidate, 'rollback-readback')
@@ -787,6 +1666,7 @@ local function recoverEscrow(tx, reason)
 end
 
 local function finishDenied(tx, reason)
+    releaseCreationStatLease(tx, 'denied:' .. tostring(reason))
     report('REFUSED request=' .. tostring(tx.request) .. ' reason=' .. tostring(reason))
     if tx.escrowMoveRequested then
         if tx.nativeReplied and tx.nativeAccepted then
@@ -834,14 +1714,11 @@ local function settleCraft(tx, spawnedId)
         or not sameOwner(tx.actor, tx.scroll, tx.original, tx.appearance) then
         return finishDenied(tx, 'settle-owner-mismatch')
     end
-    if not donorRootIdentityMatches(spawnedId, tx.donorRoot, tx.originalStat) then
-        return finishDenied(tx, 'settle-source-root-or-stats-drift')
+    if not craftOutputMatches(tx, spawnedId, false) then
+        return finishDenied(tx, 'settle-source-identity-or-appearance-drift')
     end
-    if itemVisualSignature(spawnedId) ~= tx.appliedVisualSignature then
-        return finishDenied(tx, 'settle-appearance-not-retained')
-    end
-    if not verifiedNativeResult(tx) then
-        return finishDenied(tx, 'native-transmog-token-result-not-confirmed')
+    if not verifiedCraftResultOrScriptedWeapon(tx) then
+        return finishDenied(tx, 'weapon-scripted-or-native-result-gate-failed-at-settle')
     end
     local current = liveChestItem(tx.actor, tx.slot)
     report('EQUIP_SETTLE_V7 request=' .. tostring(tx.request)
@@ -873,18 +1750,65 @@ local function settleCraft(tx, spawnedId)
         if not equippedSlot(tx.actor, spawnedId) then
             return finishDenied(tx, 'replacement-not-stably-equipped')
         end
+        if tx.weaponVisualOnly or tx.weaponDonorRoot then
+            local vEntity = entityFor(spawnedId)
+            local runtimeVisual = component(vEntity, 'GameObjectVisual')
+            local visualRoot = read(runtimeVisual, 'RootTemplateId')
+            local cachedTemplate = read(component(vEntity, 'ServerItem'), 'Template')
+            report('WEAPON_RENDER_STATE_PRE_AUDIT_V3 request=' .. tostring(tx.request)
+                .. ' liveVisualRoot=' .. tostring(visualRoot)
+                .. ' cachedModel=' .. tostring(read(cachedTemplate, 'VisualTemplate'))
+                .. ' intendedModel=' .. tostring(weaponModelReference(tx.donorRoot)))
+            -- Native on-equip boosts must be compared only after both items
+            -- have experienced the equip lifecycle. A mismatch still rolls
+            -- back before escrow, so the original item stays recoverable.
+            local optionalOK, optionalWhy = verifyWeaponOptionalEquipAudit(tx, spawnedId)
+            if not optionalOK then
+                return finishDenied(tx, 'weapon-post-equip-audit:' .. tostring(optionalWhy))
+            end
+            -- Equip may rebuild the weapon's GameObjectVisual. Cue it only
+            -- AFTER the native equip settles, then prove no other visual ECS
+            -- fields, source-root identity, or stats were altered.
+            if tx.weaponVisualOnly then
+                local cued, why = cueDonorVisualRoot(spawnedId, tx.sourceRoot, tx.donorRoot)
+                if not cued then return finishDenied(tx, 'weapon-visual-renderer-cue:' .. tostring(why)) end
+                tx.visualCueApplied = true
+                if not craftOutputMatches(tx, spawnedId, true) then
+                    return finishDenied(tx, 'weapon-cue-source-root-or-visual-drift')
+                end
+                report('WEAPON_SOURCE_ROOT_VISUAL_CUE_V1 item=' .. tostring(spawnedId)
+                    .. ' originalRoot=' .. tostring(tx.sourceRoot)
+                    .. ' donorVisualRoot=' .. tostring(tx.donorRoot))
+            else
+                report('WEAPON_DONOR_ROOT_RENDER_V1 item=' .. tostring(spawnedId)
+                    .. ' actualRoot=' .. tostring(root(spawnedId))
+                    .. ' cachedModel=' .. tostring(itemWeaponModelSignature(spawnedId))
+                    .. ' expected=' .. tostring(tx.appliedVisualSignature))
+            end
+        end
+        if tx.weaponSummonedTrial then
+            report('WEAPON_SUMMONED_SETTLE_TRIAL_V1 request=' .. tostring(tx.request)
+                .. ' sourceStillSummoned=' .. tostring(component(entityFor(tx.original), 'IsSummon') ~= nil)
+                .. ' donorStillSummoned=' .. tostring(component(entityFor(tx.appearance), 'IsSummon') ~= nil)
+                .. ' outputSummoned=' .. tostring(component(entityFor(spawnedId), 'IsSummon') ~= nil)
+                .. ' sourceExists=' .. tostring(itemExists(tx.original))
+                .. ' donorExists=' .. tostring(itemExists(tx.appearance)))
+        end
         if not itemExists(tx.original) or not itemExists(tx.appearance)
             or not itemExists(tx.scroll) or not ownedBy(tx.actor, spawnedId)
-            or not donorRootIdentityMatches(spawnedId, tx.donorRoot, tx.originalStat)
-            or itemVisualSignature(spawnedId) ~= tx.appliedVisualSignature then
+            or not craftOutputMatches(tx, spawnedId, tx.weaponVisualOnly) then
             return finishDenied(tx, 'final-readback-failed')
         end
         local groupOK, groupWhy = sameProficiency(tx.original, spawnedId, tx.sourceProficiency)
         if not groupOK then return finishDenied(tx, 'equipped-proficiency-mismatch:' .. tostring(groupWhy)) end
+        if isWeaponSlot(tx.slot) then
+            local same, reason = verifyCraftWeapon(tx, spawnedId)
+            if not same then return finishDenied(tx, 'equipped-weapon-mechanics:' .. tostring(reason)) end
+        end
         -- Treat original-item storage as a separate, audited phase. Never
         -- retire the native result until the protected original is stored.
-        if not verifiedNativeResult(tx) then
-            return finishDenied(tx, 'native-transmog-token-result-missing-before-escrow')
+        if not verifiedCraftResultOrScriptedWeapon(tx) then
+            return finishDenied(tx, 'weapon-scripted-or-native-result-gate-failed-before-escrow')
         end
         if not tx.escrow or not itemExists(tx.escrow) then
             return finishDenied(tx, 'escrow-holder-disappeared-before-move')
@@ -911,28 +1835,45 @@ local function settleCraft(tx, spawnedId)
                 .. ' donorPresent=' .. tostring(itemExists(tx.appearance))
                 .. ' scrollPresent=' .. tostring(itemExists(tx.scroll)))
             if not stored or not equipped or not itemExists(tx.appearance)
-                or not verifiedNativeResult(tx)
+                or not verifiedCraftResultOrScriptedWeapon(tx)
                 or not itemExists(tx.scroll) or not ownedBy(tx.actor, spawnedId)
-                or not donorRootIdentityMatches(spawnedId, tx.donorRoot, tx.originalStat)
-                or itemVisualSignature(spawnedId) ~= tx.appliedVisualSignature then
+                or not craftOutputMatches(tx, spawnedId, tx.weaponVisualOnly) then
                 return finishDenied(tx, 'escrow-or-equipment-settlement-failed')
             end
             local groupOK, groupWhy = sameProficiency(tx.original, spawnedId, tx.sourceProficiency)
             if not groupOK then return finishDenied(tx, 'escrow-proficiency-mismatch:' .. tostring(groupWhy)) end
-            -- The native result is a UI-success artifact, NOT a new free tool.
-            -- Delete only its exact captured entity, never an existing token or scroll.
-            if not verifiedNativeResult(tx) or not itemExists(tx.scroll)
-                or not scrollMatches(tx.scroll) or not ownedBy(tx.actor, tx.scroll) then
-                return finishDenied(tx, 'reusable-tool-or-native-result-lost-before-cleanup')
+            if isWeaponSlot(tx.slot) then
+                local same, reason = verifyCraftWeapon(tx, spawnedId)
+                if not same then return finishDenied(tx, 'escrow-weapon-mechanics:' .. tostring(reason)) end
             end
-            local retired = discard(tx.nativeResult)
-            report('NATIVE_RESULT_RETIRE_V15 request=' .. tostring(tx.request)
-                .. ' item=' .. tostring(tx.nativeResult)
-                .. ' sent=' .. tostring(retired) .. ' tool=' .. tostring(tx.scroll))
-            if not retired then return finishDenied(tx, 'native-result-retire-command-failed') end
+            -- A real native token is retired by its verified identity. Scripted
+            -- recipe fallback has NO result token and must never create, find,
+            -- claim, or delete one. The reusable input scroll stays untouched.
+            if not verifiedCraftResultOrScriptedWeapon(tx) or not itemExists(tx.scroll)
+                or not scrollMatches(tx.scroll) or not ownedBy(tx.actor, tx.scroll) then
+                return finishDenied(tx, 'reusable-tool-or-craft-result-gate-lost-before-cleanup')
+            end
+            if tx.weaponScriptedFallback then
+                report('WEAPON_SCRIPTED_NO_TOKEN_CLEANUP_V1 request=' .. tostring(tx.request)
+                    .. ' tool=' .. tostring(tx.scroll)
+                    .. ' noNativeToken=true originalStored=' .. tostring(stored))
+            else
+                local retired = discard(tx.nativeResult)
+                report('NATIVE_RESULT_RETIRE_V15 request=' .. tostring(tx.request)
+                    .. ' item=' .. tostring(tx.nativeResult)
+                    .. ' sent=' .. tostring(retired) .. ' tool=' .. tostring(tx.scroll))
+                if not retired then return finishDenied(tx, 'native-result-retire-command-failed') end
+                -- Verified before deletion by the common pre-cleanup gate.
+                -- Seal the exact confirmed token ID only after RequestDelete
+                -- dispatched successfully; it must be absent at final settle.
+                tx.nativeRetireIssuedFor = tx.nativeResult
+            end
             local payTimer, payError = pcall(Ext.Timer.WaitFor, 400, function()
                 if waiting ~= tx then return end
-                local resultRemoved = not itemExists(tx.nativeResult)
+                local resultRemoved = tx.weaponScriptedFallback and
+                    tx.nativeResult == nil and tx.nativeCandidate == nil
+                    and not tx.rewardConflict or
+                    (not tx.weaponScriptedFallback and not itemExists(tx.nativeResult))
                 local toolRetained = itemExists(tx.scroll) and scrollMatches(tx.scroll)
                     and ownedBy(tx.actor, tx.scroll)
                 local sourceStored = itemExists(tx.original) and heldBy(tx.escrow, tx.original)
@@ -944,9 +1885,17 @@ local function settleCraft(tx, spawnedId)
                     .. ' donorPresent=' .. tostring(itemExists(tx.appearance))
                     .. ' cloneEquipped=' .. tostring(stillEquipped)
                     .. ' cloneStat=' .. tostring(installedStat(spawnedId)))
-                if not resultRemoved then return finishDenied(tx, 'native-result-remains-after-cleanup') end
-                if not donorRootIdentityMatches(spawnedId, tx.donorRoot, tx.originalStat)
-                    or itemVisualSignature(spawnedId) ~= tx.appliedVisualSignature then
+                local completionGate = verifiedCraftAfterRetirement(tx, resultRemoved)
+                report('POSTCRAFT_RESULT_GATE_V2 request=' .. tostring(tx.request)
+                    .. ' mode=' .. (tx.weaponScriptedFallback and 'scripted-no-token' or 'native-retired-token')
+                    .. ' tokenGone=' .. tostring(resultRemoved)
+                    .. ' authorized=' .. tostring(completionGate)
+                    .. ' verifiedToken=' .. tostring(tx.nativeRetireIssuedFor)
+                    .. ' candidate=' .. tostring(tx.nativeCandidate))
+                if not completionGate then
+                    return finishDenied(tx, 'native-result-or-scripted-gate-unsafe-after-cleanup')
+                end
+                if not craftOutputMatches(tx, spawnedId, tx.weaponVisualOnly) then
                     return finishDenied(tx, 'post-craft-source-identity-or-appearance-drift')
                 end
                 if not toolRetained or not sourceStored or not stillEquipped
@@ -958,9 +1907,14 @@ local function settleCraft(tx, spawnedId)
                 end
                 local groupOK, groupWhy = sameProficiency(tx.original, spawnedId, tx.sourceProficiency)
                 if not groupOK then return finishDenied(tx, 'final-proficiency-mismatch:' .. tostring(groupWhy)) end
+                if isWeaponSlot(tx.slot) then
+                    local same, reason = verifyCraftWeapon(tx, spawnedId)
+                    if not same then return finishDenied(tx, 'final-weapon-mechanics:' .. tostring(reason)) end
+                end
                 local saved, saveReason = SavedGameplay.AddTransmog(spawnedId, {
                     Original=tx.original, DonorRoot=tx.donorRoot, SourceRoot=tx.sourceRoot,
-                    VisualMode='DonorRootProficiencyV2',
+                    VisualMode=tx.weaponVisualOnly and 'SourceRootVisualOnlyV1'
+                        or (tx.weaponDonorRoot and 'DonorRootWeaponV2' or 'DonorRootProficiencyV2'),
                     SourceStats=tx.originalStat, SourceProficiency=tx.sourceProficiency,
                     Actor=tx.actor, Escrow=tx.escrow, Slot=tx.slot, Trial=true
                 })
@@ -971,10 +1925,19 @@ local function settleCraft(tx, spawnedId)
                     report('ESCROW_CRITICAL_V19 ledger-persist-failed:' .. tostring(saveReason) .. ';do-not-save')
                     return
                 end
-                report('CRAFT_REUSABLE_VERIFIED_V15 request=' .. tostring(tx.request)
-                    .. ' tool=' .. tostring(tx.scroll)
-                    .. ' nativeResultRetired=' .. tostring(tx.nativeResult)
-                    .. ' source=' .. tostring(tx.nativeResultSource))
+                if tx.weaponScriptedFallback then
+                    report('CRAFT_SCRIPTED_WEAPON_VERIFIED_V1 request=' .. tostring(tx.request)
+                        .. ' realNativeResult=false originalInEscrow=true'
+                        .. ' owner=' .. tostring(tx.actor)
+                        .. ' source=' .. tostring(tx.originalStat)
+                        .. ' donor=' .. tostring(tx.donorStat)
+                        .. ' transformed=' .. tostring(spawnedId))
+                else
+                    report('CRAFT_REUSABLE_VERIFIED_V15 request=' .. tostring(tx.request)
+                        .. ' tool=' .. tostring(tx.scroll)
+                        .. ' nativeResultRetired=' .. tostring(tx.nativeResult)
+                        .. ' source=' .. tostring(tx.nativeResultSource))
+                end
                 report('CRAFT_VERIFIED_ESCROW_V8 original=' .. tx.original
                     .. ' transformed=' .. spawnedId .. ' donor=' .. tx.appearance
                     .. ' holder=' .. tx.escrow)
@@ -991,6 +1954,9 @@ end
 
 local function applyCraft(tx, spawnedId)
     if waiting ~= tx then return end
+    if creationStatLease and creationStatLease.tx == tx then
+        return finishDenied(tx, 'weapon-creation-stat-root-still-overridden')
+    end
     tx.spawn = spawnedId
     local original = entityFor(tx.original)
     local newItem = entityFor(spawnedId)
@@ -1007,36 +1973,132 @@ local function applyCraft(tx, spawnedId)
     if not serverItem then return finishDenied(tx, 'spawned-server-item-missing') end
     local create = read(serverItem, 'CreateCacheTemplate')
     if type(create) ~= 'function' then return finishDenied(tx, 'per-instance-template-unavailable') end
-    local made = pcall(function() serverItem:CreateCacheTemplate() end)
+    -- For the exact-pair probe, a PRIVATE cache was created while the
+    -- source stat was still active on the donor template. Re-creating that
+    -- cache after restoring the shared donor template would defeat the test.
+    local made = tx.creationPrivateCacheReady == true
+    if not made then
+        made = pcall(function() serverItem:CreateCacheTemplate() end)
+    end
     if not made then return finishDenied(tx, 'per-instance-template-refused') end
     local cache = read(serverItem, 'Template')
     if not cache then return finishDenied(tx, 'per-instance-template-missing') end
-    -- Use the donor's actual root for its original worn visuals, as in the
-    -- previously in-game-proven transmog path. The cache is item-specific.
-    local donorBefore = snapshot(read(read(cache, 'Equipment'), 'Visuals'))
-    tx.appliedVisualSignature = donorBefore and scalarSignature(donorBefore)
-    if not tx.appliedVisualSignature or root(spawnedId) ~= tx.donorRoot then
-        return finishDenied(tx, 'donor-root-appearance-or-template-unavailable')
+    if tx.weaponVisualOnly then
+        if not sourceRootIdentityMatches(spawnedId, tx.sourceRoot, tx.originalStat)
+            or tostring(read(cache, 'Stats')) ~= tx.originalStat then
+            return finishDenied(tx, 'weapon-source-root-or-stat-before-visual-transfer')
+        end
+        local sourceStatsBefore = tostring(read(cache, 'Stats'))
+        local visualOK, signature = transplantDonorWeaponModel(cache, tx.donorRoot)
+        if not visualOK then
+            return finishDenied(tx, 'weapon-model-transfer-refused:' .. tostring(signature))
+        end
+        tx.appliedVisualSignature = signature
+        if tostring(read(cache, 'Stats')) ~= sourceStatsBefore
+            or not craftOutputMatches(tx, spawnedId, false) then
+            return finishDenied(tx, 'weapon-source-root-or-visual-write-readback-mismatch')
+        end
+        report('WEAPON_SOURCE_ROOT_TEMPLATE_V1 item=' .. tostring(spawnedId)
+            .. ' sourceRoot=' .. tostring(tx.sourceRoot)
+            .. ' visualFrom=' .. tostring(tx.donorRoot)
+            .. ' stat=' .. tostring(tx.originalStat))
+    elseif tx.weaponDonorRoot then
+        if root(spawnedId) ~= tx.donorRoot then
+            return finishDenied(tx, 'weapon-donor-root-spawn-mismatch')
+        end
+        local donorModel = weaponModelReference(tx.donorRoot)
+        tx.appliedVisualSignature = weaponModelSignature(donorModel)
+        if not tx.appliedVisualSignature or itemWeaponModelSignature(spawnedId) ~= tx.appliedVisualSignature then
+            return finishDenied(tx, 'weapon-donor-root-model-unavailable')
+        end
+        local written, reason = pcall(function() cache.Stats = tx.originalStat end)
+        if not written or tostring(read(cache, 'Stats')) ~= tx.originalStat
+            or not donorRootIdentityMatches(spawnedId, tx.donorRoot, tx.originalStat) then
+            return finishDenied(tx, 'weapon-donor-root-source-stat-install-refused:' .. tostring(reason))
+        end
+        if creationStatProbePair(tx) then
+            report('WEAPON_CREATION_STAT_OUTPUT_V1 request=' .. tostring(tx.request)
+                .. ' originalStat=' .. tostring(tx.originalStat)
+                .. ' engineStat=' .. tostring(installedStat(spawnedId))
+                .. ' templateStat=' .. tostring(stat(spawnedId))
+                .. ' donorRootRestored=' .. tostring(tx.creationStatReleased == true)
+                .. ' privateCache=' .. tostring(tx.creationPrivateCacheReady == true))
+            if not tx.creationStatReleased or tx.creationStatRestoreFailed then
+                return finishDenied(tx, 'weapon-creation-stat-lease-not-released')
+            end
+        end
+        report('WEAPON_DONOR_ROOT_TEMPLATE_V1 item=' .. tostring(spawnedId)
+            .. ' donorRoot=' .. tostring(tx.donorRoot)
+            .. ' sourceRoot=' .. tostring(tx.sourceRoot)
+            .. ' model=' .. tostring(donorModel)
+            .. ' sourceStat=' .. tostring(tx.originalStat))
+    else
+        -- Unchanged, previously working armour route: use the donor root,
+        -- cache its visuals, then install the source stat on that instance.
+        local donorBefore = snapshot(read(read(cache, 'Equipment'), 'Visuals'))
+        tx.appliedVisualSignature = donorBefore and scalarSignature(donorBefore)
+        if not tx.appliedVisualSignature or root(spawnedId) ~= tx.donorRoot then
+            return finishDenied(tx, 'donor-root-appearance-or-template-unavailable')
+        end
+        local wrote, statErr = pcall(function() cache.Stats = tx.originalStat end)
+        if not wrote or tostring(read(cache, 'Stats')) ~= tx.originalStat then
+            return finishDenied(tx, 'source-stat-instance-override-refused:' .. tostring(statErr))
+        end
+        if not donorRootIdentityMatches(spawnedId, tx.donorRoot, tx.originalStat)
+            or itemVisualSignature(spawnedId) ~= tx.appliedVisualSignature then
+            return finishDenied(tx, 'donor-visual-or-source-stat-readback-failed')
+        end
     end
-    local wrote, statErr = pcall(function() cache.Stats = tx.originalStat end)
-    if not wrote or tostring(read(cache, 'Stats')) ~= tx.originalStat then
-        return finishDenied(tx, 'source-stat-instance-override-refused:' .. tostring(statErr))
-    end
-    if not donorRootIdentityMatches(spawnedId, tx.donorRoot, tx.originalStat)
-        or itemVisualSignature(spawnedId) ~= tx.appliedVisualSignature then
-        return finishDenied(tx, 'donor-visual-or-source-stat-readback-failed')
-    end
-    for _, name in ipairs(REQUIRED) do
+    for _, name in ipairs(requiredForSlot(tx.slot)) do
         local componentIsPresent = component(original, name) ~= nil
         if not componentIsPresent then return finishDenied(tx, 'source-critical-component-missing:' .. name) end
-        local ok, why = syncComponent(original, newItem, name)
-        report('COMPONENT ' .. name .. '=' .. why)
+        local ok, why
+        if name == 'Weapon' and tx.weaponVisualOnly then
+            ok, why = sameWeaponMechanics(tx.original, spawnedId)
+            if ok then why = 'source-root-native-weapon-preserved' end
+        elseif name == 'Weapon' and tx.weaponDonorRoot then
+            ok, why = copyDonorWeaponNative(original, newItem, tx.original, spawnedId)
+        else
+            ok, why = syncComponent(original, newItem, name)
+        end
+        report('COMPONENT ' .. name .. '=' .. tostring(why))
         if not ok then return finishDenied(tx, why) end
     end
     for _, name in ipairs(OPTIONAL) do
-        local ok, why = syncComponent(original, newItem, name)
-        report('COMPONENT ' .. name .. '=' .. why)
+        local ok, why
+        if (tx.weaponVisualOnly or tx.weaponDonorRoot) and (name == 'ItemBoosts'
+            or name == 'PassiveContainer' or name == 'StatusImmunities') then
+            ok, why = prepareWeaponOptionalEquipAudit(tx, original, newItem, name)
+        else
+            ok, why = syncComponent(original, newItem, name)
+        end
+        report('COMPONENT ' .. name .. '=' .. tostring(why))
         if not ok then return finishDenied(tx, why) end
+    end
+    if isWeaponSlot(tx.slot) then
+        local same, reason = verifyCraftWeapon(tx, spawnedId)
+        if not same then return finishDenied(tx, 'weapon-copy-pre-equip:' .. tostring(reason)) end
+    end
+    if tx.weaponVisualOnly then
+        -- A source-root weapon can retain the source renderer presentation
+        -- even after its private VisualTemplate changes. Seed the private
+        -- visual component before BG3 first equips the replacement; the
+        -- existing after-equip cue and all mechanical audits remain intact.
+        local preVisual = component(newItem, 'GameObjectVisual')
+        if preVisual then
+            local beforeRoot = tostring(read(preVisual, 'RootTemplateId') or '')
+            local seeded, seedWhy = cueDonorVisualRoot(spawnedId, tx.sourceRoot, tx.donorRoot)
+            report('WEAPON_PRE_EQUIP_VISUAL_SEED_V1 request=' .. tostring(tx.request)
+                .. ' present=true initialRoot=' .. beforeRoot
+                .. ' seeded=' .. tostring(seeded)
+                .. ' readbackRoot=' .. tostring(read(preVisual, 'RootTemplateId'))
+                .. (seeded and '' or (' reason=' .. tostring(seedWhy))))
+            -- Do not turn an unavailable early renderer into a new preflight
+            -- blocker. The verified post-equip cue still owns the transaction.
+        else
+            report('WEAPON_PRE_EQUIP_VISUAL_SEED_V1 request=' .. tostring(tx.request)
+                .. ' present=false seeded=false')
+        end
     end
     local profOk, profWhy = synchronizeNativeProficiency(original, newItem, tx.originalStat)
     if not profOk then return finishDenied(tx, 'proficiency-sync-refused:' .. tostring(profWhy)) end
@@ -1102,6 +2164,10 @@ local function applyCraft(tx, spawnedId)
 end
 
 local function startCraft(actor, scroll, target, donor, request)
+    if creationStatLease then
+        report('WEAPON_CREATION_STAT_GLOBAL_LOCK_V1 request=' .. tostring(request))
+        return respond(actor, request, false)
+    end
     if waiting then return respond(actor, request, false) end
     -- Treat the equipped chest piece as the mechanical source, regardless of
     -- which of the two armor boxes it occupies. Refuse ambiguous/unworn pairs.
@@ -1121,11 +2187,29 @@ local function startCraft(actor, scroll, target, donor, request)
     end
     local tx = {actor=actor, scroll=scroll, original=target, appearance=donor,
         request=request, kind='craft', oldEquipped=equippedSlot(actor, target)}
+    if isWeaponSlot(itemSlot(target)) then
+        report('WEAPON_SLOT_BRIDGE_V1 request=' .. tostring(request)
+            .. ' raw=' .. tostring(read(component(entityFor(target), 'Equipable'), 'Slot'))
+            .. ' osiris=' .. tostring(itemSlot(target))
+            .. ' sourceEquipped=' .. tostring(tx.oldEquipped))
+    end
     report('INITIAL_EQUIP_V7 request=' .. tostring(request)
         .. ' chest=' .. tostring(liveChestItem(actor, itemSlot(target)))
         .. ' targetWasEquipped=' .. tostring(tx.oldEquipped))
     if scroll == target or scroll == donor or target == donor then
         return finishDenied(tx, 'ingredients-not-distinct')
+    end
+    -- Only an actually worn, exactly identified slot may be replaced.
+    -- In particular, Osi.Equip has no slot argument: an ordinary mainhand
+    -- weapon worn in an offhand slot cannot be safely auto-re-equipped here.
+    -- Refuse it instead of risking displacement of the other hand's gear.
+    if isWeaponSlot(itemSlot(target)) then
+        local main = itemSlot(target)
+        local alternate = main == 'Melee Main Weapon' and 'Melee Offhand Weapon'
+            or main == 'Ranged Main Weapon' and 'Ranged Offhand Weapon' or nil
+        if alternate and equippedSlot(actor, target, alternate) then
+            return finishDenied(tx, 'offhand-weapon-requires-slot-specific-equip')
+        end
     end
     -- Keep the v10 verified assumption: only replace equipment already worn by
     -- the actor, so a change is observable and no unrelated slot is displaced.
@@ -1169,17 +2253,40 @@ local function startCraft(actor, scroll, target, donor, request)
     local countOk, count = pcall(Osi.GetStackAmount, scroll)
     if not countOk or count ~= 1 then return finishDenied(tx, 'scroll-must-be-single-item-stack') end
     local a, b = entityFor(target), entityFor(donor)
-    if not a or not b or component(a, 'IsSummon') or component(b, 'IsSummon') then
-        return finishDenied(tx, 'unavailable-or-summoned-equipment')
+    if not a or not b then
+        return finishDenied(tx, 'equipment-entity-unavailable')
     end
-    local targetSlot = read(component(a, 'Equipable'), 'Slot')
-    local donorSlot = read(component(b, 'Equipable'), 'Slot')
-    if not supportedSlot(targetSlot) or tostring(targetSlot) ~= tostring(donorSlot) then
+    local sourceSummoned = component(a, 'IsSummon') ~= nil
+    local donorSummoned = component(b, 'IsSummon') ~= nil
+    if sourceSummoned or donorSummoned then
+        -- Explicit disposable-save experiment: allow summoned WEAPONS on
+        -- EITHER side only. Armor and shields keep their prior restriction.
+        if not isWeaponSlot(itemSlot(target)) or not component(a, 'Weapon')
+            or not component(b, 'Weapon') or component(a, 'Armor')
+            or component(b, 'Armor') then
+            return finishDenied(tx, 'summoned-nonweapon-equipment-blocked')
+        end
+        tx.weaponSummonedTrial = true
+        report('WEAPON_SUMMONED_INGREDIENTS_TRIAL_V1 request=' .. tostring(request)
+            .. ' sourceSummoned=' .. tostring(sourceSummoned)
+            .. ' donorSummoned=' .. tostring(donorSummoned)
+            .. ' mode=experimental-both-ends-no-auto-rollback-override')
+    end
+    local targetSlot = osirisSlot(read(component(a, 'Equipable'), 'Slot'))
+    local donorSlot = osirisSlot(read(component(b, 'Equipable'), 'Slot'))
+    if not supportedSlot(targetSlot) or targetSlot ~= donorSlot then
         return finishDenied(tx, 'unsupported-or-mismatched-equipment-slots')
     end
-    tx.slot = tostring(targetSlot)
+    tx.slot = targetSlot
     report('SLOT_PREFLIGHT_V11 request=' .. tostring(request) .. ' slot=' .. tx.slot)
-    if not component(a, 'Armor') then return finishDenied(tx, 'original-is-not-armor') end
+    if isWeaponSlot(tx.slot) then
+        if not component(a, 'Weapon') or not component(b, 'Weapon')
+            or component(a, 'Armor') or component(b, 'Armor') then
+            return finishDenied(tx, 'both-ingredients-must-be-weapons-not-shields')
+        end
+    elseif not component(a, 'Armor') then
+        return finishDenied(tx, 'original-is-not-armor')
+    end
     local originalStat = installedStat(target)
     local donorStat = installedStat(donor)
     if not originalStat or not donorStat then
@@ -1188,7 +2295,19 @@ local function startCraft(actor, scroll, target, donor, request)
     if originalStat ~= stat(target) or donorStat ~= stat(donor) then
         return finishDenied(tx, 'runtime-and-root-stats-disagree')
     end
+    if isWeaponSlot(tx.slot) then
+        local compatible, reason, crossProfile = compatibleWeaponDonor(target, donor, tx.slot, originalStat, donorStat)
+        if not compatible then return finishDenied(tx, 'weapon-donor-preflight:' .. tostring(reason)) end
+        tx.weaponCrossProfile = crossProfile == true
+        report('WEAPON_COMPATIBLE_V1 slot=' .. tx.slot .. ' class=' .. tostring(reason)
+            .. ' crossProfile=' .. tostring(tx.weaponCrossProfile)
+            .. ' sourceSummoned=' .. tostring(sourceSummoned)
+            .. ' donorSummoned=' .. tostring(donorSummoned))
+    end
+    tx.weaponVisualOnly = false -- Legacy saved source-root experiments remain supported.
+    tx.weaponDonorRoot = isWeaponSlot(tx.slot)
     tx.originalStat = originalStat
+    tx.donorStat = donorStat
     tx.sourceProficiency = proficiencySignature(target)
     if not tx.sourceProficiency then
         return finishDenied(tx, 'source-proficiency-stats-unavailable')
@@ -1198,9 +2317,26 @@ local function startCraft(actor, scroll, target, donor, request)
     if not tx.sourceRoot or not tx.donorRoot or tx.donorRoot == tx.sourceRoot then
         return finishDenied(tx, 'same-appearance-or-invalid-template')
     end
+    if tx.weaponDonorRoot then
+        report('WEAPON_CREATION_STAT_PAIR_V2 request=' .. tostring(request)
+            .. ' source=' .. tostring(tx.originalStat)
+            .. ' donor=' .. tostring(tx.donorStat)
+            .. ' active=' .. tostring(creationStatProbePair(tx))
+            .. ' summonedTrial=' .. tostring(tx.weaponSummonedTrial == true)
+            .. ' crossProfile=' .. tostring(tx.weaponCrossProfile == true))
+    end
     -- Require donor visuals before approving the native recipe, avoiding
     -- an avoidable post-approval failure on exotic/modded armor.
-    local visuals, visualReason = donorVisualData(tx.donorRoot)
+    local visuals, visualReason
+    if tx.weaponVisualOnly or tx.weaponDonorRoot then
+        visuals, visualReason = weaponModelReference(tx.donorRoot)
+        report('WEAPON_MODEL_PREFLIGHT_V1 request=' .. tostring(request)
+            .. ' donorRoot=' .. tostring(tx.donorRoot)
+            .. ' visualTemplate=' .. tostring(visuals)
+            .. ' reason=' .. tostring(visualReason))
+    else
+        visuals, visualReason = donorVisualData(tx.donorRoot)
+    end
     if not visuals then return finishDenied(tx, 'donor-visual-preflight:' .. tostring(visualReason)) end
     local escrow, escrowReason = escrowHolder(actor)
     report('ESCROW_PREFLIGHT_V8 request=' .. tostring(request)
@@ -1249,12 +2385,44 @@ local function startCraft(actor, scroll, target, donor, request)
         if not verifiedNativeResult(tx) and tx.nativeCandidate then
             recordNativeResult(tx, tx.nativeCandidate, 'bounded-inventory-settlement')
         end
-        if verifiedNativeResult(tx) then
+        if verifiedCraftResultOrScriptedWeapon(tx) then
             report('SPAWN_DEFERRED_V14 request=' .. tostring(tx.request)
                 .. ' attempts=' .. tostring(attempt)
-                .. ' nativeResult=' .. tostring(tx.nativeResult))
-            local ok, errorMessage = pcall(Osi.TemplateAddTo, tx.donorRoot, actor, 1, 0)
-            if not ok then finishDenied(tx, 'spawn-dispatch-failed:' .. tostring(errorMessage)) end
+                .. ' nativeResult=' .. tostring(tx.nativeResult)
+                .. ' scriptedWeapon=' .. tostring(tx.weaponScriptedFallback == true))
+            local spawnRoot = tx.weaponVisualOnly and tx.sourceRoot or tx.donorRoot
+            tx.spawnIssued = true
+            report('SPAWN_ROOT_V1 mode=' .. (tx.weaponVisualOnly and 'weapon-source'
+                    or (tx.weaponDonorRoot and 'weapon-donor' or 'armor-donor'))
+                .. ' root=' .. tostring(spawnRoot))
+            -- Exact-pair creation-time diagnostic. All other weapons and
+            -- armor take the byte-identical original spawn path.
+            if creationStatProbePair(tx) then
+                local armed, armReason = acquireCreationStatLease(tx)
+                if not armed then
+                    return finishDenied(tx, 'weapon-creation-stat-arm:' .. tostring(armReason))
+                end
+            end
+            local ok, errorMessage = pcall(Osi.TemplateAddTo, spawnRoot, actor, 1, 0)
+            if not ok then
+                return finishDenied(tx, 'spawn-dispatch-failed:' .. tostring(errorMessage))
+            end
+            if creationStatProbePair(tx) and creationStatLease and creationStatLease.tx == tx then
+                -- TemplateAddedTo can be delayed; never retain the shared
+                -- root mutation indefinitely. A failure remains fail-closed.
+                local timed, timeError = pcall(Ext.Timer.WaitFor, 1100, function()
+                    if creationStatLease and creationStatLease.tx == tx then
+                        local restored = releaseCreationStatLease(tx, 'spawn-result-timeout')
+                        if waiting == tx then
+                            finishDenied(tx, restored and 'weapon-creation-stat-spawn-timeout'
+                                or 'weapon-creation-stat-critical-restore-failed')
+                        end
+                    end
+                end)
+                if not timed then
+                    return finishDenied(tx, 'creation-stat-timeout-registration-failed:' .. tostring(timeError))
+                end
+            end
             return
         end
         report('NATIVE_RESULT_PENDING_V14 request=' .. tostring(tx.request)
@@ -1264,6 +2432,24 @@ local function startCraft(actor, scroll, target, donor, request)
             .. ' conflict=' .. tostring(tx.rewardConflict))
         if tx.rewardConflict then return finishDenied(tx, 'conflicting-native-results') end
         if attempt >= 6 then
+            -- The reference mod uses a direct Osiris-crafted replacement even
+            -- without a recipe result. Here we wait for a genuine native token
+            -- first, then offer a weapon-only, user-approved, audited fallback.
+            -- No candidate means we know no native token to retire; we never
+            -- synthesize a token or scan the inventory for one.
+            if tx.kind == 'craft' and isWeaponSlot(tx.slot)
+                and tx.nativeReplied == true and tx.nativeAccepted == true
+                and tx.nativeCandidate == nil and tx.nativeResult == nil
+                and not tx.rewardConflict
+                and sameOwner(tx.actor, tx.scroll, tx.original, tx.appearance)
+                and itemExists(tx.scroll) and scrollMatches(tx.scroll) then
+                tx.weaponScriptedFallback = true
+                report('WEAPON_GENERIC_SCRIPTED_RECIPE_V1 request=' .. tostring(tx.request)
+                    .. ' recipeResult=none actorApproved=true source=' .. tostring(tx.originalStat)
+                    .. ' donor=' .. tostring(tx.donorStat)
+                    .. ' nativeTokenSynthesized=false nativeRecipeWaits=' .. tostring(attempt))
+                return afterNativeResult(attempt)
+            end
             return finishDenied(tx, 'native-transmog-token-ui-result-not-seen')
         end
         local scheduled, why = pcall(Ext.Timer.WaitFor, 440, function()
@@ -1311,7 +2497,14 @@ local function startRevert(actor, scroll, output, request)
     if not supportedSlot(slot) or slot ~= itemSlot(record.Original)
         or (record.Slot and record.Slot ~= slot)
         or stat(record.Original) ~= record.SourceStats
-        or installedStat(record.Original) ~= record.SourceStats then
+        or installedStat(record.Original) ~= record.SourceStats
+        or (isWeaponSlot(slot)
+            and (not isDonorWeaponMode(record.VisualMode)
+                and record.VisualMode ~= 'SourceRootVisualOnlyV1'
+                or not component(entityFor(output), 'Weapon')
+                or not component(entityFor(record.Original), 'Weapon')
+                or component(entityFor(output), 'Armor')))
+        or (not isWeaponSlot(slot) and isDonorWeaponMode(record.VisualMode)) then
         report('REVERT_REFUSED_V11 reason=slot-or-source-mechanics-invalid')
         return respond(actor, request, false)
     end
@@ -1322,13 +2515,76 @@ local function startRevert(actor, scroll, output, request)
         -- It is still safe to revert an unequipped item; no equipment is moved.
         if worn then return respond(actor, request, false) end
     end
+    -- Preserve both weapon slots during reversion, just as the load guard
+    -- preserves them during restoration. BG3 can promote an offhand item into
+    -- the main hand when the latter is explicitly unequipped. Instead, where
+    -- another weapon occupies the paired slot, equip the REAL original
+    -- directly over its appearance copy after recovering it from escrow.
+    local handPairs = {
+        ['Melee Main Weapon']='Melee Offhand Weapon',
+        ['Melee Offhand Weapon']='Melee Main Weapon',
+        ['Ranged Main Weapon']='Ranged Offhand Weapon',
+        ['Ranged Offhand Weapon']='Ranged Main Weapon',
+    }
+    local pairedSlot = worn and handPairs[slot] or nil
+    local pairedItem = pairedSlot and liveChestItem(actor, pairedSlot) or nil
+    -- Generic Osiris Equip has no offhand-specific destination. Never risk
+    -- moving an occupied main-hand weapon when reverting an offhand source.
+    if worn and (slot == 'Melee Offhand Weapon' or slot == 'Ranged Offhand Weapon')
+        and pairedItem and not isNullItem(pairedItem) and itemExists(pairedItem) then
+        report('REVERT_REFUSED_OFFHAND_PAIR_V1 reason=slot-specific-equip-unavailable')
+        return respond(actor, request, false)
+    end
+    local preservePair = (slot == 'Melee Main Weapon' or slot == 'Ranged Main Weapon')
+        and pairedSlot ~= nil and pairedItem ~= nil
+        and not isNullItem(pairedItem) and itemExists(pairedItem)
+        and not sameEntity(pairedItem, output)
     local tx = {actor=actor, scroll=scroll, output=output, original=record.Original,
         escrow=record.Escrow, request=request, slot=slot, oldEquipped=worn,
-        kind='revert', record=record, originalMoved=false}
+        kind='revert', record=record, originalMoved=false,
+        preservePair=preservePair, pairedSlot=pairedSlot,
+        pairedItem=preservePair and pairedItem or nil}
     waiting = tx
+    local function pairedHandStillMatches()
+        return not tx.preservePair
+            or (itemExists(tx.pairedItem)
+                and sameEntity(liveChestItem(actor, tx.pairedSlot), tx.pairedItem))
+    end
+    -- BG3 sometimes approves the native weapon-category reversion request
+    -- without emitting a corresponding Combined/TemplateCombined token. A
+    -- bounded, weapon-only fallback can restore the ACTUAL escrowed item using
+    -- the explicit player RequestCanCombine approval, never a guessed token.
+    -- Any observed token candidate must still pass the original strict gate.
+    -- Armour continues to require its proven native result token.
+    local function reversionResultReady()
+        if tx.weaponTokenlessRevert then
+            return tx.nativeCandidate == nil and tx.nativeResult == nil
+                and not tx.rewardConflict and tx.nativeAccepted
+        end
+        if verifiedNativeResult(tx) then return true end
+        if not isWeaponSlot(slot) or tx.nativeCandidate or tx.nativeResult
+            or tx.rewardConflict or not tx.nativeAccepted or not tx.nativeReplied then
+            return false
+        end
+        tx.weaponTokenlessRevert = true
+        report('REVERT_WEAPON_NO_TOKEN_FALLBACK_V1 request=' .. tostring(request)
+            .. ' nativeApproved=true recordVerified=true escrowVerified=true'
+            .. ' action=restore-real-original-only-no-token-invented')
+        return true
+    end
     local function rollback(reason)
         report('REVERT_ROLLBACK_V11 request=' .. tostring(request)
             .. ' reason=' .. tostring(reason))
+        if tx.preservePair and tx.originalMoved
+            and equippedSlot(actor, record.Original, slot) then
+            -- Returning an equipped original to escrow could promote the
+            -- other hand and lose the player's actual slot assignment.
+            -- Fail closed with both real items preserved for a save reload.
+            report('REVERT_CRITICAL_DUAL_WIELD_V1 reason=' .. tostring(reason)
+                .. ' originalNowEquipped=true sourceRetained=true'
+                .. ' action=reload-original-save-before-retrying')
+            return
+        end
         if tx.originalMoved and not itemExists(output)
             and itemExists(record.Original) and ownedBy(actor, record.Original) then
             -- If the disposable replacement vanished unexpectedly after the
@@ -1365,6 +2621,10 @@ local function startRevert(actor, scroll, output, request)
         .. ' original=' .. record.Original .. ' output=' .. output
         .. ' slot=' .. slot .. ' originallyEquipped=' .. tostring(worn)
         .. ' scroll=' .. tostring(scroll) .. ' fungible=true')
+    report('REVERT_HAND_PRESERVATION_V1 request=' .. tostring(request)
+        .. ' active=' .. tostring(preservePair)
+        .. ' partnerSlot=' .. tostring(pairedSlot)
+        .. ' partner=' .. tostring(pairedItem))
     -- Do not leave a locked transaction indefinitely if native inventory
     -- callbacks are swallowed by another mod or interrupted by travel.
     local deadline = pcall(Ext.Timer.WaitFor, WAIT_MS, function()
@@ -1380,18 +2640,30 @@ local function startRevert(actor, scroll, output, request)
         if not itemExists(output) or not ownedBy(actor, output)
             or not reversionMatches(scroll) or not ownedBy(actor, scroll)
             or not heldBy(record.Escrow, record.Original) then return rollback('post-native-input-drift') end
-        if worn and not pcall(Osi.Unequip, actor, output) then return rollback('unequip-dispatch-failed') end
+        if not pairedHandStillMatches() then return rollback('paired-hand-changed-before-restore') end
+        if worn and not preservePair and not pcall(Osi.Unequip, actor, output) then
+            return rollback('unequip-dispatch-failed')
+        end
+        report('REVERT_EQUIP_PREP_V1 request=' .. tostring(request)
+            .. ' unequipSkippedForDualWield=' .. tostring(preservePair)
+            .. ' outputEquipped=' .. tostring(equippedSlot(actor, output, slot)))
         local timerOk = pcall(Ext.Timer.WaitFor, 350, function()
             if waiting ~= tx then return end
             local now = liveChestItem(actor, slot)
-            if worn and now and now ~= '' and not isNullItem(now) then
-                return rollback('output-did-not-unequip')
+            if worn and (preservePair and not sameEntity(now, output)
+                or not preservePair and now and now ~= '' and not isNullItem(now)) then
+                return rollback(preservePair and 'paired-mainhand-drift-before-revert'
+                    or 'output-did-not-unequip')
             end
+            if not pairedHandStillMatches() then return rollback('paired-hand-drift-before-release') end
             if not heldBy(record.Escrow, record.Original) or not ownedBy(actor, output) then
                 return rollback('source-or-output-owner-changed') end
-            if not verifiedNativeResult(tx) then
+            if not reversionResultReady() then
                 return rollback('native-transmog-token-ui-result-not-confirmed')
             end
+            report('REVERT_RESULT_GATE_V1 request=' .. tostring(request)
+                .. ' nativeConfirmed=' .. tostring(not tx.weaponTokenlessRevert)
+                .. ' fallback=' .. tostring(tx.weaponTokenlessRevert))
             local transferred = pcall(Osi.ToInventory, record.Original, actor, 1, 0, 0)
             if not transferred then return rollback('escrow-release-dispatch-failed') end
             tx.originalMoved = true
@@ -1401,22 +2673,36 @@ local function startRevert(actor, scroll, output, request)
                     or not itemExists(output) or not ownedBy(actor, output) then
                     return rollback('source-not-delivered-or-output-lost')
                 end
+                if not pairedHandStillMatches() then return rollback('paired-hand-changed-before-equip') end
                 if worn then
                     local slotNow = liveChestItem(actor, slot)
-                    if slotNow and slotNow ~= '' and not isNullItem(slotNow) then
+                    if preservePair then
+                        if not sameEntity(slotNow, output) then
+                            return rollback('dual-wield-output-not-in-original-slot')
+                        end
+                    elseif slotNow and slotNow ~= '' and not isNullItem(slotNow) then
                         return rollback('different-item-equipped')
                     end
                     if not pcall(Osi.Equip, actor, record.Original) then
                         return rollback('source-equip-dispatch-failed')
                     end
+                    report('REVERT_EQUIP_SOURCE_V1 request=' .. tostring(request)
+                        .. ' preservedPair=' .. tostring(preservePair)
+                        .. ' original=' .. tostring(record.Original))
                 end
                 local equipTimer = pcall(Ext.Timer.WaitFor, 450, function()
                     if waiting ~= tx then return end
                     local restored = itemExists(record.Original) and ownedBy(actor, record.Original)
                         and (not worn or equippedSlot(actor, record.Original, slot))
+                        and (not preservePair or not equippedSlot(actor, output, slot))
+                        and pairedHandStillMatches()
+                    report('REVERT_RESTORED_AUDIT_V1 request=' .. tostring(request)
+                        .. ' sourceEquipped=' .. tostring(equippedSlot(actor, record.Original, slot))
+                        .. ' outputEquipped=' .. tostring(equippedSlot(actor, output, slot))
+                        .. ' partnerPreserved=' .. tostring(pairedHandStillMatches()))
                     if not restored or not itemExists(output) or not ownedBy(actor, output)
                         or not itemExists(scroll) or not reversionMatches(scroll)
-                        or not verifiedNativeResult(tx) then
+                        or not reversionResultReady() then
                         return rollback('restore-verification-or-native-ui-result-failed') end
                     -- The original is back in circulation before retiring its
                     -- disposable appearance copy. Don't delete on uncertainty.
@@ -1425,7 +2711,7 @@ local function startRevert(actor, scroll, output, request)
                     local deleteTimer = pcall(Ext.Timer.WaitFor, 400, function()
                         if waiting ~= tx then return end
                         if itemExists(output) then return rollback('output-still-present') end
-                        if not verifiedNativeResult(tx)
+                        if not reversionResultReady() or not pairedHandStillMatches()
                             or not itemExists(record.Original) or not ownedBy(actor, record.Original) then
                             report('REVERT_CRITICAL_V15 original-or-native-result-drift-after-output-deletion; do-not-save')
                             return
@@ -1438,9 +2724,10 @@ local function startRevert(actor, scroll, output, request)
                             report('REVERT_CRITICAL_V15 reusable-tool-lost-after-output-removal; do-not-save')
                             return
                         end
-                        local retired = discard(tx.nativeResult)
+                        local retired = tx.weaponTokenlessRevert or discard(tx.nativeResult)
                         report('REVERT_NATIVE_RESULT_RETIRE_V15 request=' .. tostring(request)
                             .. ' item=' .. tostring(tx.nativeResult)
+                            .. ' fallbackNoNativeToken=' .. tostring(tx.weaponTokenlessRevert == true)
                             .. ' sent=' .. tostring(retired)
                             .. ' reusableTool=' .. tostring(scroll))
                         if not retired then
@@ -1449,11 +2736,14 @@ local function startRevert(actor, scroll, output, request)
                         end
                         local finalTimer = pcall(Ext.Timer.WaitFor, 400, function()
                             if waiting ~= tx then return end
-                            if itemExists(tx.nativeResult)
+                            if (not tx.weaponTokenlessRevert and itemExists(tx.nativeResult))
+                                or (tx.weaponTokenlessRevert and (tx.nativeCandidate ~= nil
+                                    or tx.nativeResult ~= nil or tx.rewardConflict))
                                 or not itemExists(scroll) or not reversionMatches(scroll)
                                 or not ownedBy(actor, scroll)
                                 or not itemExists(record.Original) or not ownedBy(actor, record.Original)
-                                or (worn and not equippedSlot(actor, record.Original, slot)) then
+                                or (worn and not equippedSlot(actor, record.Original, slot))
+                                or not pairedHandStillMatches() then
                                 report('REVERT_CRITICAL_V15 native-result-or-tool-or-original-check-failed; do-not-save')
                                 return
                             end
@@ -1461,6 +2751,8 @@ local function startRevert(actor, scroll, output, request)
                             report('REVERT_VERIFIED_REUSABLE_V15 original=' .. record.Original
                                 .. ' outputRemoved=' .. output
                                 .. ' toolRetained=true nativeResultRetired=' .. tostring(tx.nativeResult)
+                                .. ' fallbackWithoutNativeToken=' .. tostring(tx.weaponTokenlessRevert == true)
+                                .. ' partnerPreserved=' .. tostring(pairedHandStillMatches())
                                 .. ' sourceEquipped=' .. tostring(equippedSlot(actor, record.Original, slot)))
                             if waiting == tx then waiting = nil end
                         end)
@@ -1488,8 +2780,11 @@ local function shortInput(id)
     local engineStat = installedStat(id)
     local templateStat = stat(id)
     local slot = read(component(entityFor(id), 'Equipable'), 'Slot')
+    local itemStats = engineStat and Ext.Stats.Get(engineStat)
+    local category = itemStats and read(itemStats, 'ComboCategory')
     return tostring(id) .. '[engine=' .. tostring(engineStat)
-        .. ',rootStat=' .. tostring(templateStat) .. ',slot=' .. tostring(slot) .. ']'
+        .. ',rootStat=' .. tostring(templateStat) .. ',slot=' .. tostring(slot)
+        .. ',combo=' .. tostring(category) .. ']'
 end
 
 Ext.Osiris.RegisterListener('RequestCanCombine', 7, 'before', function(actor, a, b, c, d, e, requestID)
@@ -1548,8 +2843,65 @@ Ext.Osiris.RegisterListener('TemplateAddedTo', 4, 'after', function(template, sp
         -- accepting it as the recipe result. Never scan existing inventory.
         if stageNativeCandidate(tx, spawned, 'TemplateAddedTo') then return end
     end
+    -- Restore shared donor root AS SOON AS the expected clone is created;
+    -- never leave the donor's shared template repointed during any subsequent
+    -- component copy, equip, escrow, or timer callback.
+    if creationStatLease and creationStatLease.tx == tx and tx.spawnIssued
+        and root(spawned) == tx.donorRoot
+        and not sameEntity(spawned, tx.appearance)
+        and not sameEntity(spawned, tx.original) then
+        if not sameEntity(owner, tx.actor) then
+            local restored = releaseCreationStatLease(tx, 'unexpected-owner')
+            return finishDenied(tx, restored and 'weapon-creation-stat-foreign-spawn'
+                or 'weapon-creation-stat-critical-restore-failed')
+        end
+        local engineBefore = installedStat(spawned)
+        local rootBefore = stat(spawned)
+        -- Isolate the newly created item's private template BEFORE restoring
+        -- the shared donor root. All other weapon pairs and armor are unchanged.
+        -- No native boost handles or gameplay data are copied from the donor.
+        local newEntity = entityFor(spawned)
+        local newServer = component(newEntity, 'ServerItem')
+        local createFn = read(newServer, 'CreateCacheTemplate')
+        local cacheMade, cacheErr = false, 'create-cache-template-not-available'
+        if engineBefore == tx.originalStat and rootBefore == tx.originalStat
+            and type(createFn) == 'function' then
+            local made, result = pcall(function() newServer:CreateCacheTemplate() end)
+            local cache = read(newServer, 'Template')
+            cacheMade = made and cache ~= nil
+                and tostring(read(cache, 'Stats') or '') == tx.originalStat
+            cacheErr = made and (cacheMade and 'none' or 'created-cache-not-source')
+                or tostring(result)
+        end
+        tx.creationPrivateCacheReady = cacheMade
+        report('WEAPON_CREATION_PRIVATE_CACHE_V2 request=' .. tostring(tx.request)
+            .. ' created=' .. tostring(cacheMade)
+            .. ' before=' .. tostring(engineBefore) .. '/' .. tostring(rootBefore)
+            .. ' reason=' .. tostring(cacheErr))
+        local restored = releaseCreationStatLease(tx, 'matching-TemplateAddedTo-private-cache')
+        local engineAfter = installedStat(spawned)
+        local rootAfter = stat(spawned)
+        local cacheAfter = read(newServer, 'Template')
+        local cacheStatAfter = tostring(read(cacheAfter, 'Stats') or '')
+        report('WEAPON_CREATION_STAT_SPAWN_V2 request=' .. tostring(tx.request)
+            .. ' before=' .. tostring(engineBefore) .. '/' .. tostring(rootBefore)
+            .. ' after=' .. tostring(engineAfter) .. '/' .. tostring(rootAfter)
+            .. ' cacheAfter=' .. cacheStatAfter
+            .. ' source=' .. tx.originalStat .. ' restored=' .. tostring(restored))
+        -- The shared donor root MUST return to donor stats. The replacement
+        -- must retain independent original stats in both its live identity
+        -- and private instance cache; otherwise safely destroy this trial.
+        if not restored or not cacheMade
+            or engineAfter ~= tx.originalStat
+            or rootAfter ~= tx.donorStat
+            or cacheStatAfter ~= tx.originalStat then
+            tx.spawn = spawned
+            return finishDenied(tx, 'weapon-creation-private-cache-not-isolated')
+        end
+    end
     if not sameEntity(owner, tx.actor) then return end
-    if tx.kind ~= 'craft' or root(spawned) ~= tx.donorRoot
+    if tx.kind ~= 'craft' or not tx.spawnIssued
+        or root(spawned) ~= (tx.weaponVisualOnly and tx.sourceRoot or tx.donorRoot)
         or sameEntity(spawned, tx.original) or sameEntity(spawned, tx.appearance) then return end
     if not itemExists(spawned) then return end
     local ok, err = pcall(applyCraft, tx, spawned)
@@ -1658,9 +3010,85 @@ local function restoreOutputFromSource(output, record, origin)
     if not original or not replacement then return false, 'saved-components-not-available' end
     local actualSlot = itemSlot(output)
     if not supportedSlot(actualSlot) or itemSlot(record.Original) ~= actualSlot
-        or (record.Slot and record.Slot ~= actualSlot)
-        or not component(original, 'Armor') then
-        return false, 'saved-armour-slot-or-type-mismatch'
+        or (record.Slot and record.Slot ~= actualSlot) then
+        return false, 'saved-equipment-slot-mismatch'
+    end
+    if isWeaponSlot(actualSlot) then
+        if not isDonorWeaponMode(record.VisualMode) and not visualOnly then
+            return false, 'weapon-record-without-verified-mode'
+        end
+        if not component(original, 'Weapon') or not component(replacement, 'Weapon')
+            or component(original, 'Armor') or component(replacement, 'Armor') then
+            return false, 'saved-weapon-components-or-shield-mismatch'
+        end
+    elseif not component(original, 'Armor') or isDonorWeaponMode(record.VisualMode) then
+        return false, 'saved-armour-type-or-mode-mismatch'
+    end
+    -- Weapon donor-root V2: visual is native from the donor item root.
+    -- The original in escrow supplies stats and gameplay components; never
+    -- copy donor weapon boosts or overwrite its visual with the source root.
+    if record.VisualMode == 'DonorRootWeaponV2' then
+        if not isWeaponSlot(actualSlot) or root(output) ~= record.DonorRoot
+            or type(record.SourceRoot) ~= 'string'
+            or root(record.Original) ~= record.SourceRoot then
+            return false, 'donor-weapon-record-or-root-drift'
+        end
+        local serverItem = component(replacement, 'ServerItem')
+        if not serverItem or type(read(serverItem, 'CreateCacheTemplate')) ~= 'function' then
+            return false, 'donor-weapon-missing-cache-template'
+        end
+        local made, reason = pcall(function() serverItem:CreateCacheTemplate() end)
+        if not made then return false, 'donor-weapon-cache-refused:' .. tostring(reason) end
+        local cache = read(serverItem, 'Template')
+        local model = weaponModelReference(record.DonorRoot)
+        if not cache or not model or tostring(read(cache, 'VisualTemplate')) ~= model then
+            return false, 'donor-weapon-appearance-drift'
+        end
+        local wrote, why = pcall(function() cache.Stats = record.SourceStats end)
+        if not wrote or tostring(read(cache, 'Stats')) ~= record.SourceStats then
+            return false, 'donor-weapon-source-stat-not-restored:' .. tostring(why)
+        end
+        for _, name in ipairs(requiredForSlot(actualSlot)) do
+            local ok, reason
+            if name == 'Weapon' then
+                ok, reason = copyDonorWeaponNative(original, replacement, record.Original, output)
+            else
+                ok, reason = syncComponent(original, replacement, name)
+            end
+            if not ok then return false, 'donor-weapon-restore-' .. name .. ':' .. tostring(reason) end
+        end
+        for _, name in ipairs(OPTIONAL) do
+            if name == 'ItemBoosts' or name == 'PassiveContainer' or name == 'StatusImmunities' then
+                -- The weapon is re-equipped by the existing restoration
+                -- lifecycle; engine-owned boost handles are never transplanted.
+                local src = component(original, name)
+                local dst = component(replacement, name)
+                if src and not dst then
+                    local created = pcall(function() replacement:CreateComponent(name) end)
+                    if not created or not component(replacement, name) then
+                        return false, 'donor-weapon-native-' .. name .. '-missing'
+                    end
+                end
+            else
+                local ok, reason = syncComponent(original, replacement, name)
+                if not ok then return false, 'donor-weapon-restore-' .. name .. ':' .. tostring(reason) end
+            end
+        end
+        local profOK, profWhy = synchronizeNativeProficiency(original, replacement, record.SourceStats)
+        if not profOK then return false, 'donor-weapon-proficiency-copy:' .. tostring(profWhy) end
+        local groupOK, groupWhy = sameProficiency(record.Original, output, record.SourceProficiency)
+        if not groupOK then return false, 'donor-weapon-proficiency:' .. tostring(groupWhy) end
+        local weaponOK, weaponWhy = sameDonorWeaponMechanics(record.Original, output)
+        if not weaponOK then return false, 'donor-weapon-stats-or-fields:' .. tostring(weaponWhy) end
+        if not donorRootIdentityMatches(output, record.DonorRoot, record.SourceStats)
+            or itemWeaponModelSignature(output) ~= weaponModelSignature(model) then
+            return false, 'donor-weapon-final-readback-failed'
+        end
+        report('LOAD_DONOR_WEAPON_V2 origin=' .. tostring(origin)
+            .. ' output=' .. tostring(output)
+            .. ' stat=' .. tostring(installedStat(output))
+            .. ' donorRoot=' .. tostring(record.DonorRoot))
+        return true, false
     end
     -- Compatibility: pre-v1 donor-root records are not safe by the new
     -- mechanical standard. Preserve their EXACT previous restoration behavior
@@ -1699,7 +3127,7 @@ local function restoreOutputFromSource(output, record, origin)
         if not after or scalarSignature(after) ~= signature then
             return false, 'saved-visuals-changed-while-restoring-stats'
         end
-        for _, name in ipairs(REQUIRED) do
+        for _, name in ipairs(requiredForSlot(actualSlot)) do
             if not component(original, name) then return false, 'protected-original-lacks:' .. name end
             local ok, why = syncComponent(original, replacement, name)
             if not ok then return false, 'restore-' .. name .. ':' .. tostring(why) end
@@ -1708,7 +3136,7 @@ local function restoreOutputFromSource(output, record, origin)
             local ok, why = syncComponent(original, replacement, name)
             if not ok then return false, 'restore-' .. name .. ':' .. tostring(why) end
         end
-        if record.VisualMode == 'DonorRootProficiencyV2' then
+        if record.VisualMode == 'DonorRootProficiencyV2' or isDonorWeaponMode(record.VisualMode) then
             if type(record.SourceProficiency) ~= 'string' then
                 return false, 'new-record-missing-source-group'
             end
@@ -1716,6 +3144,10 @@ local function restoreOutputFromSource(output, record, origin)
             if not profOk then return false, 'saved-proficiency-sync-refused:' .. tostring(profWhy) end
             local matchOK, matchWhy = sameProficiency(record.Original, output, record.SourceProficiency)
             if not matchOK then return false, 'saved-proficiency-mismatch:' .. tostring(matchWhy) end
+        end
+        if isWeaponSlot(actualSlot) then
+            local same, reason = sameWeaponMechanics(record.Original, output)
+            if not same then return false, 'saved-weapon-mechanics-mismatch:' .. tostring(reason) end
         end
         local got = installedStat(output)
         report('LOAD_COMPONENTS_V10 origin=' .. tostring(origin)
@@ -1733,6 +3165,15 @@ local function restoreOutputFromSource(output, record, origin)
     if before ~= record.SourceStats or stat(output) ~= record.SourceStats then
         return false, 'source-root-output-stat-drift'
     end
+    if isWeaponSlot(actualSlot) then
+        if type(record.SourceProficiency) ~= 'string' then
+            return false, 'source-root-weapon-proficiency-not-recorded'
+        end
+        local groupsOK, groupWhy = sameProficiency(record.Original, output, record.SourceProficiency)
+        if not groupsOK then return false, 'source-root-weapon-proficiency-drift:' .. tostring(groupWhy) end
+        local weaponOK, weaponWhy = sameWeaponMechanics(record.Original, output)
+        if not weaponOK then return false, 'source-root-weapon-mechanics-drift:' .. tostring(weaponWhy) end
+    end
     local serverItem = component(replacement, 'ServerItem')
     if not serverItem or type(read(serverItem, 'CreateCacheTemplate')) ~= 'function' then
         return false, 'saved-server-item-cannot-create-instance-template'
@@ -1741,16 +3182,22 @@ local function restoreOutputFromSource(output, record, origin)
     if not made then return false, 'saved-template-create-failed:' .. tostring(makeError) end
     local cache = read(serverItem, 'Template')
     if not cache then return false, 'saved-instance-template-missing' end
-    local visualOK, signature = transplantDonorVisuals(cache, record.DonorRoot)
-    if not visualOK then return false, 'saved-visual-only-transfer-refused:' .. tostring(signature) end
+    local visualOK, signature = transplantDonorWeaponModel(cache, record.DonorRoot)
+    if not visualOK then return false, 'saved-weapon-model-transfer-refused:' .. tostring(signature) end
     if not sourceRootIdentityMatches(output, record.SourceRoot, record.SourceStats)
-        or itemVisualSignature(output) ~= signature then
+        or itemWeaponModelSignature(output) ~= signature then
         return false, 'saved-visual-only-readback-mismatch'
     end
     local cueOK, cueResult = cueDonorVisualRoot(output, record.SourceRoot, record.DonorRoot)
     if not cueOK then return false, 'saved-visual-renderer-cue-refused:' .. tostring(cueResult) end
     if not sourceRootIdentityMatches(output, record.SourceRoot, record.SourceStats) then
         return false, 'saved-visual-cue-changed-mechanical-identity'
+    end
+    if isWeaponSlot(actualSlot) then
+        local groupsOK, groupWhy = sameProficiency(record.Original, output, record.SourceProficiency)
+        if not groupsOK then return false, 'saved-weapon-proficiency-drift-after-cue:' .. tostring(groupWhy) end
+        local weaponOK, weaponWhy = sameWeaponMechanics(record.Original, output)
+        if not weaponOK then return false, 'saved-weapon-component-drift-after-cue:' .. tostring(weaponWhy) end
     end
     report('LOAD_SOURCE_ROOT_VISUAL_ONLY_V1 origin=' .. tostring(origin)
         .. ' output=' .. tostring(output) .. ' stat=' .. tostring(before)
@@ -1783,12 +3230,51 @@ local function performRestore(recordId, record, trigger)
             .. ' outputStat=' .. tostring(installedStat(recordId))
             .. (type(record)=='table' and record.VisualMode ~= 'SourceRootVisualOnlyV1'
                 and record.VisualMode ~= 'DonorRootProficiencyV2'
+                and not isDonorWeaponMode(record.VisualMode)
                 and ' action=legacy-donor-root-please-revert' or ' action=do-not-overwrite-this-save'))
         return
     end
     if not equippedSlot(record.Actor, recordId) then
         report('LOAD_RESTORED_V10 output=' .. recordId .. ' stat=' .. record.SourceStats
             .. ' equipped=false refreshed=false reason=item-not-worn')
+        restoreInFlight[recordId] = nil
+        return
+    end
+    -- On BG3, unequipping a mainhand weapon while dual wielding can promote
+    -- the offhand weapon to mainhand. A later generic Osi.Equip has no slot
+    -- argument, and cannot safely reconstruct the original hand assignment.
+    -- Keep the two actual equipment slots unchanged. Source mechanics above
+    -- are still restored from protected escrow, not from the appearance donor.
+    -- This exception only skips the optional unequip/re-equip passive refresh;
+    -- a read-only boost check makes any unverified live effects explicit.
+    local activeSlot = osirisSlot(record.Slot or itemSlot(recordId) or '')
+    local pairedSlots = {
+        ['Melee Main Weapon']='Melee Offhand Weapon',
+        ['Melee Offhand Weapon']='Melee Main Weapon',
+        ['Ranged Main Weapon']='Ranged Offhand Weapon',
+        ['Ranged Offhand Weapon']='Ranged Main Weapon',
+    }
+    local pairedSlot = pairedSlots[activeSlot]
+    local partner = pairedSlot and liveChestItem(record.Actor, pairedSlot) or nil
+    if pairedSlot and partner and not isNullItem(partner)
+        and not sameEntity(partner, recordId) and itemExists(partner) then
+        local sourceBoostMatch = 'not-audited'
+        local sourceAudit, outputAudit
+        if record.VisualMode == 'DonorRootWeaponV2' then
+            sourceAudit = entityFor(record.Original)
+            outputAudit = entityFor(recordId)
+            local a = sourceAudit and nativeWeaponBoostSignature(sourceAudit)
+            local b = outputAudit and nativeWeaponBoostSignature(outputAudit)
+            sourceBoostMatch = tostring(a ~= nil and b ~= nil and a == b)
+        end
+        report('LOAD_DUAL_WIELD_PRESERVED_V1 output=' .. tostring(recordId)
+            .. ' actor=' .. tostring(record.Actor)
+            .. ' slot=' .. activeSlot .. ' partnerSlot=' .. pairedSlot
+            .. ' partner=' .. tostring(partner)
+            .. ' sourceStat=' .. tostring(record.SourceStats)
+            .. ' outputStat=' .. tostring(installedStat(recordId))
+            .. ' boostsMatch=' .. sourceBoostMatch
+            .. ' refresh=skipped-to-preserve-both-hands')
         restoreInFlight[recordId] = nil
         return
     end
@@ -1852,14 +3338,80 @@ local function performRestore(recordId, record, trigger)
             return
         end
         local timerOk = pcall(Ext.Timer.WaitFor, 450, function()
+            -- The donor-root output must keep the original weapon's native
+            -- boosts, including after save/load equipment lifecycle updates.
+            -- Never claim restore success merely from stat ID equality.
+            if record.VisualMode == 'DonorRootWeaponV2' then
+                local sourceEntity, outputEntity = entityFor(record.Original), entityFor(recordId)
+                if not sourceEntity or not outputEntity then
+                    report('LOAD_DONOR_WEAPON_AUDIT_REFUSED_V2 reason=entity-missing')
+                    restoreInFlight[recordId] = nil
+                    return
+                end
+                local sourceBoost, sourceWhy = nativeWeaponBoostSignature(sourceEntity)
+                local outputBoost, outputWhy = nativeWeaponBoostSignature(outputEntity)
+                if not sourceBoost or not outputBoost or sourceBoost ~= outputBoost then
+                    report('LOAD_DONOR_WEAPON_AUDIT_REFUSED_V2 output=' .. tostring(recordId)
+                        .. ' source=' .. tostring(sourceWhy)
+                        .. ' replacement=' .. tostring(outputWhy)
+                        .. ' same=' .. tostring(sourceBoost ~= nil and sourceBoost == outputBoost))
+                    restoreInFlight[recordId] = nil
+                    return
+                end
+                for _, key in ipairs({'PassiveContainer', 'StatusImmunities'}) do
+                    local sourceComp, outputComp = component(sourceEntity, key), component(outputEntity, key)
+                    if (sourceComp == nil) ~= (outputComp == nil) then
+                        report('LOAD_DONOR_WEAPON_AUDIT_REFUSED_V2 mismatch=' .. key .. ':presence')
+                        restoreInFlight[recordId] = nil
+                        return
+                    end
+                    if sourceComp then
+                        local from, to = snapshot(sourceComp), snapshot(outputComp)
+                        local ok, equal, detail = pcall(equalNativeValues, from, to, key, 0, {count=0}, {})
+                        if not from or not to or not ok or not equal then
+                            report('LOAD_DONOR_WEAPON_AUDIT_REFUSED_V2 mismatch=' .. key
+                                .. ':' .. tostring(detail or equal))
+                            restoreInFlight[recordId] = nil
+                            return
+                        end
+                    end
+                end
+            end
+            -- Native re-equip may reconstruct the live weapon presentation.
+            -- Reapply ONLY its visual root after the equip lifecycle settles.
+            -- No other save-load modes (including armour) take this branch.
+            if record.VisualMode == 'SourceRootVisualOnlyV1'
+                and isWeaponSlot(record.Slot)
+                and itemExists(recordId) and equippedSlot(record.Actor, recordId)
+                and sourceRootIdentityMatches(recordId, record.SourceRoot, record.SourceStats) then
+                local cued, cueWhy = cueDonorVisualRoot(recordId, record.SourceRoot, record.DonorRoot)
+                if not cued then
+                    report('LOAD_WEAPON_VISUAL_RECUE_REFUSED_V1 output=' .. tostring(recordId)
+                        .. ' reason=' .. tostring(cueWhy))
+                end
+            end
             local verified = itemExists(recordId) and equippedSlot(record.Actor, recordId)
                 and installedStat(recordId) == record.SourceStats
                 and itemExists(record.Original) and heldBy(record.Escrow, record.Original)
                 and ownedBy(record.Actor, recordId)
                 and (record.VisualMode ~= 'SourceRootVisualOnlyV1'
-                    or sourceRootIdentityMatches(recordId, record.SourceRoot, record.SourceStats))
+                    or (sourceRootIdentityMatches(recordId, record.SourceRoot, record.SourceStats)
+                        and (not isWeaponSlot(record.Slot)
+                            or (itemWeaponModelSignature(recordId) == expectedDonorWeaponModelSignature(record.DonorRoot)
+                                and tostring(read(component(entityFor(recordId), 'GameObjectVisual'), 'RootTemplateId') or '')
+                                    == record.DonorRoot))))
                 and (record.VisualMode ~= 'DonorRootProficiencyV2'
+                    and not isDonorWeaponMode(record.VisualMode)
+                    and (record.VisualMode ~= 'SourceRootVisualOnlyV1'
+                        or not isWeaponSlot(record.Slot))
                     or (select(1, sameProficiency(record.Original, recordId, record.SourceProficiency))))
+                and (record.VisualMode ~= 'DonorRootWeaponV2'
+                    or (donorRootIdentityMatches(recordId, record.DonorRoot, record.SourceStats)
+                        and itemWeaponModelSignature(recordId) == expectedDonorWeaponModelSignature(record.DonorRoot)
+                        and (select(1, sameDonorWeaponMechanics(record.Original, recordId)))))
+                and (record.VisualMode ~= 'DonorRootWeaponV1'
+                    and (record.VisualMode ~= 'SourceRootVisualOnlyV1' or not isWeaponSlot(record.Slot))
+                    or (select(1, sameWeaponMechanics(record.Original, recordId))))
             report('LOAD_RESTORED_V10 output=' .. recordId
                 .. ' stat=' .. tostring(installedStat(recordId))
                 .. ' equipped=' .. tostring(equippedSlot(record.Actor, recordId))

@@ -17,6 +17,21 @@ data "ArmorType" "None"
 data "Shield" "No"
 data "Armor Class Ability" "None"
 
+<!--CAMP CLOTHING-->
+
+new entry "ARM_Camp_Body"
+type "Armor"
+using "ARM_Robe_Body"
+data "RootTemplate" "f369f4fa-2da7-4693-a147-16cfaf02bca5"
+data "Slot" "VanityBody"
+data "ArmorClass" ""
+data "Weight" "1"
+data "ObjectCategory" ""
+data "MinLevel" ""
+data "Armor Class Ability" "None"
+data "Proficiency Group" ""
+data "PassivesOnEquip" ""
+
 <!--CLOTH-->
 
 new entry "ARM_Robe_Body"
@@ -31,6 +46,7 @@ data "Priority" "1"
 data "MinLevel" "1"
 data "Armor Class Ability" "Dexterity"
 data "Proficiency Group" "LightArmor"
+data "PassivesOnEquip" "ARM_Light"
 data "ArmorType" "Padded"
 
 new entry "ARM_Robe_Body_1"
@@ -72,6 +88,7 @@ data "Priority" "1"
 data "MinLevel" "1"
 data "Armor Class Ability" "Dexterity"
 data "Proficiency Group" "LightArmor"
+data "PassivesOnEquip" "ARM_Light"
 
 new entry "ARM_Padded_Body_1"
 type "Armor"
@@ -109,6 +126,7 @@ data "Priority" "1"
 data "MinLevel" "1"
 data "Armor Class Ability" "Dexterity"
 data "Proficiency Group" "LightArmor"
+data "PassivesOnEquip" "ARM_Light"
 
 new entry "ARM_Leather_Body_1"
 type "Armor"
@@ -144,6 +162,7 @@ data "Priority" "1"
 data "MinLevel" "1"
 data "Armor Class Ability" "Dexterity"
 data "Proficiency Group" "LightArmor"
+data "PassivesOnEquip" "ARM_Light"
 
 new entry "ARM_StuddedLeather_Body_1"
 type "Armor"

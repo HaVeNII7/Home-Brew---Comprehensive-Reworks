@@ -30,13 +30,13 @@
 	<content contentuid="he513824dg20e8g477cg8189g49da00b6f7cb" version="11">The power of your god erupts from within you, bathing all nearby enemies in a damaging radiance.</content>
 
 	<content contentuid="h58ed0f65g01d6g4f03gbca7g9be2bf755d64" version="1">Divine Miracles: Deific Necrosis</content>
-	<content contentuid="he513824dg20e8g477cg8189g49da00bss5d8" version="11">The anger of your god seeps out from within you, rotting all nearby enemies in putrid necrosis and afflicting them with a &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;.</content>
+	<content contentuid="he513824dg20e8g477cg8189g49da00bss5d8" version="11">The anger of your god seeps out from within you, rotting all nearby enemies in putrid necrosis and afflicting them with one to four stacks of &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h58ed0f65g01d6g4f03gbca7g92d5f4d63835" version="1">Divine Miracles: Deific Flame</content>
 	<content contentuid="he513824dg20e8g477cg8189g49s6e9f5e885" version="11">The flame of your god seeps out from within you, forming a divine barrier over all nearby allies and granting them the effects of &lt;LSTag Type="Spell" Tooltip="Shout_FireShield"&gt;Fire Shield&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h58ed0f65g01d6g4f03a21s5ef6s55e4f6501" version="1">Divine Miracles: Psychic Rift</content>
-	<content contentuid="h58ed0f65g01d6g4f03a21s5ef6s55e4f650a" version="11">The secrets of your god spill out from reality itself, damaging the minds of all nearby enemies and potentially afflicting them with &lt;LSTag Type="Status" Tooltip="MIND_SLIVER"&gt;Mind Sliver&lt;/LSTag&gt; for three turns.</content>
+	<content contentuid="h58ed0f65g01d6g4f03a21s5ef6s55e4f650a" version="11">The secrets of your god spill out from reality itself, damaging the minds of all nearby enemies and afflicting them with &lt;LSTag Type="Status" Tooltip="MIND_SLIVER"&gt;Mind Sliver&lt;/LSTag&gt; for three turns. Allies within the area become &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; for one turn.</content>
 
 	<content contentuid="h58ed0f65g01d6g4f03gbca7g9be2bf7f22d5" version="1">Divine Miracles: Deific Recovery</content>
 	<content contentuid="he513824dg20e8g477cg8189g49da00b6ff6d" version="11">The mercy of your god overflows from within you, soothing all nearby allies and granting them the effects of both &lt;LSTag Type="Spell" Tooltip="Target_LesserRestoration"&gt;Latent Restoration&lt;/LSTag&gt; and &lt;LSTag Type="Spell" Tooltip="Target_GreaterRestoration"&gt;Great Cleanse&lt;/LSTag&gt;.</content>
@@ -66,11 +66,11 @@
 	<content contentuid="h3063c312g64f5g4715g9339g241ee234d585" version="1">You nourish your faith on forces that make dealings in death, giving rise to desolate plague and putrid necrosis alike.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Damage</content>
 	
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c00001" version="2">Corpse Party</content>
-	<content contentuid="heec87dfbg454fg4550g8622gb200a670000a" version="2">Gain the ability to detonate non &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; corpses or Undead creatures, dealing Necrotic damage to all creatures in a [1] radius. The damage of Bursting Sinew cannot be increased.&lt;br&gt;&lt;br&gt;When damaging an enemy, this action will always apply one stack of &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;.</content>
+	<content contentuid="heec87dfbg454fg4550g8622gb200a670000a" version="2">Gain the ability to detonate corpses or Undead creatures, dealing Necrotic damage to all creatures in a [1] radius. The damage of Bursting Sinew cannot be increased, and may not target summoned creatures.&lt;br&gt;&lt;br&gt;When damaging an enemy, this action will always apply one to four stacks of &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;.</content>
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c000z1" version="2">Bursting Sinew</content>
-	<content contentuid="heec87dfbg454fg4550g8622gb200a67000za" version="2">Detonate a non &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; corpse or Undead creature, dealing Necrotic damage to all creatures in a [1] radius. The damage of Bursting Sinew cannot be increased.&lt;br&gt;&lt;br&gt;When damaging a creature, this action will always apply one stack of &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;.</content>
+	<content contentuid="heec87dfbg454fg4550g8622gb200a67000za" version="2">Detonate a corpse or Undead creature, dealing Necrotic damage to all creatures in a [1] radius. The damage of Bursting Sinew cannot be increased, and may not target summoned creatures.&lt;br&gt;&lt;br&gt;When damaging a non-allied creature, this action will always apply one to four stacks of &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;.</content>
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c00zz2" version="1">Curse of Rot</content>
-	<content contentuid="heec87dfbg454fg4550g8622gb200a6700zzb" version="2">Affected creature takes [1] at the end of each of their turns for each stack of Curse of Rot they have. At the end of each of their turns, they receive one additional stack.</content>
+	<content contentuid="heec87dfbg454fg4550g8622gb200a6700zzb" version="2">Affected creature takes Necrotic damage equal to their &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; minus one at the end of each of their turns for each stack of Curse of Rot they have. At the end of each of their turns, they receive one to four additional stacks.</content>
 
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c00002" version="2">Channel Divinity: Proclaim Undeath</content>
 	<content contentuid="heec87dfbg454fg4550g8622gb200a670000b" version="2">Gain the ability to use a &lt;LSTag Type="ActionResource" Tooltip="ChannelDivinity"&gt;Channel Divinity&lt;/LSTag&gt; charge to &lt;LSTag Type="Status" Tooltip="CURSEOFUNDEATH"&gt;Proclaim&lt;/LSTag&gt; a creature as Undead, granting them &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Necrotic damage.</content>
@@ -84,13 +84,13 @@
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c000z3" version="1">Fresh Harvest</content>
 	<content contentuid="heec87dfbg454fg4550g8622gb200a67000zc" version="1">Affected corpse is radiating a necrotic aura, dealing [1] to all enemies within [2] at the end of each of their turns and preventing them from recovering &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;In addition, when the aura damages a creature suffering from a &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;, they receive one additional stack.</content>
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c00zz3" version="1">Harvest's Yield</content>
-	<content contentuid="heec87dfbg454fg4550g8622gb200a6700zzc" version="1">Affected creature is taking [1] at the end of each of their turns and cannot recover &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;If the affected creature is also suffering from a &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;, they receive one additional stack per turn.</content>
+	<content contentuid="heec87dfbg454fg4550g8622gb200a6700zzc" version="1">Affected creature is taking [1] at the end of each of their turns and cannot recover &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;If the affected creature is also suffering from a &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt;, they receive one to four additional stacks per turn.</content>
 	
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c00004" version="2">Insurmountable Suffering</content>
 	<content contentuid="heec87dfbg454fg4550g8622gb200a670000d" version="2">When dealing damage to an enemy or item, you ignore all forms of &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt; to Necrotic damage.</content>
 
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c00005" version="2">True Pestilence</content>
-	<content contentuid="heec87dfbg454fg4550g8622gb200a670000e" version="2">At the beginning of each of their turns, creatures with a &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt; spread it to their allies within [1] of them.</content>
+	<content contentuid="heec87dfbg454fg4550g8622gb200a670000e" version="2">At the beginning of each of their turns, creatures with a &lt;LSTag Type="Status" Tooltip="PLAGUEOFROT"&gt;Curse of Rot&lt;/LSTag&gt; spread one to four stacks to their allies within [1] of them.</content>
 
 	<content contentuid="h6cc498f5g13a0g4dc1g8c91gff3580c00006" version="2">Death of the Firstborns</content>
 	<content contentuid="heec87dfbg454fg4550g8622gb200a670000f" version="2">The first instance of Necrotic damage you deal to an enemy in a combat encounter causes your target to become &lt;LSTag Tooltip="Vulnerable"&gt;Vulnerable&lt;/LSTag&gt; to all damage for one turn.</content>
@@ -103,9 +103,9 @@
 	<content contentuid="h3063c312g64f5g471a6sd5f2ef5d4fe5f254" version="1">Your faith sparks divine fire lit within the firmament of your belief, smelted in an act of holy ambition. A raging inferno held in hand to strike true and just.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Damage/Tank</content>
 
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f89801" version="1">Divine Embers</content>
-	<content contentuid="h3063c312g64f5g471a6sd5f2ef5d4fe5f20a" version="1">Gain the ability to call a divine hammer to your hand. As you level within Cleric, it will deal additional damage and gain new effects.&lt;br&gt;&lt;br&gt;In addition, when dealing damage to a non-allied target, you deal additional Fire damage equal to your levels in Cleric and generate one stack of &lt;LSTag Type="Status" Tooltip="MAG_FIRE_HEAT"&gt;Heat&lt;/LSTag&gt;. This bonus does not apply to damage dealt with an off-hand weapon.</content>
+	<content contentuid="h3063c312g64f5g471a6sd5f2ef5d4fe5f20a" version="1">Gain the ability to call a divine hammer to your hand, or attune the magic of the forge to a common weapon held in your main-hand. As you level within Cleric, it will deal additional damage and gain new effects.&lt;br&gt;&lt;br&gt;In addition, when dealing damage to a non-allied target, you deal additional Fire damage equal to your levels in Cleric and generate one stack of &lt;LSTag Type="Status" Tooltip="MAG_FIRE_HEAT"&gt;Heat&lt;/LSTag&gt;.</content>
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f898z1" version="1">Summon Forge Hammer</content>
-	<content contentuid="h3063c312g64f5g471a6sd5f2ef5d4fe5f2za" version="2">Summon a forge hammer, capable of smelting even the hottest of embers. As you level in Cleric, it will deal additional damage and gain new effects.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; Summoning your forge hammer may be done at any time as a free action.</content>
+	<content contentuid="h3063c312g64f5g471a6sd5f2ef5d4fe5f2za" version="2">Summon a forge hammer, capable of smelting even the hottest of embers. As you level in Cleric, it will deal additional damage and gain new effects.</content>
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f898y1" version="1">Forge Hammer</content>
 	<content contentuid="h3063c312g64f5g471a6sd5f2ef5d4fe5f2ya" version="2">Smelted within the realm of gods and forged by the hands of celestials, this hammer reacts to and grows with the strength of whomever wields it. Divine power can be felt emanating from within.</content>
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f89yy1" version="1">Improved Forge Hammer</content>
@@ -116,6 +116,14 @@
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f0bzy1" version="1">While &lt;LSTag Type="Status" Tooltip="Tooltip_MAG_Fire_Heat_Convergence_Passive"&gt;Heat Convergence&lt;/LSTag&gt; is active, you make both &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f03yy1" version="1">Divine Instrument</content>
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f0czy1" version="1">Dealing damage with this weapon causes a &lt;LSTag Type="Spell" Tooltip="Projectile_Firebolt"&gt;Firebolt&lt;/LSTag&gt; to target one other creature within [1] of you.</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f03zz1" version="1">Attune Forge</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f0czz1" version="1">Attune the magic of the forge to a common weapon held in your main-hand.</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8fzzzz1" version="1">Forge Weapon</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8fyyzz1" version="1">Summon a forge hammer, capable of smelting even the hottest of embers, or attune the magic of the forge to a common weapon held in your main-hand.</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f0zzz1" version="1">Forged Weapon</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f1yzz1" version="1">This weapon has been forged within magical flame, granting the wielder &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Fire damage.</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f2yzz1" version="1">This weapon has been forged within magical flame, granting the wielder &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Fire damage. In addition, while &lt;LSTag Type="Status" Tooltip="Tooltip_MAG_Fire_Heat_Convergence_Passive"&gt;Heat Convergence&lt;/LSTag&gt; is active, the wielder makes both &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
+	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f3yzz1" version="1">This weapon has been forged within magical flame, granting the wielder &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Fire damage. In addition, while &lt;LSTag Type="Status" Tooltip="Tooltip_MAG_Fire_Heat_Convergence_Passive"&gt;Heat Convergence&lt;/LSTag&gt; is active, the wielder makes both &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage rolls with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Dealing damage with this weapon will also send a &lt;LSTag Type="Spell" Tooltip="Projectile_Firebolt"&gt;Firebolt&lt;/LSTag&gt; hurling toward one other creature within [1] of you.</content>
 
 	<content contentuid="h695df0c5g7b1eg47a16se8f5e6f5e8f89802" version="1">Striking Iron</content>
 	<content contentuid="h3063c312g64f5g471a6sd5f2ef5d4fe5f20b" version="1">Gain the ability to expend a &lt;LSTag Type="ActionResource" Tooltip="ChannelDivinity"&gt;Channel Divinity&lt;/LSTag&gt; charge in order to strike a target with divine conviction. Upon doing so, all creatures within [1] of you will erupt in a violent inferno, causing them to take the hit as well.</content>
@@ -169,10 +177,10 @@
 	<content contentuid="hffe95a98g1b1fg4fdfg9094g8c86867e28ab" version="1">Tasked with the holy edict of preserving the body, mind, and soul, your god grants you a plethora of healing magics.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Healer/Support</content>
 
 	<content contentuid="h67fe33fdg46c1g415bg95c6g20291e26lc01" version="1">Virtuous Touch</content>
-	<content contentuid="hb803dc22g3235g468fgb4c5g4746de76lc01" version="1">Upon healing another creature, the target regains additional &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; equal to your level.</content>
+	<content contentuid="hb803dc22g3235g468fgb4c5g4746de76lc01" version="1">Upon healing another creature, the target regains additional &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; equal to your levels in Cleric.</content>
 
 	<content contentuid="h58347e3dg4eb2g4ed1g9537g4f361e1644db" version="1">Preserve Life</content>
-	<content contentuid="h4104b247g7085g45dbgba71g8734585d95cf" version="7">Evoke a healing radiance which restores your or an ally's &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; by your level multiplied by four.</content>
+	<content contentuid="h4104b247g7085g45dbgba71g8734585d95cf" version="7">Evoke a healing radiance which restores your or an ally's &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; by your level multiplied by twelve.</content>
 
 	<content contentuid="h67fe33fdg46c1g415bg95c6g20291e2c1ea8" version="1">Sanctity</content>
 	<content contentuid="hb803dc22g3235g468fgb4c5g4746de773573" version="1">When healing a creature, you also &lt;LSTag Type="Status" Tooltip="BLESS"&gt;Bless&lt;/LSTag&gt; them for three turns.</content>
@@ -196,21 +204,21 @@
 	<content contentuid="h787e611egd1a7g4273gb076gcf105708e862" version="2">Your faith has made you the very thunder that quakes the black firmament, the lightning coursing through the veins of a terrible storm.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Control/Damage</content>
 
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tc01" version="1">Discharge</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc01" version="1">Once per action, when dealing damage to a creature, you create projectiles of Cold, Lightning, or Thunder. These projectiles jump to two other enemies within [1] of your target, dealing damage equal to your levels in Cleric to all three targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc01" version="1">Once per action, when dealing damage to a creature, you create projectiles of Cold, Lightning, or Thunder. These projectiles jump to two other enemies within [1] of your target, dealing damage to all three targets.</content>
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tc02" version="1">Discharge (Cold)</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc02" version="1">Once per action, when dealing damage to a creature, you create jagged shards of ice. These shards jump to two other enemies within [1] of your target, dealing Cold damage equal to your levels in Cleric to all three targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc02" version="1">Once per action, when dealing damage to a creature, you create jagged shards of ice. These shards jump to two other enemies within [1] of your target, dealing Cold damage to all three targets.</content>
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tc03" version="1">Discharge (Lightning)</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc03" version="1">Once per action, when dealing damage to a creature, you create arcing bolts of Lightning. These bolts jump to two other enemies within [1] of your target, dealing Lightning damage equal to your levels in Cleric to all three targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc03" version="1">Once per action, when dealing damage to a creature, you create arcing bolts of Lightning. These bolts jump to two other enemies within [1] of your target, dealing Lightning damage to all three targets.</content>
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tc04" version="1">Discharge (Thunder)</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc04" version="1">Once per action, when dealing damage to a creature, you create booming spheres of Thunder. These spheres jump to two other enemies within [1] of your target, dealing Thunder damage equal to your levels in Cleric to all three targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tc04" version="1">Once per action, when dealing damage to a creature, you create booming spheres of Thunder. These spheres jump to two other enemies within [1] of your target, dealing Thunder damage to all three targets.</content>
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tcz1" version="1">Eruptive Discharge</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz1" version="1">Once per action, when dealing damage to a creature, you create projectiles of Cold, Lightning, or Thunder. These projectiles jump to all other enemies within [1] of your target, dealing damage equal to your levels in Cleric to all targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz1" version="1">Once per action, when dealing damage to a creature, you create projectiles of Cold, Lightning, or Thunder. These projectiles jump to all other enemies within [1] of your target, dealing damage to all targets.</content>
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tcz2" version="1">Eruptive Discharge (Cold)</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz2" version="1">Once per action, when dealing damage to a creature, you create jagged shards of ice. These shards jump to all other enemies within [1] of your target, dealing Cold damage equal to your levels in Cleric to all targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz2" version="1">Once per action, when dealing damage to a creature, you create jagged shards of ice. These shards jump to all other enemies within [1] of your target, dealing Cold damage to all targets.</content>
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tcz3" version="1">Eruptive Discharge (Lightning)</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz3" version="1">Once per action, when dealing damage to a creature, you create arcing bolts of Lightning. These bolts jump to all other enemies within [1] of your target, dealing Lightning damage equal to your levels in Cleric to all targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz3" version="1">Once per action, when dealing damage to a creature, you create arcing bolts of Lightning. These bolts jump to all other enemies within [1] of your target, dealing Lightning damage to all targets.</content>
 	<content contentuid="ha24a3a6cg38bbg4ef4g8aa3g2a86a454tcz4" version="1">Eruptive Discharge (Thunder)</content>
-	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz4" version="1">Once per action, when dealing damage to a creature, you create booming spheres of Thunder. These spheres jump to all other enemies within [1] of your target, dealing Thunder damage equal to your levels in Cleric to all targets.</content>
+	<content contentuid="hd9f3cddag9dc3g44dfg965ag71389787tcz4" version="1">Once per action, when dealing damage to a creature, you create booming spheres of Thunder. These spheres jump to all other enemies within [1] of your target, dealing Thunder damage to all targets.</content>
 
 	<content contentuid="h1b39a27dg9af5g49eega545g56c1105a8f92" version="1">Destructive Wrath</content>
 	<content contentuid="h5eb4eeebg7db0g4469gb357gd135c8cb92c6" version="1">When dealing Cold, Lightning or Thunder based damage, you may expend a &lt;LSTag Type="ActionResource" Tooltip="ChannelDivinity"&gt;Channel Divinity&lt;/LSTag&gt; charge to maximize the damage dealt for that action.</content>
@@ -223,7 +231,7 @@
 	<content contentuid="hd9f3cddag9dc3g44dfg965ag7134230ftcz1" version="1">Affected creature may cast &lt;LSTag Type="Spell" Tooltip="Target_CreateWater"&gt;Create Water&lt;/LSTag&gt; as a level one Spell as a free action.</content>
 
 	<content contentuid="hdf0393dfg17abg4117gb751g53eee2b92a18" version="1">Wrath of the Storm</content>
-	<content contentuid="hba1f6492g7161g4143gadffg3d972cff1f2e" version="2">Using a charge of your &lt;LSTag Type="ActionResource" Tooltip="ChannelDivinity"&gt;Channel Divinity&lt;/LSTag&gt;, strike back at a creature who has damaged you within a range of [1], dealing Cold, Lightning, or Thunder damage equal to your level.</content>
+	<content contentuid="hba1f6492g7161g4143gadffg3d972cff1f2e" version="2">As a free &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;, strike back at a creature who has damaged you within a range of [1], dealing Cold, Lightning, or Thunder damage equal to your level.</content>
 	<content contentuid="h32bdfb5egcdecg4a57g98d2gb14eec4a13e2" version="2">Wrath of the Storm: Lightning</content>
 	<content contentuid="h1f3cd2fagdff9g4438gb5c2gf1d58f39dd8b" version="2">When an enemy damages you within a range of [1], retaliate with a strike of lightning that deals damage equal to your level.</content>
 	<content contentuid="h256d3cd4g3e8ag4cf0gb826g1cb831abe1ce" version="2">Wrath of the Storm: Thunder</content>
@@ -277,7 +285,7 @@
 <content contentuid="0000000000000000000000000000000000000" version="1">PASSIVES</content>
 
 	<content contentuid="9b7b811b9c3043e189f945540bf5116e00003" version="1">Holy Divinations</content>
-	<content contentuid="9b7b811b9c3043e189f945540bf5116e0000c" version="1">Blessed be the Cleric who receives such gracious gifts from their deity.&lt;br&gt;A veritable sign commanding prayers become power.</content>
+	<content contentuid="9b7b811b9c3043e189f945540bf5116e0000c" version="1">Blessed be the Cleric who receives such gifts from their deity.&lt;br&gt;A veritable sign commanding prayers become power.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00001" version="1">Aegis</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000a" version="1">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all Constitution based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
@@ -291,15 +299,15 @@
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000zm" version="6">Affected creature will roll &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt; more easily. The number required is reduced by 1 for each stack of Blood for Blood. This effect will reset once they have rolled a Critical Hit.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00003" version="1">Consecrative Sacrifice</content>
-	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000c" version="1">Upon landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on a non-allied creature, emit a healing aura across [1] which restores +1d6 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to yourself and all allies. This effect can trigger once per turn.</content>
+	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000c" version="1">Upon landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on a non-allied creature, emit a healing aura across [1] which restores 1d6 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to yourself and all allies. This effect can trigger once per turn.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00004" version="1">Divine Commune</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000d" version="1">Increase your odds of experiencing instances of &lt;LSTag Type="ActionResource" Tooltip="DivineIntervention"&gt;Divine Intervention&lt;/LSTag&gt; from 33% to 50%.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00005" version="1">Divine Restoration</content>
-	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000e" version="1">At the end of any combat encounter, you emit a healing aura across [1] after three turns, which restores +1d6 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to yourself and all allies.</content>
+	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000e" version="1">At the end of any combat encounter, you emit a healing aura across [1] after three turns, which restores 1d20 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to yourself and all allies.</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000z5" version="1">Divine Restoration</content>
-	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000ze" version="1">Affected creature will emit a healing aura across [1] after three turns, which restores +1d6 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by their &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to both themselves and all allies.</content>
+	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000ze" version="1">Affected creature will emit a healing aura across [1] after three turns, which restores 1d20 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; multiplied by their &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to both themselves and all allies.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00006" version="1">Ethereal Intuition</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000f" version="1">Permanently gain the effects of &lt;LSTag Type="Status" Tooltip="GUIDANCE"&gt;Guidance&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="RESISTANCE"&gt;Resistance&lt;/LSTag&gt;.</content>
@@ -314,9 +322,9 @@
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0yxzg" version="1">When an enemy makes an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against an ally within [1], retaliate with &lt;LSTag Type="Spell" Tooltip="Target_SparkSurge"&gt;Spark Surge&lt;/LSTag&gt;.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00014" version="1">Guided Strikes</content>
-	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000n" version="1">Upon healing a creature with a Spell, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on your next &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;.</content>
+	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000n" version="1">Upon healing a creature with a Spell, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on your next &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; and damage roll.</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00z14" version="1">Guided Strikes</content>
-	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000zn" version="1">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on their next &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;.</content>
+	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000zn" version="1">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on their next &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; and damage roll.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00008" version="1">Holy Fortitude</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000h" version="1">While below half of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, you regain the maximum amount of Hit Points possible when healed.</content>
@@ -345,7 +353,7 @@
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000o" version="1">Upon healing a creature, potentially experience an instance of &lt;LSTag Type="ActionResource" Tooltip="DivineIntervention"&gt;Divine Intervention&lt;/LSTag&gt;. This may only occur once per turn.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00016" version="1">Sanctified Presence</content>
-	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000p" version="1">At the beginning of each of your turns in combat, regain &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by two.</content>
+	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000p" version="1">At the beginning of each of your turns in combat, regain &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by four.</content>
 
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00017" version="1">Sanctifying Aura</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000q" version="1">During combat, emit an aura across [1] which provides &lt;LSTag Type="Status" Tooltip="SANCTUARY"&gt;Sanctuary&lt;/LSTag&gt; to allies who are &lt;LSTag Tooltip="Downed"&gt;Downed&lt;/LSTag&gt;.</content>
@@ -359,6 +367,6 @@
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00020" version="1">Venerational Strikes</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e0000t" version="1">After using one of your Miracles, you receive &lt;LSTag Type="Status" Tooltip="VENERATION"&gt;Veneration&lt;/LSTag&gt; for three turns.</content>
 	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e00z20" version="1">Veneration</content>
-	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000zt" version="1">Affected creature's main-hand weapon deals damage equal to their &lt;LSTag Tooltip="AbilityModifier"&gt;Wisdom Modifier&lt;/LSTag&gt;. The type of damage dealt changes depending on their choice of subclass.</content>
+	<content contentuid="6593b492919e49e9b6dffa5d2a42cb6e000zt" version="1">Affected creature's main-hand weapons base damage has increased equal to their &lt;LSTag Tooltip="AbilityModifier"&gt;Wisdom Modifier&lt;/LSTag&gt;. The type of damage dealt changes depending on their choice of subclass.</content>
 	
 </contentList>

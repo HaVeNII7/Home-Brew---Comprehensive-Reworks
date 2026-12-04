@@ -35,10 +35,12 @@ local DIFFICULTY_PRESETS = {
     ["Expanded Party Size (Hard)"] = {
         npcHP = "Infernal",
         npcProficiency = true,
+        npcProficiencyExcluded = { DamageResistance = true },
     },
     ["Expanded Party Size (Raid)"] = {
         npcHP = "Infernal",
         npcProficiency = true,
+        npcProficiencyExcluded = { DamageResistance = true },
         npcResources = {
             dangerous = 1,
             fatal = 2,
@@ -57,6 +59,7 @@ local DIFFICULTY_PRESETS = {
         npcHP = "Nightmare",
         playerHP = "Quintupled",
         npcProficiency = true,
+        npcProficiencyExcluded = { DamageResistance = true },
         playerProficiency = true,
         npcResources = {
             normal = 1,
@@ -83,12 +86,17 @@ local function ValuesFor(presetName, catalog)
                 value=preset.playerHP or "Normal"
             elseif id:match("^hb_stats_prof_") then
                 local statKey=id:match("_([^_]+)$")
-                value=preset.npcProficiency==true
+                -- All named presets except Maximum Difficulty disable NPC DR.
+                value=(statKey~="DamageResistance" or presetName=="Maximum Difficulty")
+                    and preset.npcProficiency==true
                     and not (preset.npcProficiencyExcluded and preset.npcProficiencyExcluded[statKey]==true)
             elseif id:match("^hb_player_stats_prof_") then
                 value=preset.playerProficiency==true
             elseif id:match("^hb_stats_") then
-                value=preset.npcStats or 0
+                local statKey=id:match("_([^_]+)$")
+                value=((statKey=="DamageResistance" and presetName~="Maximum Difficulty") or
+                    (preset.npcStatsExcluded and preset.npcStatsExcluded[statKey]==true))
+                    and 0 or (preset.npcStats or 0)
             elseif id:match("^hb_player_stats_") then
                 value=0
             elseif id:match("^hb_res_") then

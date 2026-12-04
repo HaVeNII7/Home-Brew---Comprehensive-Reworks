@@ -13,7 +13,7 @@
 	<content contentuid="hefec7f3fg7e34g4a1ag97a4gc4223e9e32b4" version="2">Swiftly strike an enemy.</content>
 
 	<content contentuid="h8314a48ag5f5dg464agb684g792054ad643d" version="2">Flurry of Blows</content>
-	<content contentuid="h8ed549a4ga454g49b4gb319g7335ccf73b3a" version="6">Punch twice in rapid succession.</content>
+	<content contentuid="h8ed549a4ga454g49b4gb319g7335ccf73b3a" version="6">Deliver a flurry of strikes in rapid succession.</content>
 
 	<content contentuid="d03f845e0df8463295a0cc3b6d86442c4a452" version="6">Martial Flux</content>
 	<content contentuid="d03f845e0df8463295a0cc3b6d86442c2a354" version="6">When expending &lt;LSTag Type="ActionResource" Tooltip="KiPoint"&gt;Ki Points&lt;/LSTag&gt; in order to make an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;, the number needed to roll a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; is reduced by one.</content>
@@ -39,9 +39,9 @@
 	<content contentuid="h5dbeb57bg6089g4fccgb4b1ga71c31400002" version="2">Essence of the Elements</content>
 	<content contentuid="h5dbeb57bg6089g4fccgb4b1ga71c3140000b" version="6">Gain &lt;LSTag Type="Spell" Tooltip="Projectile_FangsOfTheFireSnake"&gt;Fangs of the Fire Snake&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_FistOfUnbrokenAir"&gt;Fist of Unbroken Air&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_ShapeTheFlowingRiver_IceBlock"&gt;Ice Block&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Target_WaterWhip"&gt;Water Whip&lt;/LSTag&gt;.</content>
 	<content contentuid="hb1682b67g6375g4276g965dgcd8ad9e243d8" version="2">Fangs of the Fire Snake</content>
-	<content contentuid="h6bd79379g6ec1g475eg9585g6fdbb7fe09dd" version="6">Conjure a flaming projectile and strike your foe from afar. Your next melee attacks deal an additional [1].</content>
+	<content contentuid="h6bd79379g6ec1g475eg9585g6fdbb7fe09dd" version="6">Conjure a flaming projectile and strike your foe from afar. Afterwards, your melee attacks will deal an additional [1].</content>
 	<content contentuid="h60dd4652gfc75g4a9dg8256gbc9bbeb1395b" version="1">Fangs of the Fire Snake</content>
-	<content contentuid="h742a06dcg1814g432eg945dg7ccf3f55fb26" version="3">Affected creature's fists are flickering with flame. Its melee attacks deal an additional [1].</content>
+	<content contentuid="h742a06dcg1814g432eg945dg7ccf3f55fb26" version="3">Affected creature is flickering with flame. Their melee attacks deal an additional [1].</content>
 	<content contentuid="h133847b1gabedg4325gae61g968ab733a058" version="2">Fist of Unbroken Air</content>
 	<content contentuid="hb580f508g6b4cg463ega722g7b92469c17e5" version="7">Conjure a gale in the shape of a fist which crashes into targets, forcing them back by [1].</content>
 
@@ -126,7 +126,7 @@
 	<content contentuid="hf8c35f5fg841eg4cbegaec6gf45dc0ad011e" version="1">With the unpredictable lurches of a tippler, you sway through every battle, frustrating foes with carefully executed movements concealed beneath a façade of incompetence.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Control/Damage</content>
 
 	<content contentuid="h3beda6c5g0a7bg4b59g8451g6as5d4f00001" version="1">Flurry of Blows: Intoxicating</content>
-	<content contentuid="h3beda6c5g0a7bg4b59g8451g6as5d4f0000a" version="1">While &lt;LSTag Type="Status" Tooltip="DRUNK"&gt;Inebriated&lt;/LSTag&gt;, deliver two hits in rapid succession. If your target is Inebriated, this action will potentially knock them &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for one turn, removing the condition.</content>
+	<content contentuid="h3beda6c5g0a7bg4b59g8451g6as5d4f0000a" version="1">While &lt;LSTag Type="Status" Tooltip="DRUNK"&gt;Inebriated&lt;/LSTag&gt;, deliver multiple hits in rapid succession. If your target is also Inebriated, this action will potentially knock them &lt;LSTag Type="Status" Tooltip="UNCONSCIOUS"&gt;Unconscious&lt;/LSTag&gt; for one turn, removing the condition.</content>
 
 	<content contentuid="h3beda6c5g0a7bg4b59g8451g6as5d4f00002" version="1">Slosh Toss</content>
 	<content contentuid="h3beda6c5g0a7bg4b59g8451g6as5d4f0000b" version="1">Throw bottles of alcohol as a free action, causing all who get a taste to become &lt;LSTag Type="Status" Tooltip="DRUNK"&gt;Inebriated&lt;/LSTag&gt;.</content>
@@ -188,38 +188,37 @@
 	<content contentuid="hdd2d1cbbgaafdg4946gafdfgcd1cb42d5f45" version="4">Gain &lt;LSTag Type="Spell" Tooltip="Target_OpenHandTechnique_Knock"&gt;Flurry of Blows: Topple&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_OpenHandTechnique_NoReactions"&gt;Flurry of Blows: Stagger&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_OpenHandTechnique_Push"&gt;Flurry of Blows: Push&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Target_UnarmedStrike_Monk"&gt;Unarmed Strike&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h2d00c757g34b5g4b17g8557g3fd46b41ad80" version="2">Flurry of Blows: Topple</content>
-	<content contentuid="h9f56c138g8b3cg461egb39dg47b008ccfe3b" version="5">Deliver two lightning fast blows and possibly knock your target &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;.</content>
+	<content contentuid="h9f56c138g8b3cg461egb39dg47b008ccfe3b" version="5">Deliver lightning fast blows and possibly knock your target &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;.</content>
 	<content contentuid="h10e929cfgdb5cg4969g942ag68be7c450b46" version="2">Flurry of Blows: Stagger</content>
-	<content contentuid="h89eded93gcedcg4913g925egee98ec3341d1" version="6">Deliver two lightning fast blows and possibly &lt;LSTag Type="Status" Tooltip="DAZED"&gt;Daze&lt;/LSTag&gt; your target.</content>
+	<content contentuid="h89eded93gcedcg4913g925egee98ec3341d1" version="6">Deliver debilitating blows and possibly &lt;LSTag Type="Status" Tooltip="DAZED"&gt;Daze&lt;/LSTag&gt; your target.</content>
 	<content contentuid="hbe84fb72g12bag41e4ga606g8bb6420ea552" version="2">Flurry of Blows: Push</content>
-	<content contentuid="h72afe393gd62eg4d84g9429g6f67d5226e6c" version="5">Deliver two lightning fast blows and possibly push your target [1] away.</content>
+	<content contentuid="h72afe393gd62eg4d84g9429g6f67d5226e6c" version="5">Deliver enormously heavy blows and possibly push your target [1] away.</content>
 
 	<content contentuid="h451f9a42gca5ag40d5ga31ag3024c66a6sdd" version="6">Weaponized Fists</content>
-	<content contentuid="h4dc41c23g84a5g459dg80e3g0e22fb19sd98" version="6">Gain the ability to cast the standard variant of &lt;LSTag Type="Spell" Tooltip="Target_FlurryOfBlows_Free"&gt;Flurry of Blows&lt;/LSTag&gt; as an &lt;LSTag Tooltip="Action"&gt;Action&lt;/LSTag&gt; at any time.</content>
+	<content contentuid="h4dc41c23g84a5g459dg80e3g0e22fb19sd98" version="6">Gain the ability to use the standard variant of &lt;LSTag Type="Spell" Tooltip="Target_FlurryOfBlows_Free"&gt;Flurry of Blows&lt;/LSTag&gt; for just an &lt;LSTag Tooltip="Action"&gt;Action&lt;/LSTag&gt; at any time.</content>
 
 	<content contentuid="h5decdf3dgf82cg42b6gb6dega2294e952dd0" version="3">Stunning Strike (Armed)</content>
 	<content contentuid="hadda723bgfc48g48c7ga21bg586272f41179" version="1">Stunning Strike (Unarmed)</content>
 	<content contentuid="he3cec886g72b1g43ffg93cag3afdd7c6e9db" version="4">Deliver a debilitating blow to your target, possibly &lt;LSTag Type="Status" Tooltip="STUNNED"&gt;Stunning&lt;/LSTag&gt; them.</content>
 
 	<content contentuid="h451f9a42gca5ag40d5ga31ag3024casdfsdf" version="2">Manifestation of Self</content>
-	<content contentuid="h4dc41c23g84a5g459dg80e3g0e22fsdfsd66" version="5">The natural attunement you hold over your Mind, Body, and Soul strengthens your unarmed abilities. Depending on which paradigm you choose to attune to, you deal additional Psychic, Necrotic, or Radiant damage, equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Wisdom Modifier&lt;/LSTag&gt;. These can be toggled at any time.</content>
+	<content contentuid="h4dc41c23g84a5g459dg80e3g0e22fsdfsd66" version="5">The natural attunement you hold over your Mind, Body, and Soul strengthens your unarmed abilities. Depending on which paradigm you choose to attune to, you deal additional Psychic, Necrotic, or Radiant damage, equal to your level. These can be toggled at any time.</content>
 	<content contentuid="h8f86f472gfaeeg4773g9998ga47a693c83c6" version="2">Manifestation of Mind</content>
-	<content contentuid="h0149ca95gcdfag44e1g9d01gbb0011e2d10e" version="5">Your hands interrupt the flow of Ki to your enemies' minds. Your unarmed attacks deal an additional [1].</content>
+	<content contentuid="h0149ca95gcdfag44e1g9d01gbb0011e2d10e" version="5">Your ki interrupts the flow of thoughts within your enemies' minds. You deal additional Psychic damage equal to your level.</content>
 	<content contentuid="h451f9a42gca5ag40d5ga31ag3024c66fff76" version="2">Manifestation of Body</content>
-	<content contentuid="h4dc41c23g84a5g459dg80e3g0e22fb1c7e9d" version="5">Your hands sap the Ki from your enemies' bodies. Your unarmed attacks deal an additional [1].</content>
+	<content contentuid="h4dc41c23g84a5g459dg80e3g0e22fb1c7e9d" version="5">You sap the ki from your enemies' bodies. You deal additional Necrotic damage equal to your level.</content>
 	<content contentuid="had8f929ag3f84g4fa9gb627g703f5a219c05" version="2">Manifestation of Soul</content>
-	<content contentuid="hdaa67da7g28bcg4585gae58g5d55ddb84b7e" version="5">Your hands become infused with Ki drawn in from outside your body. Your unarmed attacks deal an additional [1].</content>
+	<content contentuid="hdaa67da7g28bcg4585gae58g5d55ddb84b7e" version="5">Your body becomes infused with ki, drawn in from outside your body. You deal additional Radiant damage equal to your level.</content>
 
-	<content contentuid="h899dddabge756g4167g951agd5be8d96a14e" version="2">Ki Resonation: Punch (Action)</content>
-	<content contentuid="hfa2550aegf4b5g4723g83ebg1c5ffb1b4988" version="1">Ki Resonation: Punch (Bonus Action)</content>
-	<content contentuid="he3040900g99efg410egb082g32eb2e847245" version="3">Hit a creature with your bare fists, forcing the Ki in your targets body to &lt;LSTag Type="Status" Tooltip="KI_RESONATION"&gt;Resonate&lt;/LSTag&gt; with yours.</content>
-	<content contentuid="h7b5f0f66g2330g4167gb6fag4fa79fe81170" version="1">You can then force the Ki to explode with &lt;LSTag Type="Spell" Tooltip="Target_KiResonation_Blast"&gt;Ki Resonation: Erupt&lt;/LSTag&gt;.</content>
-	<content contentuid="h7317a576gcbf5g4f4egb751g868a7efce70b" version="2">Ki Resonation: Erupt</content>
-	<content contentuid="hfc7fe7f6ge576g4e3dg8ea2g2d421c64784d" version="3">Detonate the Ki of a creature &lt;LSTag Type="Status" Tooltip="KI_RESONATION"&gt;Resonating&lt;/LSTag&gt; with you, damaging the creature along with all enemies within [1] of it.</content>
-	<content contentuid="h3590a3c3gfaecg4f70gae28gef36ddb015eb" version="2">Ki Resonation: Erupt</content>
-	<content contentuid="h1ea4cd68g3f55g4520ga8f0g126c7e3e7d02" version="5">Detonate the Ki of a creature &lt;LSTag Type="Status" Tooltip="KI_RESONATION"&gt;Resonating&lt;/LSTag&gt; with you, damaging the creature along with all enemies within [1] of it.</content>
-	<content contentuid="hf3a73818g3b39g454dgb194g9d186c0c6423" version="3">Ki Resonation</content>
-	<content contentuid="h1e6e62c4gfeb7g4ff7g85b6ga62d3def8525" version="3">The Ki within the affected creature is resonating with a nearby Monk. The Monk can use &lt;LSTag Type="Spell" Tooltip="Target_KiResonation_Blast"&gt;Ki Resonation: Erupt&lt;/LSTag&gt; to make it explode.</content>
+	<content contentuid="h899dddabge756g4167g951agd5be8d96a14e" version="2">Ki Reverb</content>
+	<content contentuid="he3040900g99efg410egb082g32eb2e847245" version="3">Dealing damage with your fists forces the ki in your targets body to &lt;LSTag Type="Status" Tooltip="KI_RESONATION"&gt;Resonate&lt;/LSTag&gt; with yours. You can then force the Ki to explode with &lt;LSTag Type="Spell" Tooltip="Target_KiResonation_Blast"&gt;Ki Resonation: Erupt&lt;/LSTag&gt;.</content>
+	<content contentuid="h7317a576gcbf5g4f4egb751g868a7efce70b" version="2">Ki Reverb: Erupt</content>
+	<content contentuid="hfc7fe7f6ge576g4e3dg8ea2g2d421c64784d" version="3">Detonate the ki of a creature &lt;LSTag Type="Status" Tooltip="KI_RESONATION"&gt;Resonating&lt;/LSTag&gt; with you, damaging the creature along with all enemies within [1] of it.</content>
+	<content contentuid="h3590a3c3gfaecg4f70gae28gef36ddb015eb" version="2">Ki Reverb: Erupt</content>
+	<content contentuid="h1ea4cd68g3f55g4520ga8f0g126c7e3e7d02" version="5">Detonate the ki of a creature &lt;LSTag Type="Status" Tooltip="KI_RESONATION"&gt;Resonating&lt;/LSTag&gt; with you, damaging the creature along with all enemies within [1] of it.</content>
+	<content contentuid="hf3a73818g3b39g454dgb194g9d186c0c6423" version="3">Ki Reverb</content>
+	<content contentuid="h1e6e62c4gfeb7g4ff7g85b6ga62d3def8525" version="3">Affected creature's ki is resonating with a nearby Monk. The Monk can use &lt;LSTag Type="Spell" Tooltip="Target_KiResonation_Blast"&gt;Ki Resonation: Erupt&lt;/LSTag&gt; to make it explode.</content>
+
 	<content contentuid="h5dbeb57bg6089g4fccgb4b1ga71c3146a921" version="6">Danse Macabre</content>
 	<content contentuid="hb20d489bg56dfg4abfg9128gba50ebe2a111" version="6">Once per turn, killing an enemy will restore one of your &lt;LSTag Tooltip="Action"&gt;Actions&lt;/LSTag&gt; and &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Actions&lt;/LSTag&gt;.</content>
 
@@ -238,15 +237,15 @@
 	<content contentuid="hcaad2a83ge8f1g464cgb44fgb55b76d28fa7" version="2">Shadow Step</content>
 	<content contentuid="h6ce2b4b7gb27bg46e4g87f3g11f1afcf915d" version="3">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.</content>
 	<content contentuid="h9edc5297g58c0g4b7dg8e45g59e03f646c93" version="2">Cloak of Shadows</content>
-	<content contentuid="h89c825a7gfe72g4463g80dcg3372e0b6a924" version="3">Wrap yourself and nearby allies in shadows to become &lt;LSTag Type="Status" Tooltip="CLOAK_OF_SHADOWS_MONK"&gt;Invisible&lt;/LSTag&gt;. Allies in unobscured areas will remain visible.</content>
+	<content contentuid="h89c825a7gfe72g4463g80dcg3372e0b6a924" version="3">While not in combat, wrap yourself in nearby shadows to become &lt;LSTag Type="Status" Tooltip="CLOAK_OF_SHADOWS_MONK"&gt;Invisible&lt;/LSTag&gt;.</content>
 	<content contentuid="ha67bd9b7g69e7g412cga360g4fa319434ef0" version="1">Cloak of Shadows</content>
 	<content contentuid="hc736973dg7fe3g4fa3ga93agfb7143a5db4a" version="2">Shadow Strike</content>
 	<content contentuid="hc736973dg7fe3g4fa3ga93agfb7143a5db4b" version="2">Shadow Strike (Unarmed)</content>
 	<content contentuid="h69aed89fg5ca1g435cg8dcfg99115146f750" version="3">Teleport to an enemy from a &lt;LSTag Type="Spell" Tooltip="Shout_Hide"&gt;Hidden&lt;/LSTag&gt; position, striking them with the psychic ferocity of the shadows themselves.</content>
-	<content contentuid="h69aed89fg5ca1g435cg8dcfg9911514asdf5" version="3">If casting this action results in a killing blow, it is considered a free action.</content>
+	<content contentuid="h69aed89fg5ca1g435cg8dcfg9911514asdf5" version="3">If casting this action results in a killing blow, the cost is refunded.</content>
 
 	<content contentuid="h9edc5297g58c0g4b7dg8e45g59dsa5588d12" version="2">Void Stalker</content>
-	<content contentuid="h9edc5297g58c0g4b7dg8e45g59ads6fsdf89" version="3">While obscured in shadow, you may &lt;LSTag Type="Spell" Tooltip="HIDING"&gt;Hide&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;. Additionally, you can see normally in darkness, both magical and non-magical, to a distance of [1], and starting your turn while obscured in darkness will restore one &lt;LSTag Type="ActionResource" Tooltip="KiPoint"&gt;Ki Point&lt;/LSTag&gt;.</content>
+	<content contentuid="h9edc5297g58c0g4b7dg8e45g59ads6fsdf89" version="3">While obscured in shadow, you may &lt;LSTag Type="Spell" Tooltip="HIDING"&gt;Hide&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;. Additionally, you can see normally in darkness, both magical and non-magical, to a distance of [1], and starting your turn in combat while obscured in darkness will restore one &lt;LSTag Type="ActionResource" Tooltip="KiPoint"&gt;Ki Point&lt;/LSTag&gt;.</content>
 
 	<content contentuid="4512454c8e254628bd4dca56s45df6sd8458d" version="2">Auspicious Shadows</content>
 	<content contentuid="4512454c8e254628bd4dc6as9d8f79s8d7f58" version="3">Upon landing a killing blow with &lt;LSTag Type="Spell" Tooltip="Target_ShadowStrike_Instant"&gt;Shadow Strike&lt;/LSTag&gt; or &lt;LSTag Type="Spell" Tooltip="Target_ShadowStrike_Instant_Unarmed"&gt;Shadow Strike: Unarmed&lt;/LSTag&gt;, all further &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; will be considered &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt; for the rest of your turn.</content>
@@ -272,18 +271,28 @@
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000z" version="1">A stillness within the air around you gives pause to the most reckless of foes. You overwhelm within a cascading aura of unnerving calm - your hand resting soundly on the hilt of your weapon in subtle anticipation.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Damage</content>
 
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500001" version="1">Tempered Discipline</content>
-	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000a" version="1">Gain the ability to summon a &lt;LSTag Type="Spell" Tooltip="Shout_Summon_TemperedBlade"&gt;Tempered Blade&lt;/LSTag&gt;, which grows in strength alongside your levels in Monk. In addition, you gain the ability to perform &lt;LSTag Type="Spell" Tooltip="Target_JudgementCut"&gt;Judgement Cut&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_MirageBlade"&gt;Mirage Blade&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Target_TemperedStrike"&gt;Tempered Strike&lt;/LSTag&gt;.</content>
+	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000a" version="1">Gain the ability to temper a common weapon held in your main-hand, or to summon a &lt;LSTag Type="Spell" Tooltip="Shout_Summon_TemperedBlade"&gt;Tempered Blade&lt;/LSTag&gt;, which grows in strength alongside your levels in Monk. In addition, you gain the ability to perform &lt;LSTag Type="Spell" Tooltip="Target_JudgementCut"&gt;Judgement Cut&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_MirageBlade"&gt;Mirage Blade&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Target_TemperedStrike"&gt;Tempered Strike&lt;/LSTag&gt;.</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500zz1" version="2">Summon Tempered Blade</content>
-	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500zza" version="5">Summon a tempered blade, capable of cutting through any defense. As you level in Monk, it will deal additional damage and gain new effects.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="SoftWarning"/&gt; Summoning your tempered blade may be done at any time as a free action.</content>
+	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500zza" version="5">Summon a tempered blade, capable of cutting through any defense. As you level in Monk, it will deal additional damage and gain new effects.</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650501zz1" version="2">Yamato</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050azza" version="5">Folded innumerable times over, this blade is impossible to touch without drawing blood. Unnerving power can be felt emanating from within.</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650502zz1" version="2">Improved Yamato</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650503zz1" version="2">Refined Yamato</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8f03zz1" version="1">Temper Weapon</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8f0czz1" version="1">Temper a common weapon held in your main-hand.</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8fzzzz1" version="1">Temper Weapon</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8fyyzz1" version="1">Summon a tempered blade, capable of cutting through any defense, or temper a common weapon held in your main-hand.</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8f0zzz1" version="1">Tempered Weapon</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8f1yzz1" version="1">This weapon has been tempered, causing it to afflict your target with one stack of both &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; and with &lt;LSTag Type="Status" Tooltip="GAPING_WOUND"&gt;Gaping Wounds&lt;/LSTag&gt; when dealing damage.</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8f2yzz1" version="1">This weapon has been tempered, causing it to afflict your target with &lt;LSTag Type="Status" Tooltip="BLEEDING_KI"&gt;Serrated Ki&lt;/LSTag&gt; indefinitely, and with one stack of &lt;LSTag Type="Status" Tooltip="GAPING_WOUND"&gt;Gaping Wounds&lt;/LSTag&gt; when dealing damage.</content>
+	<content contentuid="h695df0c5g7b1eg47a1monkf5e6f5e8f3yzz1" version="1">This weapon has been tempered, causing it to afflict your target with &lt;LSTag Type="Status" Tooltip="BLEEDING_KI"&gt;Serrated Ki&lt;/LSTag&gt; indefinitely, and with one stack of &lt;LSTag Type="Status" Tooltip="GAPING_WOUND"&gt;Gaping Wounds&lt;/LSTag&gt; when dealing damage. When making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against a &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; target with this weapon, you also roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500az1" version="2">Tempered Edge</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500aza" version="5">Dealing damage with this weapon afflicts your target with one stack of both &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; and with &lt;LSTag Type="Status" Tooltip="GAPING_WOUND"&gt;Gaping Wounds&lt;/LSTag&gt;.</content>
-	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500bz1" version="2">Serrated Split</content>
-	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500bza" version="5">Applying &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleed&lt;/LSTag&gt; to a creature with this weapon causes them to take the Bleed damage when both starting and ending their turn.</content>
+	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500bz1" version="2">Serrated Ki</content>
+	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500bza" version="5">Dealing damage with this weapon now afflicts your target with &lt;LSTag Type="Status" Tooltip="BLEEDING_KI"&gt;Serrated Ki&lt;/LSTag&gt; indefinitely, rather than &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; for one turn.</content>
+	<content contentuid="ffd6d5a62dcb4878b49747e9a88monk1000z2" version="1">Serrated Ki</content>
+	<content contentuid="ffd6d5a62dcb4878b49747e9a88monk1000zb" version="1">Affected creature loses 5% of their total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; at the start of each turn and has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on Constitution based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500cz1" version="2">Motivated Edge</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500cza" version="5">When making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against a &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; target, you roll with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 
@@ -292,7 +301,7 @@
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae76505000y1" version="2">Mirage Blade</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae76505000ya" version="5">Target a creature from afar with your equipped main-hand weapon, teleporting to their position. In addition, you may instead target the ground in order to teleport to an area you can see.</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae76505000z1" version="2">Tempered Strike</content>
-	<content contentuid="a19b576b3c4541089f1d4b0e4ae76505000za" version="5">Deliver a focused blow with your main-hand weapon, dealing twice as much base damage as a normal strike.</content>
+	<content contentuid="a19b576b3c4541089f1d4b0e4ae76505000za" version="5">Deliver two focused blows with your main-hand weapon, dealing twice as much base damage as a normal strike.</content>
 
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500004" version="1">Unanswered Angle</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000d" version="1">When dealing damage to an enemy or item, you ignore all physical &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt;.</content>
@@ -301,10 +310,10 @@
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000c" version="1">&lt;LSTag Type="Spell" Tooltip="Target_JudgementCut"&gt;Judgement Cut&lt;/LSTag&gt; now targets creatures within [1] of your original target. In addition, &lt;LSTag Type="Spell" Tooltip="Target_MirageBlade"&gt;Mirage Blade&lt;/LSTag&gt; is now capable of targeting two separate creatures, rather than one. Finally, when dealing damage to an enemy with &lt;LSTag Type="Spell" Tooltip="Target_TemperedStrike"&gt;Tempered Strike&lt;/LSTag&gt;, you roll your damage with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500002" version="1">Focused Serenity</content>
-	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000b" version="1">When dealing damage to non-allied targets with your main-hand weapon, you add your base unarmed damage to the damage dealt.</content>
+	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000b" version="1">When dealing damage to non-allied targets with your weapon, you add your base unarmed damage to the damage dealt.</content>
 
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500005" version="1">Concentration</content>
-	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000e" version="1">At the start of each turn, you regain one &lt;LSTag Type="ActionResource" Tooltip="KiPoint"&gt;Ki Point&lt;/LSTag&gt;. In addition, ending your turn without moving will restore an additional Ki Point.</content>
+	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000e" version="1">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all melee-based damage rolls.</content>
 
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae7650500006" version="1">Strike of the Yamato</content>
 	<content contentuid="a19b576b3c4541089f1d4b0e4ae765050000f" version="1">When targeting a creature with all of their &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_JudgementCut"&gt;Judgement Cut&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Target_MirageBlade"&gt;Mirage Blade&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Target_TemperedStrike"&gt;Tempered Strike&lt;/LSTag&gt; will always trigger a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, and will deal the maximum damage possible.</content>
@@ -315,7 +324,7 @@
 	<content contentuid="9b7b811b9c3043e189f945540bf5116e0000f" version="6">Feel the breadth of your experiences circulating within you.&lt;br&gt;Within every storm, serenity harmoniously waits for its moment.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000001" version="6">Counterflow</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000a" version="6">When an enemy fails to damage you with a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; and a &lt;LSTag Type="ActionResource" Tooltip="KiPoint"&gt;Ki Point&lt;/LSTag&gt; in order to retaliate with &lt;LSTag Type="Spell" Tooltip="Target_FlurryOfBlows"&gt;Flurry of Blows&lt;/LSTag&gt;.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000a" version="6">When an enemy fails to damage you with a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;, use a &lt;LSTag Type="ActionResource" Tooltip="KiPoint"&gt;Ki Point&lt;/LSTag&gt; in order to retaliate with &lt;LSTag Type="Spell" Tooltip="Target_FlurryOfBlows"&gt;Flurry of Blows&lt;/LSTag&gt;.</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000z1" version="6">Counterflow</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000za" version="6">When an enemy fails to damage you with a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;, retaliate with &lt;LSTag Type="Spell" Tooltip="Target_FlurryOfBlows"&gt;Flurry of Blows&lt;/LSTag&gt;.</content>
 
@@ -328,11 +337,11 @@
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000zc" version="6">Affected creature will avoid damage more easily. Their &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt; increases by 1 for each stack of Dance of Flowing Water. This effect will reset at the beginning of each of their turns.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000004" version="6">Deflective Missiles</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000d" version="6">When a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt; is made against you, reduce the damage by -1d12 plus your &lt;LSTag Tooltip="AbilityModifier"&gt;Dexterity Modifier&lt;/LSTag&gt; and your level as a free &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;. If reduced to zero, you may throw the projectile back at your aggressor.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000d" version="6">When a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt; is made against you, reduce the damage by 1d12 plus your &lt;LSTag Tooltip="AbilityModifier"&gt;Dexterity Modifier&lt;/LSTag&gt; and your level as a free &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;. If reduced to zero, you may throw the projectile back at your aggressor.</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000z4" version="6">Deflective Reflex</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000zd" version="6">When a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt; is made against you, reduce the damage by -1d12 plus your &lt;LSTag Tooltip="AbilityModifier"&gt;Dexterity Modifier&lt;/LSTag&gt; and your level.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000zd" version="6">When a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt; is made against you, reduce the damage by 1d12 plus your &lt;LSTag Tooltip="AbilityModifier"&gt;Dexterity Modifier&lt;/LSTag&gt; and your level.</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000zz4" version="6">Deflective Redux</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a000zzd" version="6">When &lt;LSTag Type="Passive" Tooltip="Interrupt_DeflectMissiles"&gt;Deflective Reflex&lt;/LSTag&gt; has reduced the damage of a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt; to zero, throw the projectile back at your aggressor.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a000zzd" version="6">When &lt;LSTag Type="Passive" Tooltip="Deflective_Reflex"&gt;Deflective Reflex&lt;/LSTag&gt; has reduced the damage of a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt; to zero, throw the projectile back at your aggressor.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000005" version="6">Dexterous Ward</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000e" version="6">When a Spell or effect would deal half damage on a successful &lt;LSTag Tooltip="Dexterity"&gt;Dexterity&lt;/LSTag&gt; based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt;, it deals no damage if you succeed, and only half damage if you fail.</content>
@@ -351,7 +360,7 @@
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000h" version="6">Gain status immunity to being &lt;LSTag Type="Status" Tooltip="CHARMED"&gt;Charmed&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frightened&lt;/LSTag&gt;, or restrained in any way.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000009" version="6">Harmonious Barrage</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000i" version="6">&lt;LSTag Type="Spell" Tooltip="Target_FlurryOfBlows"&gt;Flurry of Blows&lt;/LSTag&gt; deals additional damage to non-allied targets equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Wisdom Modifier&lt;/LSTag&gt;.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000i" version="6">&lt;LSTag Type="Spell" Tooltip="Target_FlurryOfBlows"&gt;Flurry of Blows&lt;/LSTag&gt; deals additional damage to non-allied targets equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Wisdom Modifier&lt;/LSTag&gt; multiplied by your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000010" version="6">Harmonious Footwork</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000j" version="6">Gain an additional [1] of &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt;.</content>
@@ -365,7 +374,7 @@
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000013" version="6">Opportune Reversal</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000m" version="6">When an enemy fails to damage you with a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; in order to retaliate with a swift &lt;LSTag Type="Spell" Tooltip="Target_UnarmedStrike_Monk"&gt;Unarmed Strike&lt;/LSTag&gt;.</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000z13" version="6">Opportune Reversal</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000zm" version="6">When an enemy fails to damage you with a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;, retaliate with a swift &lt;LSTag Type="Spell" Tooltip="Target_UnarmedStrike_Monk"&gt;Unarmed Strike&lt;/LSTag&gt;.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000zm" version="6">When an enemy fails to damage you with a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt;, retaliate with a swift &lt;LSTag Type="Spell" Tooltip="Target_UnarmedStrike_Monk"&gt;Unarmed Strike&lt;/LSTag&gt;. In addition, you gain an additional &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000014" version="6">Resonance of Body</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000n" version="6">Gain a bonus to all damage dealt to non-allied targets equal to half of your remaining &lt;LSTag Type="ActionResource" Tooltip="KiPoint"&gt;Ki Points&lt;/LSTag&gt;, rounded up.</content>
@@ -374,7 +383,7 @@
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000o" version="6">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="Wisdom"&gt;Wisdom&lt;/LSTag&gt; based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000016" version="6">Soused Rampart</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000p" version="6">While &lt;LSTag Type="Status" Tooltip="DRUNK"&gt;Inebriated&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="TIPSY"&gt;Tipsy&lt;/LSTag&gt;, gain a +2 bonus to your &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt;.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000p" version="6">While &lt;LSTag Type="Status" Tooltip="DRUNK"&gt;Inebriated&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="TIPSY"&gt;Tipsy&lt;/LSTag&gt;, gain a +4 bonus to your &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt;.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000017" version="6">Tempestuous Reprise</content>
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000q" version="6">When an enemy makes an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against an ally within [1], use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; in order to retaliate with a swift burst of air pressure, dealing damage equal to an &lt;LSTag Type="Spell" Tooltip="Target_UnarmedAttack"&gt;Unarmed Strike&lt;/LSTag&gt; and sending them flying [3] if they fail a &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt;.</content>
@@ -382,7 +391,7 @@
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a0000zq" version="6">When an enemy makes an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against an ally within [1], retaliate with a swift burst of air pressure, dealing damage equal to an &lt;LSTag Type="Spell" Tooltip="Target_UnarmedAttack"&gt;Unarmed Strike&lt;/LSTag&gt; and sending them flying [3] if they fail a &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt;.</content>
 
 	<content contentuid="4512454c8e254628bd4dc62ea243a2a000018" version="6">Tranquil Fortitude</content>
-	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000r" version="6">Gain &lt;LSTag Type="Spell" Tooltip="Shout_PatientDefense"&gt;Patient Defense&lt;/LSTag&gt; and an additional &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;.</content>
+	<content contentuid="4512454c8e254628bd4dc62ea243a2a00000r" version="6">Gain &lt;LSTag Type="Spell" Tooltip="Shout_PatientDefense"&gt;Patient Defense&lt;/LSTag&gt;.</content>
 	<content contentuid="h7b585b3agb04eg4319gb28cg3e756e4e08ab" version="2">Patient Defence</content>
 	<content contentuid="h54ed26edg092dg4fd8g8b02g28fce1de09bd" version="5">&lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; against you have &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt;, and you have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Dexterity based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 

@@ -39,17 +39,10 @@ local function choicesForFeat(donor,feat)
             result.AccordChoices[#result.AccordChoices+1]=tostringid(id)
         end
     elseif feat==MULTI then
-        if #passive~=2 or #skills~=1 then
-            error('Incomplete Multifaceted choices in preset.') end
-        local a,t=nil,nil
-        for _,row in ipairs(passive) do
-            if row.SelectorId=='Archetypes' then a=row.Passives
-            elseif row.SelectorId=='Traits' then t=row.Passives end
+        -- Current Multifaceted grants a fixed passive, not secondary choices.
+        if #passive>0 or #spells>0 or #skills>0 then
+            error("Preset uses the obsolete Multifaceted selector definition.")
         end
-        local sk=skills[1].Proficiencies
-        if not a or #a~=1 or not t or #t~=1 or not sk or #sk~=4 then
-            error('Incomplete Multifaceted package in preset.') end
-        result.MultifacetedChoices={Archetype=a,Trait=t,Skills=sk}
     elseif #passive>0 or #spells>0 then
         if #spells>0 then
             if #passive>0 then error('Mixed unrecognized feat selectors cannot be imported automatically.') end

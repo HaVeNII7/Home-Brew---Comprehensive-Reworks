@@ -55,17 +55,13 @@
 	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9a6207" version="1">The arcane and swordplay have always gone hand in hand for you. Over time, you have become a vertiable storm of steel and magic alike.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Damage</content>
 
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400002" version="1">Steelforged Arcana</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000b" version="1">In combat, you may siphon the Arcane energy from the fallen. Doing so restores charges of &lt;LSTag Type="ActionResource" Tooltip="ArcaneRecoveryPoint"&gt;Arcane Recovery&lt;/LSTag&gt; and infuses your weapons with &lt;LSTag Type="Status" Tooltip="ARCANE_FORCE"&gt;Arcane Force&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;In addition, you also gain &lt;LSTag Type="Spell" Tooltip="Projectile_SteelWindStrike"&gt;Steel-Wind Strike&lt;/LSTag&gt;.</content>
+	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000b" version="1">In combat, you may infuse your weapons with &lt;LSTag Type="Status" Tooltip="ARCANE_FORCE"&gt;Arcane Force&lt;/LSTag&gt;. This action may also siphon the Arcane energy from the fallen, restoring charges of &lt;LSTag Type="ActionResource" Tooltip="ArcaneRecoveryPoint"&gt;Arcane Recovery&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;In addition, you also gain &lt;LSTag Type="Spell" Tooltip="Projectile_SteelWindStrike"&gt;Steel-Wind Strike&lt;/LSTag&gt;.</content>
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf4000z2" version="1">Siphon Arcana</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9000zb" version="1">Siphon Arcane energy from the nearby fallen, restoring charges of &lt;LSTag Type="ActionResource" Tooltip="ArcaneRecoveryPoint"&gt;Arcane Recovery&lt;/LSTag&gt; and infusing your weapons with &lt;LSTag Type="Status" Tooltip="ARCANE_FORCE"&gt;Arcane Force&lt;/LSTag&gt;.</content>
+	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9000zb" version="1">Siphon Arcane energy from the nearby fallen, restoring charges of &lt;LSTag Type="ActionResource" Tooltip="ArcaneRecoveryPoint"&gt;Arcane Recovery&lt;/LSTag&gt; and infusing both your main-hand and off-hand weapons with &lt;LSTag Type="Status" Tooltip="ARCANE_FORCE"&gt;Arcane Force&lt;/LSTag&gt;.</content>
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400zz2" version="1">Siphoned Arcana</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad900zzb" version="1">Affected weapon deals an additional [1]. In addition, it's wielder's &lt;LSTag Tooltip="SpellcastingAbilityModifier"&gt;Spellcasting Ability&lt;/LSTag&gt; for &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage.</content>
+	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad900zzb" version="1">Affected weapons base damage has increased by [1]. In addition, it's wielder's &lt;LSTag Tooltip="SpellcastingAbilityModifier"&gt;Spellcasting Ability&lt;/LSTag&gt; for &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage.</content>
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400zz1" version="1">Steel-Wind Strike</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad900zza" version="1">Teleport to a nearby creature in the blink of an eye and strike them with your equipped weapon. Afterwards, a &lt;LSTag Type="Status" Tooltip="CLOAKOFDAGGERS"&gt;Cloak of Daggers&lt;/LSTag&gt; is created under your target for three turns. The strength of your Cloak of Daggers changes depending on the level of &lt;LSTag Tooltip="SpellSlot"&gt;Spell Slot&lt;/LSTag&gt; spent.</content>
-	<content contentuid="h94981fe3g720cg4a5dga655g1191bf4000z3" version="1">Cloak of Daggers</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9000zc" version="1">Deals [1] to all enemies within the cloak.</content>
-	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400zz3" version="1">Cloak of Daggers</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad900zzc" version="1">Affected creature is taking [1] at the start of each turn.</content>
+	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad900zza" version="1">Teleport to a nearby creature in the blink of an eye and strike them with your equipped weapon.</content>
 
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400001" version="1">The Approaching Storm</content>
 	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000a" version="1">Gain &lt;LSTag Type="Spell" Tooltip="Shout_SteelWindStorm"&gt;Steel-Wind Storm&lt;/LSTag&gt; and &lt;LSTag Type="Spell" Tooltip="Projectile_SteelWindBeam"&gt;Steel-Wind Burst&lt;/LSTag&gt;.</content>
@@ -76,10 +72,10 @@
 	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9000s1" version="1">Steel-Wind Storm</content>
 	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9000sa" version="1">Affected creature has a +2 bonus to their &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt; and &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.</content>
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf40zzz1" version="1">Steel-Wind Burst</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90zzza" version="1">Fire a beam of pure Arcane energy, carrying the properties of your weapon toward a target of your choice. This action cannot miss.</content>
+	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90zzza" version="1">Fire a beam of pure Arcane energy, carrying the properties of your weapon toward a target of your choice.</content>
 
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400003" version="1">A Storm of Serration</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000c" version="1">&lt;LSTag Type="Status" Tooltip="CLOAKOFDAGGERS"&gt;Cloak of Daggers&lt;/LSTag&gt; now causes enemies to &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleed&lt;/LSTag&gt; for three turns.</content>
+	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000c" version="1">When dealing damage with a weapon, you gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all damage rolls.</content>
 
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400004" version="1">Winds of the Arcblade</content>
 	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000d" version="1">Once per turn, upon landing a killing blow, you may cast &lt;LSTag Type="Spell" Tooltip="Projectile_SteelWindStrike"&gt;Steel-Wind Strike&lt;/LSTag&gt; without expending an &lt;LSTag Type="ActionResource" Tooltip="ActionPoint"&gt;Action&lt;/LSTag&gt;.</content>
@@ -87,7 +83,7 @@
 	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9000zd" version="1">Affected creature may cast &lt;LSTag Type="Spell" Tooltip="Projectile_SteelWindStrike"&gt;Steel-Wind Strike&lt;/LSTag&gt; without expending an &lt;LSTag Type="ActionResource" Tooltip="ActionPoint"&gt;Action&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf400005" version="1">Bloodstorm Serration</content>
-	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000e" version="1">Upon damaging a &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; creature with a weapon, you gain a stack of &lt;LSTag Type="Status" Tooltip="BLOODSTORMSERRATION"&gt;Force Serration&lt;/LSTag&gt;.</content>
+	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad90000e" version="1">Upon damaging a non-allied creature, you gain a stack of &lt;LSTag Type="Status" Tooltip="BLOODSTORMSERRATION"&gt;Force Serration&lt;/LSTag&gt;.</content>
 	<content contentuid="h94981fe3g720cg4a5dga655g1191bf4000z5" version="1">Force Serration</content>
 	<content contentuid="hf318c6dcg5444g4c2ag86b7g55b8ad9000ze" version="1">Affected creature deals an additional [1] with all weapon attacks made against non-allied targets.</content>
 
@@ -111,7 +107,7 @@
 	<content contentuid="hab452074g482eg41fbga327gd4s399dfjd33" version="2">Being damaged deals Force damage to your aggressor equal to the amount of &lt;LSTag Type="Status" Tooltip="ARCANE_WARD"&gt;Arcane Ward&lt;/LSTag&gt; charges you have remaining multiplied by two.</content>
 
 	<content contentuid="h7e7c99dagd015g43c3ga8f7gf322d5f46s01" version="2">Critical Warding</content>
-	<content contentuid="hab452074g482eg41fbga327gd4s399dfjd0a" version="2">While you have charges of &lt;LSTag Type="Status" Tooltip="ARCANE_WARD"&gt;Arcane Ward&lt;/LSTag&gt; active, you cannot be &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.</content>
+	<content contentuid="hab452074g482eg41fbga327gd4s399dfjd0a" version="2">While you have charges of &lt;LSTag Type="Status" Tooltip="ARCANE_WARD"&gt;Arcane Ward&lt;/LSTag&gt; active, you halve the damage of &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h7e7c99dagd015g43c3ga8f7gf3dd2f5d645f" version="2">Aggressive Warding</content>
 	<content contentuid="hab452074g482eg41fbga327gd4ss3f6d4588" version="2">Dealing damage will charge one stack of your &lt;LSTag Type="Status" Tooltip="ARCANE_WARD"&gt;Arcane Ward&lt;/LSTag&gt;.</content>
@@ -128,17 +124,17 @@
 	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5eczzzzz" version="1">The elements answer your call as loyal companions. Whether flame, storm, stone, or tide, each serves as an extension of your arcane mastery.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Suggested Role(s): Damage/Summoner</content>
 
 	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec00001" version="1">Primal Bond</content>
-	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec0000a" version="1">Gain the ability to summon one of four &lt;LSTag Type="Spell" Tooltip="Target_SummonElementalContainer"&gt;Elementals&lt;/LSTag&gt;. Each Elemental scales with your level in Wizard.</content>
+	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec0000a" version="1">Gain the ability to summon one of four &lt;LSTag Type="Spell" Tooltip="Target_SummonElementalContainer"&gt;Elementals&lt;/LSTag&gt; at any given time. Each Elemental scales with your level in Wizard.</content>
 	<content contentuid="he5dcbff7g0ca2g46ffgb2cdgcb7f29715ada" version="2">Conjure Elemental</content>
 	<content contentuid="h1b7cc2f8g18b3g4532gaeacg900ab90fb8e2" version="2">Bend the barrier between the Planes until they disgorge an elemental ally to follow and fight for you.</content>
 	<content contentuid="h5492f279g48bcg4389g875cg8f20255064b7" version="2">Conjure Elemental: Air</content>
-	<content contentuid="h0adad6dagc390g4460g926fga076481f4a17" version="7">Conjure an air elemental that can &lt;LSTag Type="Status" Tooltip="SHOCKED"&gt;Shock&lt;/LSTag&gt; your foes. The elemental grows in strength alongside you as you level as an Elementalist.</content>
+	<content contentuid="h0adad6dagc390g4460g926fga076481f4a17" version="7">Conjure an air elemental that can &lt;LSTag Type="Status" Tooltip="SHOCKED"&gt;Shock&lt;/LSTag&gt; your foes. The elemental grows in strength alongside you as you level as an Elementalist.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="h46e29875g0cc2g4dfdgbe48g53c684017c60" version="2">Conjure Elemental: Earth</content>
-	<content contentuid="h693c9a37g938eg485cgbd7eg399f46fa4e50" version="11">Conjure an earth elemental that can create sludgy mud surfaces while walloping your foes. The elemental grows in strength alongside you as you level as an Elementalist.</content>
+	<content contentuid="h693c9a37g938eg485cgbd7eg399f46fa4e50" version="11">Conjure an earth elemental that can create sludgy mud surfaces while walloping your foes. The elemental grows in strength alongside you as you level as an Elementalist.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="h16e0960bg5758g478bga682g986ced8af811" version="2">Conjure Elemental: Fire</content>
-	<content contentuid="h4fb964c2gc61ag4371g913ag7804944b7236" version="7">Conjure a fire elemental that can make your foes &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burn&lt;/LSTag&gt;. The elemental grows in strength alongside you as you level as an Elementalist.</content>
+	<content contentuid="h4fb964c2gc61ag4371g913ag7804944b7236" version="7">Conjure a fire elemental that can make your foes &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burn&lt;/LSTag&gt;. The elemental grows in strength alongside you as you level as an Elementalist.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="hce53144cgef89g4664g8a99gd61a7911eb7d" version="2">Conjure Elemental: Water</content>
-	<content contentuid="hfafe6326gba8ag4f0dg87ffg9d96c29b91d8" version="8">Conjure a water elemental that can mete out cold punishment upon your foes. The elemental grows in strength alongside you as you level as an Elementalist.</content>
+	<content contentuid="hfafe6326gba8ag4f0dg87ffg9d96c29b91d8" version="8">Conjure a water elemental that can mete out cold punishment upon your foes. The elemental grows in strength alongside you as you level as an Elementalist.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="h99e91a28gd1cfg4a52ga069g0872099b22ee" version="2">Primordial Gale</content>
 	<content contentuid="h9e31d18eg4ac4g494fg815agb0df292cdbbc" version="6">Gales of crackling, stormy wind swirl around you, battering nearby creatures and &lt;LSTag Type="Status" Tooltip="SHOCKED"&gt;Shocking&lt;/LSTag&gt; them.</content>
 	<content contentuid="hf27103b5gb236g48f3ga86egd8da8db1431a" version="2">Seismic Strike</content>
@@ -152,7 +148,7 @@
 	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec0000b" version="1">Depending on which &lt;LSTag Type="Spell" Tooltip="Target_SummonElementalContainer"&gt;Elemental&lt;/LSTag&gt; you currently have summoned, you ignore &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt; of their respective damage type when targeting an enemy or item.</content>
 
 	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec00003" version="1">Channeled Infusion</content>
-	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec0000c" version="1">Depending on which &lt;LSTag Type="Spell" Tooltip="Target_SummonElementalContainer"&gt;Elemental&lt;/LSTag&gt; you currently have summoned, you deal an additional 1d4 damage of their respective type. This bonus does not apply to damage dealt with an off-hand weapon. In addition, each of your elementals have learned a new action.</content>
+	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec0000c" version="1">Depending on which &lt;LSTag Type="Spell" Tooltip="Target_SummonElementalContainer"&gt;Elemental&lt;/LSTag&gt; you currently have summoned, you deal an additional 1d4 damage of their respective type. In addition, each of your elementals have learned a new action.</content>
 
 	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec00004" version="1">Primordial Ward</content>
 	<content contentuid="51a9b0aeb5c646d7a60393a2c39ff5ec0000d" version="1">Depending on which &lt;LSTag Type="Spell" Tooltip="Target_SummonElementalContainer"&gt;Elemental&lt;/LSTag&gt; you currently have summoned, you gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to their respective type of damage.</content>
@@ -389,7 +385,7 @@
 	<content contentuid="772cd70f49274c7596988bf90e992ca80000b" version="6">When damaged by a melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;, release a shockwave which forces nearby enemies back by [1].</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800003" version="6">Arcane Shield</content>
-	<content contentuid="772cd70f49274c7596988bf90e992ca80000c" version="6">While &lt;LSTag Tooltip="Concentration"&gt;Concentrating&lt;/LSTag&gt;, gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to Bludgeoning, Piercing, and Slashing damage.</content>
+	<content contentuid="772cd70f49274c7596988bf90e992ca80000c" version="6">While &lt;LSTag Tooltip="Concentration"&gt;Concentrating&lt;/LSTag&gt;, gain &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to elemental damage.</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800004" version="6">Boon of Plumes</content>
 	<content contentuid="772cd70f49274c7596988bf90e992ca80000d" version="6">Emit an aura across [1] granting both you and nearby allies the effects of &lt;LSTag Type="Status" Tooltip="FEATHERFALL"&gt;Featherfall&lt;/LSTag&gt;. If an ally moves out of range of the aura, the effects will persist for one turn.</content>
@@ -403,7 +399,7 @@
 	<content contentuid="h4b4bbc7bg94e1g44d9g98aeg8cbd853345cc" version="2">Change the die of a nearby &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; or &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; to [1]. Bonuses and penalties are still added to the result.</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800006" version="6">Elemental Countercharge</content>
-	<content contentuid="772cd70f49274c7596988bf90e992ca80000f" version="6">When an enemy fails a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against you, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; in order to retaliate with &lt;LSTag Type="Spell" Tooltip="Target_ShockingGrasp"&gt;Shocking Grasp&lt;/LSTag&gt;.</content>
+	<content contentuid="772cd70f49274c7596988bf90e992ca80000f" version="6">When an enemy fails a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against you, retaliate with &lt;LSTag Type="Spell" Tooltip="Target_ShockingGrasp"&gt;Shocking Grasp&lt;/LSTag&gt; as a free &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;.</content>
 	<content contentuid="772cd70f49274c7596988bf90e992ca8000z6" version="6">Elemental Countercharge</content>
 	<content contentuid="772cd70f49274c7596988bf90e992ca8000zf" version="6">When an enemy fails a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; against you, retaliate with &lt;LSTag Type="Spell" Tooltip="Target_ShockingGrasp"&gt;Shocking Grasp&lt;/LSTag&gt;.</content>
 
@@ -412,18 +408,18 @@
 	<content contentuid="772cd70f49274c7596988bf90e992ca8000z7" version="6">Arcane Shield</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800008" version="6">Flames Riposte</content>
-	<content contentuid="772cd70f49274c7596988bf90e992ca80000h" version="6">When an enemy fails an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against you, use your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt; in order to retaliate with &lt;LSTag Type="Spell" Tooltip="Projectile_FireBolt"&gt;Firebolt&lt;/LSTag&gt;.</content>
+	<content contentuid="772cd70f49274c7596988bf90e992ca80000h" version="6">When an enemy fails an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against you, retaliate with &lt;LSTag Type="Spell" Tooltip="Projectile_FireBolt"&gt;Firebolt&lt;/LSTag&gt; as a free &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;.</content>
 	<content contentuid="772cd70f49274c7596988bf90e992ca8000z8" version="6">Flames Riposte</content>
 	<content contentuid="772cd70f49274c7596988bf90e992ca8000zh" version="6">When an enemy fails an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against you, retaliate with &lt;LSTag Type="Spell" Tooltip="Projectile_FireBolt"&gt;Firebolt&lt;/LSTag&gt;.</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800009" version="6">Illusory Phantasm</content>
-	<content contentuid="772cd70f49274c7596988bf90e992ca80000i" version="6">At the beginning of any combat encounter, immediately receive the effects of &lt;LSTag Type="Status" Tooltip="MIRROR_IMAGE_1"&gt;Mirror Image&lt;/LSTag&gt;.</content>
+	<content contentuid="772cd70f49274c7596988bf90e992ca80000i" version="6">At the start of each of your turns in combat, immediately receive the effects of &lt;LSTag Type="Status" Tooltip="MIRROR_IMAGE_1"&gt;Mirror Image&lt;/LSTag&gt;.</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800010" version="6">Magical Insight</content>
 	<content contentuid="772cd70f49274c7596988bf90e992ca80000j" version="6">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Intelligence"&gt;Intelligence&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;. Additionally, you add your &lt;LSTag Tooltip="AbilityModifier"&gt;Intelligence Modifier&lt;/LSTag&gt; to all Charisma based &lt;LSTag Tooltip="SkillCheck"&gt;Skill Checks&lt;/LSTag&gt;.</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800011" version="6">Mystic Override</content>
-	<content contentuid="772cd70f49274c7596988bf90e992ca80000k" version="6">You ignore elemental &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; when dealing damage to an enemy or item.</content>
+	<content contentuid="772cd70f49274c7596988bf90e992ca80000k" version="6">You ignore elemental &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; when damaging a non-allied target.</content>
 
 	<content contentuid="772cd70f49274c7596988bf90e992ca800012" version="6">Potent Cantrips</content>
 	<content contentuid="772cd70f49274c7596988bf90e992ca80000l" version="6">When dealing damage to non-allied targets with a &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt;, deal additional damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by two.</content>
@@ -458,7 +454,7 @@
 	<content contentuid="772cd70f49274c7596988bf90e992ca8000yr" version="6">Pull a target [1] towards you.</content>
 
 	<content contentuid="h50e3d7edg5f31g4a30gb3ecga03a7389a454" version="6">War Magic</content>
-	<content contentuid="h66fbaf70g36bcg4313g969fgfabc9b4123a4" version="6">After making a melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; or casting a Spell, you may cast a &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;. This may be toggled at any time.</content>
+	<content contentuid="h66fbaf70g36bcg4313g969fgfabc9b4123a4" version="6">Upon landing a killing blow or rolling a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, you may cast a &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;. This may be toggled at any time.</content>
 	<content contentuid="hb117050dg0016g4833g87f0g8d614069a454" version="6">War Magic</content>
 	<content contentuid="h893450deg4af3g43f4gad83g7b358919a999" version="6">Affected creature may cast a &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;.</content>
 

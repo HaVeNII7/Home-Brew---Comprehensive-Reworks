@@ -25,32 +25,32 @@
 	<content contentuid="d3e15e63749c4b62b8e7760cc707412ssd6d8" version="3">Gain the ability to &lt;LSTag Type="Spell" Tooltip="Shout_Dash"&gt;Dash&lt;/LSTag&gt;, &lt;LSTag Type="Spell" Tooltip="Shout_Disengage"&gt;Disengage&lt;/LSTag&gt;, and &lt;LSTag Type="Spell" Tooltip="Shout_Hide"&gt;Hide&lt;/LSTag&gt; using your &lt;LSTag Type="ActionResource" Tooltip="NaturalRecoveryPoint"&gt;Natural Focus&lt;/LSTag&gt;. This effect can be toggled at any time.</content>
 
 	<content contentuid="hf81c1131g8ee2g49b1g92bcg1f1492516194" version="1">Bear Companion</content>
-	<content contentuid="hc6e5b429g521cg4b5ag809fg4a808e557f7a" version="3">Summon a bear that can endure heavy attacks and draw the enemy's attention with its &lt;LSTag Type="Spell" Tooltip="Shout_GoadingRoar_Bear_Summon"&gt;Goading Roar&lt;/LSTag&gt;.</content>
+	<content contentuid="hc6e5b429g521cg4b5ag809fg4a808e557f7a" version="3">Summon a bear that can endure heavy attacks and draw the enemy's attention with its &lt;LSTag Type="Spell" Tooltip="Shout_GoadingRoar_Bear_Summon"&gt;Goading Roar&lt;/LSTag&gt;. Only one type of Ranger Companion may be active at a time.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="h909e2040g6908g4b92ga1c2gbd1983211c45" version="2">Fierce Paws</content>
 	<content contentuid="he2a817c0g03abg4b3cgbdb7gc58bab6f2065" version="3">Lash out with fierce paws and potentially &lt;LSTag Type="Status" Tooltip="DISARMED"&gt;Disarm&lt;/LSTag&gt; your target. If it isn't holding any weapons, it potentially falls &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt; instead.</content>
 	<content contentuid="hdea6e468g7f71g48f6gaf6fg36fce0dz6e5e" version="3">Ursine Devastation</content>
 	<content contentuid="hdea6e468g7f71g48f6gaf6fg36fce0d72hd5" version="3">Pounce upon your targets, possibly inflicting &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt; on any enemies caught under your weight.</content>
 
 	<content contentuid="hf81c1131g8ee2g49b1g92bcg1f149256a978" version="1">Dilophosaurus Companion</content>
-	<content contentuid="hc6e5b429g521cg4b5ag809fg4a808e5sdf45" version="3">Summon a dilophosaurus that can &lt;LSTag Type="Spell" Tooltip="Projectile_CorrosiveSpit_Dilophosaurus"&gt;Spew Acid&lt;/LSTag&gt; at its enemies.</content>
+	<content contentuid="hc6e5b429g521cg4b5ag809fg4a808e5sdf45" version="3">Summon a dilophosaurus that can &lt;LSTag Type="Spell" Tooltip="Projectile_CorrosiveSpit_Dilophosaurus"&gt;Spew Acid&lt;/LSTag&gt; at its enemies. Only one type of Ranger Companion may be active at a time.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="h77e5b733ge51ag4087gae8eg143de1945411" version="1">Pounce</content>
 	<content contentuid="h219f44f4ga9dag4f80gbb76g22019896a998" version="3">Pounce at an enemy, lashing it with your claws.</content>
 	<content contentuid="h77e5b733ge51ag4087gae8eg143de198a454" version="1">Disarming Bite</content>
 	<content contentuid="h219f44f4ga9dag4f80gbb76g220198912645" version="3">Clamp your jaws down tight on a creature's arm, potentially &lt;LSTag Type="Status" Tooltip="DISARMED"&gt;Disarming&lt;/LSTag&gt; them.</content>
 
 	<content contentuid="h14c28f09g08b8g4a49ga4a6gabd1672aa986" version="1">Dire Raven Companion</content>
-	<content contentuid="hd1bff254gfc3dg401cgb590gc8b36e96c2cf" version="3">Summon a dire raven that can fly and &lt;LSTag Type="Spell" Tooltip="Target_RendVision_Raven_Summon"&gt;Blind&lt;/LSTag&gt; its enemies.</content>
+	<content contentuid="hd1bff254gfc3dg401cgb590gc8b36e96c2cf" version="3">Summon a dire raven that can fly and &lt;LSTag Type="Spell" Tooltip="Target_RendVision_Raven_Summon"&gt;Blind&lt;/LSTag&gt; its enemies. Only one type of Ranger Companion may be active at a time.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 
 	<content contentuid="h13e52023g1bb7g42a2g8629gef70c1fff41d" version="1">Dire Wolf Companion</content>
-	<content contentuid="h8a1354dbg92dcg462dga430g562e881b59d3" version="2">Summon a wolf that can inflict devastating wounds and rally the party to move forward with its &lt;LSTag Type="Spell" Tooltip="Shout_PackHowl_Wolf_Dire"&gt;Howl&lt;/LSTag&gt;.</content>
+	<content contentuid="h8a1354dbg92dcg462dga430g562e881b59d3" version="2">Summon a wolf that can inflict devastating wounds and rally the party to move forward with its &lt;LSTag Type="Spell" Tooltip="Shout_PackHowl_Wolf_Dire"&gt;Howl&lt;/LSTag&gt;. Only one type of Ranger Companion may be active at a time.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 	<content contentuid="hdea6e468g7f71g48f6gaf6fg36fce0du47dj" version="3">Howl of the Pack</content>
-	<content contentuid="hdea6e468g7f71g48f6gaf6fg36fce0d8fh3k" version="3">Summon an additional Wolf to help you in combat. Only one Wolf may be summoned by this action at a time.</content>
+	<content contentuid="hdea6e468g7f71g48f6gaf6fg36fce0d8fh3k" version="3">Summon an additional Wolf to help you in combat.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 
 	<content contentuid="h79a9c734g4489g4ceag905fg6a15ebcf0238" version="1">Giant Spider Companion</content>
-	<content contentuid="h004521f9gf207g4263ga129g05fce1ef59fe" version="3">Summon a giant spider that can shoot &lt;LSTag Type="Spell" Tooltip="Target_Web_Spider_Summon"&gt;Webs&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="POISONED"&gt;Poison&lt;/LSTag&gt; enemies with its &lt;LSTag Type="Spell" Tooltip="Target_Bite_GiantSpider_Wildshape"&gt;Bite&lt;/LSTag&gt;.</content>
+	<content contentuid="h004521f9gf207g4263ga129g05fce1ef59fe" version="3">Summon a giant spider that can shoot &lt;LSTag Type="Spell" Tooltip="Target_Web_Spider_Summon"&gt;Webs&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="POISONED"&gt;Poison&lt;/LSTag&gt; enemies with its &lt;LSTag Type="Spell" Tooltip="Target_Bite_GiantSpider_Wildshape"&gt;Bite&lt;/LSTag&gt;. Only one type of Ranger Companion may be active at a time.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Unique</content>
 
 	<content contentuid="h116ba0c1g51dfg46dbg9f47g8558d9af5422" version="1">Horde Breaker</content>
-	<content contentuid="h2ad75116g5840g449cg83d6geac4697f474d" version="2">Gain the ability to target two creatures standing within [1] of each other.&lt;br&gt;&lt;br&gt;In addition your Ranger Companions gain an &lt;LSTag Type="Status" Tooltip="Tooltip_ExtraAttack"&gt;Extra Action&lt;/LSTag&gt;.</content>
+	<content contentuid="h2ad75116g5840g449cg83d6geac4697f474d" version="2">Gain the ability to target two creatures standing within [1] of each other.</content>
 	<content contentuid="h22e88128g36c8g4cedgbad1g942fe6401a75" version="1">Horde Breaker (Melee)</content>
 	<content contentuid="h4a5c145dgd1adg4034ga26bg8781dcb9fbd4" version="3">Target two creatures standing close to each other. Attack the first creature and then gain the ability to make an additional &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against the second as a free action.</content>
 	<content contentuid="h75a771c9g1465g4ad8gb033gb5152ef8b463" version="1">Horde Breaker (Ranged)</content>
@@ -62,7 +62,7 @@
 	<content contentuid="h8d41be71g1eecg4e2cg8d5egcbfbc41c594c" version="2">Affected creature is open to an additional, free attack from the Ranger who applied this status.</content>
 
 	<content contentuid="h4d476cb8gfa45g4f4cga9d1gdeoeoifoidd2" version="1">Eagle Eyed</content>
-	<content contentuid="h20b19b1bg5da3g41d4g901bgd987q9wdkfw5" version="3">When making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;, you roll your damage with Advantage as well.&lt;br&gt;&lt;br&gt;In addition your Ranger Companions gain &lt;LSTag Type="Status" Tooltip="Tooltip_ExtraAttack_2_Beastial"&gt;Bestial Instinct&lt;/LSTag&gt;.</content>
+	<content contentuid="h20b19b1bg5da3g41d4g901bgd987q9wdkfw5" version="3">When making an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;, you roll your damage with Advantage as well.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BEASTMASTER</content>
 
@@ -77,18 +77,18 @@
 	<content contentuid="h42fd1334g1251g4ce6gbcd8gc38a02443a74" version="3">Disengage</content>
 
 	<content contentuid="h9540ee6cg45d6g4d44g9165gd43asdf125de" version="3">Spear of the Wildfront</content>
-	<content contentuid="heab073adgda32g4f3bgbd79asdfs96546588" version="3">Damage dealt by your Ranger Companion is rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. However, they are considered to be a priority target. This can be toggled at any time.</content>
+	<content contentuid="heab073adgda32g4f3bgbd79asdfs96546588" version="3">&lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage dealt by your Ranger Companion is rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. However, they are considered to be a priority target. This can be toggled at any time.</content>
 	<content contentuid="h9540ee6cg45d6g4d44g916s5453asdf125de" version="3">Spear of the Wildfront</content>
-	<content contentuid="heab073adgda32g4f3bgbd6s852fs96546588" version="3">Damage dealt by your Ranger Companion is rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. However, they are considered to be a priority target. This can be toggled at any time.</content>
+	<content contentuid="heab073adgda32g4f3bgbd6s852fs96546588" version="3">&lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage dealt by your Ranger Companion is rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. However, they are considered to be a priority target. This can be toggled at any time.</content>
 	<content contentuid="h0f5c3539g18bbg4891ga824g82716a6a6885" version="2">Spear of the Wildfront</content>
-	<content contentuid="h93857089gb140g4c33ga0a9g26fde3asdf88" version="7">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; when rolling for damage. However, enemies also have Advantage when making &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; against it.</content>
+	<content contentuid="h93857089gb140g4c33ga0a9g26fde3asdf88" version="7">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and when rolling for damage. However, they are considered to be a priority target.</content>
 
 	<content contentuid="h940ee6cg45d6g4d44g9165gd4asdfsfff5de" version="3">Woodland Synergy</content>
-	<content contentuid="heab073adgda32g4f3bgbd79asdsdf6s54588" version="3">While within [1] of your Ranger Companion in combat, you both gain a +1d4 bonus to damage dealt to non-allied targets, &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
+	<content contentuid="heab073adgda32g4f3bgbd79asdsdf6s54588" version="3">While within [1] of your Ranger Companion in combat, you both gain a 1d4 bonus to damage dealt to non-allied targets, &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 	<content contentuid="h940ee6cg45d6g4d44g91656s9asdfsfff5de" version="3">Woodland Synergy</content>
-	<content contentuid="heab073adgda32g4f3bgbd7s9ddsdf6s54588" version="3">Affected creature is providing their summoning Ranger with a +1d4 bonus to damage dealt to non-allied targets, &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while remaining within [1] of them.</content>
+	<content contentuid="heab073adgda32g4f3bgbd7s9ddsdf6s54588" version="3">Affected creature is providing their summoning Ranger with a 1d4 bonus to damage dealt to non-allied targets, &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while remaining within [1] of them.</content>
 	<content contentuid="h940ee6cg45d6g4d44g91656s9asd6a9545de" version="3">Woodland Synergy</content>
-	<content contentuid="heab073adgda32g4f3bgbd7s9ddsdfsds1588" version="3">Affected creature has a +1d4 bonus to damage dealt to non-allied targets, &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while remaining within [1] of their Ranger Companion.</content>
+	<content contentuid="heab073adgda32g4f3bgbd7s9ddsdfsds1588" version="3">Affected creature has a 1d4 bonus to damage dealt to non-allied targets, &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; while remaining within [1] of their Ranger Companion.</content>
 
 	<content contentuid="h9540ee6cg45d6g4d44g9165gd431ac402999" version="3">Bestial Fury</content>
 	<content contentuid="heab073adgda32g4f3bgbd79g117c9d7ieijf" version="3">Once per turn, your Ranger Companions restore their &lt;LSTag Tooltip="Action"&gt;Action&lt;/LSTag&gt; upon landing a killing blow.</content>
@@ -175,7 +175,7 @@
 	<content contentuid="h20b19b1bg5da3g41d4g901bgd1d613fe8115" version="2">When dealing damage to an enemy or item, you ignore all forms of physical &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h4d476cb8gfa45g4f4cga9d13w5e6f5sef21e" version="2">Twinned Strikes</content>
-	<content contentuid="h20b19b1bg5da3g41d4g9015se46f5s4e6f8d" version="2">Your Frontier Ballistics that only select one target can now select an additional target, or the same target twice.</content>
+	<content contentuid="h20b19b1bg5da3g41d4g9015se46f5s4e6f8d" version="2">Your Frontier Ballistics that only select one target can now select an additional target, or the same target twice.&lt;br&gt;&lt;br&gt;Damage bonuses your character has will apply to both shots of your Frontier Ballistics if targeting the same creature twice.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">MIRE MIST</content>
 
@@ -198,7 +198,7 @@
 	<content contentuid="5eeb4066c9f647b2909d68aabc4ac1bf0000e" version="1">&lt;LSTag Type="Status" Tooltip="Tooltip_CorrosiveBloom"&gt;Corrosive Bloom&lt;/LSTag&gt; now applies &lt;LSTag Type="Status" Tooltip="CAUSTIC_BRINE"&gt;Caustic Brine&lt;/LSTag&gt; indefinitely, rather than for one turn.</content>
 
 	<content contentuid="5eeb4066c9f647b2909d68aabc4ac1bf00006" version="1">Fatal Decay</content>
-	<content contentuid="5eeb4066c9f647b2909d68aabc4ac1bf0000f" version="1">When dealing damage to a &lt;LSTag Type="Status" Tooltip="CORRODED"&gt;Corroded&lt;/LSTag&gt; enemy, you will only roll &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;. Upon landing a Critical Hit with this passive, Corrosion is immediately removed from your target.</content>
+	<content contentuid="5eeb4066c9f647b2909d68aabc4ac1bf0000f" version="1">When dealing damage to a &lt;LSTag Type="Status" Tooltip="CORRODED"&gt;Corroded&lt;/LSTag&gt; enemy, you will only roll &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">SWARMKEEPER</content>
 
@@ -210,7 +210,7 @@
 	<content contentuid="hc45663c6g382ag4c72g9678g6121ad9000za" version="2">Recall your swarm of spirits, so that you may use them again.</content>
 
 	<content contentuid="hd96c8a80g18f3g49c6ga651gdf1fa4800001" version="2">Colony of Bees</content>
-	<content contentuid="hd96c8a80g18f3g49c6ga651gdf1fa480000a" version="6">Surround yourself in a swarm of bees. While surrounding you, being damaged by a &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; will deal [1] damage to your aggressor.&lt;br&gt;&lt;br&gt;In addition, while active you may also utilize your bees to teleport to an unoccupied space within [2] of you.&lt;br&gt;&lt;br&gt;Alternatively, you may send your bees after a non-allied target of your choosing to deal Piercing damage to them at the start of each of their turns equal to their &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by [3].</content>
+	<content contentuid="hd96c8a80g18f3g49c6ga651gdf1fa480000a" version="6">Surround yourself in a swarm of bees. While surrounding you, you deal an additional [1] when dealing damage with a weapon.&lt;br&gt;&lt;br&gt;In addition, while active you may also utilize your bees to teleport to an unoccupied space within [2] of you.&lt;br&gt;&lt;br&gt;Alternatively, you may send your bees after a non-allied target of your choosing to deal Piercing damage to them at the start of each of their turns equal to their &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by [3].</content>
 	<content contentuid="hd96c8a80g18f3g49c6ga651gdf1fa4800002" version="2">Colony of Bees: Teleport</content>
 	<content contentuid="hd96c8a80g18f3g49c6ga651gdf1fa480000b" version="2">Use your swarm of bees to carry you to a new location within [1].</content>
 	<content contentuid="hd96c8a80g18f3g49c6ga651gdf1fa4800003" version="1">Colony of Bees: Swarm</content>
@@ -278,7 +278,7 @@
 	<content contentuid="55a0054c23a247a29697b3a59e5eba7f0000e" version="1">When both you and your Ranger Companion damage the same creature, they become &lt;LSTag Type="Status" Tooltip="CRIPPLED"&gt;Crippled&lt;/LSTag&gt; for one turn.</content>
 
 	<content contentuid="55a0054c23a247a29697b3a59e5eba7f00006" version="1">Apex Coordination</content>
-	<content contentuid="55a0054c23a247a29697b3a59e5eba7f0000f" version="1">When either you or your Ranger Companion deal damage to a non-allied target that the other has already damaged, you deal an additional +1d12 damage. This bonus does not apply to damage dealt with your off-hand weapon.</content>
+	<content contentuid="55a0054c23a247a29697b3a59e5eba7f0000f" version="1">When either you or your Ranger Companion deal damage to a non-allied target that the other has already damaged, you deal an additional 1d12 damage.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">ARROWS</content>
 
@@ -365,7 +365,7 @@
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d1000zo" version="4">Infuse your &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt; with &lt;LSTag Tooltip="SpellSlot"&gt;Spell Slots&lt;/LSTag&gt;, causing them to deal an additional [1] per Spell Slot spent.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100002" version="4">Bounty Hunter</content>
-	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000b" version="4">Throughout your journey, creatures you encounter may be marked as bounty targets by forces unknown. Killing a bounty target will award you 50 gold. Upon killing a &lt;LSTag Type="Status" Tooltip="Tooltip_Dangerous_Encounter"&gt;Dangerous&lt;/LSTag&gt; creature, you are awarded 250 gold. Upon killing a &lt;LSTag Type="Passive" Tooltip="Fatal_Encounter"&gt;Fatal&lt;/LSTag&gt; creature, you are awarded 500 gold.&lt;br&gt;&lt;br&gt;All &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; you make against targets with bounties on their heads are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
+	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000b" version="4">Creatures you encounter may be marked as bounty targets by forces unknown. Killing a bounty target will award you 50 gold. Upon killing a &lt;LSTag Type="Status" Tooltip="Tooltip_Dangerous_Encounter"&gt;Dangerous&lt;/LSTag&gt; creature, you are awarded 250 gold. Upon killing a &lt;LSTag Type="Passive" Tooltip="Fatal_Encounter"&gt;Fatal&lt;/LSTag&gt; creature, you are awarded 500 gold.&lt;br&gt;&lt;br&gt;All &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; you make against targets with bounties on their heads are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d1000z2" version="4">Bounty Placed</content>
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d1000zb" version="4">Affected creature has a bounty on their head. Killing them will award additional gold.</content>
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100zz2" version="4">Bounty Completed</content>
@@ -377,10 +377,10 @@
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000n" version="4">Once per turn, upon landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy, you recover a &lt;LSTag Tooltip="SpellSlot"&gt;Spell Slot&lt;/LSTag&gt; of the highest level you are capable of casting based on your levels in Ranger.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100009" version="4">Beastbond's Precision</content>
-	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000i" version="4">Gain a +4 bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.</content>
+	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000i" version="4">Gain a +4 bonus to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;, and if making a &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attack&lt;/LSTag&gt;, reduce the number needed to roll a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; by 1.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100010" version="4">Blood Bond</content>
-	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000j" version="4">Creatures that you summon become &lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to all forms of physical damage.</content>
+	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000j" version="4">Creatures that you summon become &lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to all forms of physical damage, and when dealing damage, ignore physical Resistances.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100003" version="4">Close Quarters Shooter</content>
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000c" version="4">While &lt;LSTag Type="Status" Tooltip="FLANKED"&gt;Threatened&lt;/LSTag&gt; by one enemy, you will not receive &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on ranged attacks when attacking them, and all &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt; roll their damage with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; for as long as you remain Threatened. If Threatened by two or more enemies, standard rules will apply to your accuracy.</content>
@@ -389,7 +389,7 @@
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000d" version="2">You no longer provoke &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt;.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100008" version="4">Explosive Arrowheads</content>
-	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000h" version="4">When you deal damage with a ranged weapon, you deal Force damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by 2 in a [1] area. This can be toggled at any time.</content>
+	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000h" version="4">When you deal damage with a ranged weapon, you deal Force damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; multiplied by 4 in a [1] area. This can be toggled at any time.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100006" version="4">Hidden Inventory</content>
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000f" version="4">Once per turn, upon landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; on an enemy, restore one charge of your &lt;LSTag Type="ActionResource" Tooltip="NaturalRecoveryPoint"&gt;Natural Focus&lt;/LSTag&gt;.</content>
@@ -403,9 +403,9 @@
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d1000zk" version="4">Affected creature has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; made against the attacked Ranger who possesses this passive.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100012" version="4">Natural Huntsman</content>
-	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000l" version="4">Dealing damage  to a non-allied target grants a +1 bonus to all physical damage dealt for the rest of your turn. This effect can stack.</content>
+	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000l" version="4">Dealing damage to a non-allied target grants a +1 bonus to physical damage dealt for the rest of your turn. This effect can stack.</content>
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100z12" version="4">Natural Huntsman</content>
-	<content contentuid="791a0319eeed4e25949847ad3a0dd1d1000zl" version="4">Affected creature has a +1 bonus to all physical damage dealt to non-allied targets for each stack of Natural Huntsman.</content>
+	<content contentuid="791a0319eeed4e25949847ad3a0dd1d1000zl" version="4">Affected creature has a +1 bonus to physical damage dealt to non-allied targets for each stack of Natural Huntsman.</content>
 
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d100013" version="4">Natural Opportunity</content>
 	<content contentuid="791a0319eeed4e25949847ad3a0dd1d10000m" version="4">Gain an additional &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;. In addition, &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt; that you make will attack with both weapons.</content>

@@ -55,7 +55,7 @@
                             <TextBlock Text="{Binding HB_Title}" FontFamily="{StaticResource DefaultFont}" FontSize="{StaticResource ScaledMassiveFontSize}"
                                 Foreground="{StaticResource LS_tint100}" HorizontalAlignment="Center" Margin="0,0,0,24"/>
                             <StackPanel Visibility="{Binding HB_SaveMode, Converter={StaticResource BoolToVisibleConverter}}" Margin="80,0">
-                                <TextBlock Text="Preset Name" TextAlignment="Center" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}" Margin="0,0,0,12"/>
+                                <TextBlock Text="{Binding Source='hcb74a6bag5329g5f77g8d48g8a2f3e30d7e0', Converter={StaticResource TranslatedStringConverter}}" TextAlignment="Center" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}" Margin="0,0,0,12"/>
                                 <ls:LSTextBox x:Name="HB_PresetName" Text="{Binding HB_Name, Mode=TwoWay}" TextImmediateSourceUpdate="True" MaxLength="64"
                                     MinHeight="72" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_baseTxtColor}"
                                     Background="Black" CaretBrush="#FFF2E4CD" SelectionBrush="#FF66543A" BorderBrush="{StaticResource LS_accent25TxtColor}" BorderThickness="1" Padding="18,8">
@@ -82,7 +82,7 @@
                                 </ls:LSTextBox>
                             </StackPanel>
                             <StackPanel Visibility="{Binding HB_LoadMode, Converter={StaticResource BoolToVisibleConverter}}" Margin="40,0">
-                                <TextBlock Text="Select a matching race, subrace, and body type to load an appearance." TextAlignment="Center" TextWrapping="Wrap"
+                                <TextBlock Text="{Binding Source='h31d01b87gc2e0g5923gbce8g6238f89ca4c0', Converter={StaticResource TranslatedStringConverter}}" TextAlignment="Center" TextWrapping="Wrap"
                                     FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}" Margin="0,0,0,16"/>
                                 <ListBox x:Name="HB_PresetList" ItemsSource="{Binding HB_Rows}" SelectedIndex="{Binding HB_SelectedIndex, Mode=TwoWay}"
                                     IsEnabled="{Binding HB_DeleteConfirm, Converter={StaticResource InvertBoolConverter}}" ItemContainerStyle="{StaticResource HB_PresetRowStyle}" MaxHeight="500" MinHeight="120"
@@ -101,16 +101,16 @@
                             <TextBlock Text="{Binding HB_Status}" TextWrapping="Wrap" TextAlignment="Center" Margin="70,20,70,0"
                                 FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}"/>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,32,0,0">
-                                <ls:LSButton x:Name="HB_PresetBack" Content="Back" Command="{Binding HB_Back}" BoundEvent="UICancel"
+                                <ls:LSButton x:Name="HB_PresetBack" Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Back}" BoundEvent="UICancel"
                                     Style="{StaticResource BrownButtonStyle}" MinWidth="380" MinHeight="88" Margin="-5,0"/>
                                 <ls:LSButton x:Name="HB_PresetSave" Command="{Binding HB_Save}" BoundEvent="UIAccept"
                                     IsEnabled="{Binding HB_CanSave}" Visibility="{Binding HB_SaveMode, Converter={StaticResource BoolToVisibleConverter}}"
                                     MinWidth="380" MinHeight="88" Margin="-5,0">
                                     <ls:LSButton.Style>
                                         <Style TargetType="ls:LSButton" BasedOn="{StaticResource BlueButtonStyle}">
-                                            <Setter Property="Content" Value="Save"/>
+                                            <Setter Property="Content" Value="{Binding Source='hac6b9781g62dcg54bbg9a9aga05744af2c3c', Converter={StaticResource TranslatedStringConverter}}"/>
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding HB_Confirm}" Value="True"><Setter Property="Content" Value="Replace"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding HB_Confirm}" Value="True"><Setter Property="Content" Value="{Binding Source='h2f2068d9gbd7ag524agae5bg64961ca9af9e', Converter={StaticResource TranslatedStringConverter}}"/></DataTrigger>
                                             </Style.Triggers>
                                         </Style>
                                     </ls:LSButton.Style>
@@ -118,7 +118,7 @@
                                 <ls:LSButton Content="{Binding HB_DeleteLabel}" Command="{Binding HB_Delete}"
                                     IsEnabled="{Binding HB_CanDelete}" Visibility="{Binding HB_LoadMode, Converter={StaticResource BoolToVisibleConverter}}"
                                     Style="{StaticResource BrownButtonStyle}" MinWidth="380" MinHeight="88" Margin="-5,0"/>
-                                <ls:LSButton x:Name="HB_PresetLoad" Content="Load" Command="{Binding HB_Load}" BoundEvent="UIAccept"
+                                <ls:LSButton x:Name="HB_PresetLoad" Content="{Binding Source='h496269b5g9c40g5eeegb985g39d46fefec8d', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Load}" BoundEvent="UIAccept"
                                     IsEnabled="{Binding HB_CanLoad}" Visibility="{Binding HB_LoadMode, Converter={StaticResource BoolToVisibleConverter}}"
                                     Style="{StaticResource BlueButtonStyle}" MinWidth="380" MinHeight="88" Margin="-5,0"/>
                             </StackPanel>
@@ -144,7 +144,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Equipment Slots" FontSize="{StaticResource ScaledDefaultFontSize}"
+                                    <TextBlock Text="{Binding Source='hbb66e752g9ef7g5112g964dg62e87839c034', Converter={StaticResource TranslatedStringConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}"
                                         Foreground="{StaticResource LS_accent100TxtColor}" Margin="8,0,0,8"/>
                                     <ListBox ItemsSource="{Binding HB_Gear_Slots}" SelectedIndex="{Binding HB_Gear_SlotIndex, Mode=TwoWay}"
                                         ItemContainerStyle="{StaticResource HB_GearCompactRowStyle}" Height="1110"
@@ -189,17 +189,17 @@
                                     </ListBox>
                                 </StackPanel>
                                 <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
-                                    <ls:LSButton Content="Select" Command="{Binding HB_Gear_Select}"
+                                    <ls:LSButton Content="{Binding Source='h5358de64g6b79g5604g9ef2g38484e490e42', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Gear_Select}"
                                         Style="{StaticResource BrownButtonStyle}" MinWidth="208" Margin="0,0,105,0"/>
-                                    <ls:LSButton x:Name="HB_GearBack" Content="Close" Command="{Binding HB_Gear_Close}" BoundEvent="UICancel"
+                                    <ls:LSButton x:Name="HB_GearBack" Content="{Binding Source='h6e6138efg84c6g5db6ga081ga41c9ff2c4df', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding HB_Gear_Close}" BoundEvent="UICancel"
                                         Style="{StaticResource BrownButtonStyle}" MinWidth="208" Margin="105,0,0,0"/>
                                 </StackPanel>
                             </Grid>
                         </ls:LSNineSliceImage>
-                        <TextBlock Text="Change Equipment" FontFamily="{StaticResource DefaultFont}"
+                        <TextBlock Text="{Binding Source='h055fe476gd9f4g56ddg9168g78dff2495d19', Converter={StaticResource TranslatedStringConverter}}" FontFamily="{StaticResource DefaultFont}"
                             FontSize="{StaticResource ScaledMassiveFontSize}" Foreground="{StaticResource LS_tint100}"
                             HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,22,0,0"/>
-                        <TextBlock Text="Choose an equipment slot, then select an item."
+                        <TextBlock Text="{Binding Source='h72653bb5g05e9g5f8fgabf2g532bde43daaf', Converter={StaticResource TranslatedStringConverter}}"
                             FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}"
                             HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,132,0,0"/>
                         <TextBlock Text="{Binding HB_Gear_Warning}" TextAlignment="Center" TextWrapping="Wrap"

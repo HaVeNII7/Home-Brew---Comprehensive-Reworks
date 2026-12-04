@@ -148,7 +148,7 @@
 	<content contentuid="he130a838gd830g48d6g9e00ga0e23c165c9f" version="1">Your &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; affects how much weight you can throw. Heavier items deal more damage. The damage of &lt;LSTag Tooltip="Thrown"&gt;Thrown Weapons&lt;/LSTag&gt; is the same as the weapon's melee damage.</content>
 
 	<content contentuid="hdb57a06dg2feag4f96g9a53g029621bdc59c" version="2">Frenzied Strike</content>
-	<content contentuid="h7cff444dga20bg4ecbg8807g7fe34851fbe3" version="4">As a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;, make a melee attack with your equipped weapon, rolling with &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt;.</content>
+	<content contentuid="h7cff444dga20bg4ecbg8807g7fe34851fbe3" version="4">As a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;, make a melee attack with your equipped weapon.</content>
 
 	<content contentuid="he6b4dabdg3471g4f6fg982cgd435a6f3a655" version="2">Steelbreaker</content>
 	<content contentuid="h4412581eg59ccg45cega74cg82e5995sad88" version="5">When dealing damage to an enemy or item, you ignore all &lt;LSTag Tooltip="Resistant"&gt;Resistances&lt;/LSTag&gt; and &lt;LSTag Tooltip="Immune"&gt;Immunities&lt;/LSTag&gt; to Bludgeoning, Piercing, and Slashing damage.</content>
@@ -200,7 +200,7 @@
 	<content contentuid="hf0908836g8eb4g4de8gaa00g91f1813a9a4e" version="1">Rage: Giant's Blood</content>
 	<content contentuid="hba6e0170g05cag4395ga5c4g516c15eb4413" version="3">Enrage and drastically increase in both size and musculature.</content>
 	<content contentuid="h9d19297dg4dfeg48d9g84b6g8bfeac9fb332" version="1">Rage: Giant's Blood</content>
-	<content contentuid="hac1e48c9g9c61g426cg8d3bgf1efd11b08ba" version="3">Affected creature has drastically increased in both size and musculature, improving all their physical capabilities and causing them to, if damaging a non-allied target, deal an additional [1] damage with main-hand &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; and while unarmed.&lt;br&gt;&lt;br&gt;In addition, this creature's unarmed damage has increased, and they have &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to physical damage, as well as &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
+	<content contentuid="hac1e48c9g9c61g426cg8d3bgf1efd11b08ba" version="3">Affected creature has drastically increased in both size and musculature, improving all their physical capabilities and causing them to, if damaging a non-allied target, deal an additional [1] damage with &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; and while unarmed.&lt;br&gt;&lt;br&gt;In addition, this creature's unarmed damage has increased, and they have &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to physical damage, as well as &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h416cac70g5ef0g4496g9d89g598ec0c00001" version="1">Head Over Heels</content>
 	<content contentuid="h108ff3ccga8e3g43f1gbeb5g194e4990000a" version="2">While enraged, you gain access to &lt;LSTag Type="Spell" Tooltip="Target_BootOfTheGiants"&gt;Stormheel&lt;/LSTag&gt;.</content>
@@ -311,7 +311,7 @@
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000a" version="2">Upon rolling a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, roll an additional damage die.</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800002" version="1">Danger Sense</content>
-	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000b" version="2">Gain the ability to forcibly succeed any &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; at the cost of one of your &lt;LSTag Type="ActionResource" Tooltip="Rage"&gt;Rage Charges&lt;/LSTag&gt;.</content>
+	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000b" version="2">Gain the ability to forcibly succeed any &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; at the cost of one of your &lt;LSTag Type="ActionResource" Tooltip="Rage"&gt;Rage Charges&lt;/LSTag&gt;. In addition, landing a killing blow or &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; will restore one of your Rage Charges.</content>
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf8000z2" version="1">Danger Sense</content>
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf8000zb" version="2">Forcibly succeed any &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt;.</content>
 
@@ -337,7 +337,7 @@
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000h" version="2">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on all &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; and &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;. In addition, your Strength is increased by [1].</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800010" version="1">Rage of the Mountain</content>
-	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000j" version="2">While enraged, you also benefit from the effects of &lt;LSTag Type="Status" Tooltip="THAUMATURGY_BARBARIAN"&gt;Titan's Boon&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt; No effect if you are already raging as a &lt;LSTag Type="Status" Tooltip="RAGE_GIANT"&gt;Giant's Blood Barbarian&lt;/LSTag&gt;.</content>
+	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000j" version="2">While enraged, you also benefit from the effects of &lt;LSTag Type="Status" Tooltip="THAUMATURGY_BARBARIAN"&gt;Titan's Boon&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;No effect if you are already raging as a &lt;LSTag Type="Status" Tooltip="RAGE_GIANT"&gt;Giant's Blood Barbarian&lt;/LSTag&gt;.</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800011" version="1">Rage of the Undefeated</content>
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000k" version="2">While below 25% of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, you may make an additional &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; using your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;.</content>
@@ -347,7 +347,7 @@
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80002k" version="2">Make an additional &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attack&lt;/LSTag&gt; using your &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reaction&lt;/LSTag&gt;.</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800012" version="1">Raging Vitality</content>
-	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000l" version="2">While enraged, recover +1d12 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; per turn.</content>
+	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000l" version="2">While enraged, recover 1d12 &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; per turn.</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800013" version="1">Relentless Endurance</content>
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000m" version="2">Upon starting your turn while below half of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; you receive total damage &lt;LSTag Tooltip="Immune"&gt;Immunity&lt;/LSTag&gt; until the beginning of your next turn. This may occur once per combat encounter.</content>
@@ -369,10 +369,10 @@
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000q" version="2">Upon becoming enraged, potentially &lt;LSTag Type="Status" Tooltip="INTIMIDATING_PRESENCE"&gt;Intimidate&lt;/LSTag&gt; all enemies within [1].</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800020" version="1">Unstoppable Beast</content>
-	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000t" version="2">Your maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; increases by 2 for each level you have gained and you cannot be &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.</content>
+	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000t" version="2">Your maximum &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; increases by 2 for each level you have gained and you halve the damage of &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;.</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800019" version="1">Unrelenting Rampage</content>
-	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000s" version="2">The first time you deal damage to an enemy each turn, you restore &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; equal to half of the damage dealt.</content>
+	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000s" version="2">While enraged, you restore &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt; equal to one fourth of the damage you deal to non-allied creatures.</content>
 
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf800004" version="1">Unstoppable Force</content>
 	<content contentuid="66706bd4b60a4ca88b703f3fc04bfaf80000d" version="2">While enraged, all successful Melee and Throw based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; have a chance to leave your target &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;.</content>

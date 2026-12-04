@@ -39,7 +39,7 @@
 	<content contentuid="h8b3ddcacge2d8g41e0ga7eegb3cefedd8678" version="15">Affected creature has a +[1] bonus to damage with Spells which made against non-allied targets while &lt;LSTag Type="Status" Tooltip="THREATENED"&gt;Threatened&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hb50f9bebg20afg4351gb632gaf016444de48" version="2">Arcane Synergy</content>
-	<content contentuid="h3dd6d4e5g0db5g43a0gb3ddg49c25db48659" version="5">Weapon attacks deal additional damage equal to the Affected creature's &lt;LSTag Tooltip="SpellcastingAbilityModifier"&gt;Spellcasting Ability&lt;/LSTag&gt;.</content>
+	<content contentuid="h3dd6d4e5g0db5g43a0gb3ddg49c25db48659" version="5">Affected creature's weapon attacks deal additional damage equal to their &lt;LSTag Tooltip="SpellcastingAbilityModifier"&gt;Spellcasting Ability Modifier&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hdad2d69cgc3e6g4ae0g884fgcc24988b733d" version="3">Aspect of Murder</content>
 	<content contentuid="h2e6a6adfg1db3g4121g885eg84183982e2d9" version="3">Affected creature will cause other creatures to become &lt;LSTag Tooltip="Vulnerable"&gt;Vulnerable&lt;/LSTag&gt; to Piercing damage for one turn upon damaging them.</content>
@@ -91,9 +91,9 @@
 	<content contentuid="he1bb1dfagfaa6g46c2gb46dg72edd69f2e01" version="2">Affected creature is marked by the feather of a dire raven. &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; against the affected creature are rolled with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h624300d5g36aag4529gacffg2980741b1698" version="1">Dash</content>
-	<content contentuid="hb4054949gcf3bg42b6g9113gd26bb6fb0d43" version="5">Cover more distance this turn, doubling your &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Dash may only be applied up to three times per turn.</content>
+	<content contentuid="hb4054949gcf3bg42b6g9113gd26bb6fb0d43" version="5">Cover more distance this turn, doubling your &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; and jump distance.&lt;br&gt;&lt;br&gt;Dash may only be applied up to three times per turn.</content>
 	<content contentuid="h959ca771g9f8ag4fe2gb1b6g06c1f1a2f0db" version="1">Dash</content>
-	<content contentuid="h5c3c1ad2g9e46g4e8eg8b34ge0cbf7c556c3" version="2">Affected creature's &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; is doubled.</content>
+	<content contentuid="h5c3c1ad2g9e46g4e8eg8b34ge0cbf7c556c3" version="2">Affected creature's &lt;LSTag Tooltip="MovementSpeed"&gt;Movement Speed&lt;/LSTag&gt; and jump distance are doubled.</content>
 
 	<content contentuid="hb09abe6dg84e3g4b5eg8667gfa17587f27bc" version="2">Dazed</content>
 	<content contentuid="hc1d0c93bg0b71g4b29g90f2gdb85bf3cbf64" version="2">Affected creature has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on Wisdom based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;, cannot take &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reactions&lt;/LSTag&gt;, and loses their Dexterity bonus to their &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt;. In addition, their &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; has been broken.&lt;br&gt;&lt;br&gt;Removed if &lt;LSTag Type="Spell" Tooltip="Target_Help"&gt;Helped&lt;/LSTag&gt;.</content>
@@ -114,7 +114,7 @@
 	<content contentuid="hb3ed1e5egade8g4824g869egafd62aff8023" version="3">Affected creature will not provoke &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt;.</content>
 
 	<content contentuid="92028d1c93474f8b821ee0eb2d82b9c700005" version="1">Direct Target</content>
-	<content contentuid="92028d1c93474f8b821ee0eb2d82b9c70000e" version="1">Direct allied creatures to attack a target of your choice. Targeting a creature who is already designated as a target will remove the condition.</content>
+	<content contentuid="92028d1c93474f8b821ee0eb2d82b9c70000e" version="1">Direct creatures to attack a target of your choice. Targeting a creature who is already designated as a target will remove the condition.</content>
 	<content contentuid="92028d1c93474f8b821ee0eb2d82b9c7000z5" version="1">Direct Target</content>
 	<content contentuid="92028d1c93474f8b821ee0eb2d82b9c7000ze" version="1">Affected creature will be focused by their enemies.</content>
 
@@ -214,9 +214,9 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h1409428ag346dg4abeg8be8g5dd7dff98b9e" version="2">Nearby allies deal an additional [1], as long as the hobgoblin isn't incapacitated.</content>
 
 	<content contentuid="h9c3b0b3bge6d4g4991g91d4g1368d245f149" version="2">Lightning Charges</content>
-	<content contentuid="he61586f0g9f00g47f9gad15gd252421230ba" version="11">Affected creature crackles with energy. They deal an additional [1] with their weapons.&lt;br&gt;&lt;br&gt;Upon accruing [2] stacks, they become &lt;LSTag Type="Status" Tooltip="TESLA_COILED"&gt;Tesla Coiled&lt;/LSTag&gt;.</content>
+	<content contentuid="he61586f0g9f00g47f9gad15gd252421230ba" version="11">Affected creature crackles with energy. They deal an additional [1] with their weapon.&lt;br&gt;&lt;br&gt;Upon accruing [2] stacks, they become &lt;LSTag Type="Status" Tooltip="TESLA_COILED"&gt;Tesla Coiled&lt;/LSTag&gt;.</content>
 	<content contentuid="h9c3b0b3bge6d4g4991g91d4g1368d2teslac" version="2">Tesla Coiled</content>
-	<content contentuid="he61586f0g9f00g47f9gad15gd25242teslac" version="11">Affected creature crackles with overflowing energy. They deal an additional [1] with their weapons and all attacks cause their target to create an internal electrical coil, arcing to a nearby enemy and dealing [2].</content>
+	<content contentuid="he61586f0g9f00g47f9gad15gd25242teslac" version="11">Affected creature crackles with overflowing energy. They deal an additional [1] with their weapon and all attacks cause their target to create an internal electrical coil, arcing to a nearby enemy and dealing [2].</content>
 
 	<content contentuid="h62747c1ag6bc5g4970g96d9g577ca8051662" version="2">Madness</content>
 	<content contentuid="h7290220cgde5eg4facgaf2ag9bd42c6b0c4c" version="2">Affected creature is hostile to everyone in their vicinity.</content>
@@ -359,7 +359,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="had8f6c7eg128bg42f0g9d4ag1a5c18f4b9c9" version="6">Affected creature is immune to &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; and &lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to Fire damage.&lt;br&gt;&lt;br&gt;Attackers targeting this creature will make all Cold, Lightning, and Thunder based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; with &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. Additionally, &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; made by this creature against Cold, Lightning, or Thunder based status effects will be made with &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h39f37b67g23e4g41fcg9357g9fd3e4a2e0a3" version="3">Wrath</content>
-	<content contentuid="h75d93606g8b1cg4cf9g9d7fga8ed5ac3f524" version="6">Affected creature gains a +2 bonus to damage dealt with melee weapons for each remaining stack of Wrath, up to a maximum of +6 damage.</content>
+	<content contentuid="h75d93606g8b1cg4cf9g9d7fga8ed5ac3f524" version="6">Affected creature gains a +2 bonus to damage dealt with melee weapon for each remaining stack of Wrath, up to a maximum of +6 damage.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">CANTRIPS</content>
 
@@ -401,7 +401,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="heab073adgda32g4f3bgbd79g117c9d7d2c63" version="4">Affected creature has a +1d4 bonus to &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h446e0ad1gfd15g47a2gb144ge583b869f0f1" version="1">Mage Hand</content>
-	<content contentuid="h66d1a314gd11fg4c49g9dc2g7ecaa5dd064f" version="1">Create a spectral hand that can manipulate and interact with objects.</content>
+	<content contentuid="h66d1a314gd11fg4c49g9dc2g7ecaa5dd064f" version="1">Create a spectral hand that can manipulate and interact with objects.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard</content>
 
 	<content contentuid="h6d2db94cgbc70g4cdcgaf76gb7bd76bd0a8c" version="1">Minor Illusion</content>
 	<content contentuid="he5909fe4g02b6g43c9gbc1cgedd73ac97791" version="2">Create an illusion that compels nearby creatures to investigate. Placing the illusion nearby another creature causes them to become &lt;LSTag Type="Status" Tooltip="MINOR_ILLUSION_ADV"&gt;Distracted&lt;/LSTag&gt; for one turn. Should all creatures who investigate the illusion fail their &lt;LSTag Tooltip="SkillCheck"&gt;Investigation Checks&lt;/LSTag&gt;, all will become &lt;LSTag Type="Status" Tooltip="CRIME_DISTRACTED"&gt;Critically Distracted&lt;/LSTag&gt; instead.&lt;Br&gt;&lt;br&gt;This &lt;LSTag Tooltip="Cantrip"&gt;Cantrip&lt;/LSTag&gt; may be cast while &lt;LSTag Type="Status" Tooltip="HEAVILY_SILENCED"&gt;Silenced&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Muted&lt;/LSTag&gt; and will not break &lt;LSTag Type="Status" Tooltip="SNEAKING"&gt;Stealth&lt;/LSTag&gt;.</content>
@@ -437,7 +437,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h83428213g0a17g4b04g9dbfg2cde3aed8b78" version="1">Shocking Grasp</content>
 	<content contentuid="h08fcd063g2c1dg4837g9e49g66fa8a27b8ae" version="3">Grab a target and send an immense shock throughout their body. The target cannot use &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reactions&lt;/LSTag&gt; afterward. This Spell has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on creatures with metal armour.</content>
 	<content contentuid="hb76705b7gc01dg40ffga72fg7a4aaf7df00a" version="1">Shocking Grasp</content>
-	<content contentuid="h5df232c2g7218g4126gbfbfge1d1bc07d5ab" version="1">Affected creature cannot use &lt;LSTag Type="ActionRxesource" Tooltip="ReactionActionPoint"&gt;Reactions&lt;/LSTag&gt;.</content>
+	<content contentuid="h5df232c2g7218g4126gbfbfge1d1bc07d5ab" version="1">Affected creature cannot use &lt;LSTag Type="ActionResource" Tooltip="ReactionActionPoint"&gt;Reactions&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h88189f48ga78cg4a13ga52fg9c789a31c49e" version="1">Spellbound Empowerment</content>
 	<content contentuid="hebb3bf5dg7eeeg44b7g9c75gd7ac6b4e3ce3" version="6">Your melee or ranged weapons become magical, utilizing your &lt;LSTag Tooltip="SpellcastingAbilityModifier"&gt;Spellcasting Ability&lt;/LSTag&gt; for &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and damage.</content>
@@ -480,7 +480,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="hd15e09ecgf934g4095g91d7g7bfd8f51104d" version="2">Charm a Beast into not attacking you. You also gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Charisma based &lt;LSTag Tooltip="AbilityCheck"&gt;Ability Checks&lt;/LSTag&gt; while engaging in dialogue with them.</content>
 
 	<content contentuid="h142f3203g1c23g4848g9cffgd6bce15b3e12" version="1">Animate Dead</content>
-	<content contentuid="h80a04053gcf68g44afgab5bg5ad5a05a0969" version="5">Create an undead servant from a corpse. The corpse cannot be large in size. Animated undead servants are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Paladins&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
+	<content contentuid="h80a04053gcf68g44afgab5bg5ad5a05a0969" version="5">Create an undead servant from a corpse. The corpse cannot be large in size. Animated undead servants are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons, and lose their first turn if summoned during combat.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Paladins&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
 	<content contentuid="h06553ae4gc02bg4b85g8b6fg29bbf4fdc9a8" version="2">Zombies born from the Crawling Gnaw. They cannot last long, though they can quickly overwhelm their foes.</content>
 	<content contentuid="hc6b32806g0fa4g48f5g9a05gd485d5eed014" version="3">Infected with zombie mucus. &lt;br&gt;&lt;br&gt;If the affected entity dies before the infection wears off, it will temporarily rise again as a &lt;LSTag Type="Status" Tooltip="ZOMBIE_DECAY"&gt;Newborn Zombie&lt;/LSTag&gt;.</content>
 
@@ -692,9 +692,9 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="he5aa806dg40feg44bfg9c9bgc2a92ac66d97" version="1">Blasphemous Mantle</content>
 	<content contentuid="h907ce69agfbe1g4ce9gb7fegb8e2b1111d25" version="3">Radiate a twisted power from within which emboldens your resolve, increasing all damage you deal to non-allied targets by [1].&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Druid&lt;br&gt;Paladins&lt;br&gt;Rangers</content>
 	<content contentuid="h614c6e20gddcfg4e2fgb3c6g436212ea6f85" version="2">Holy Mantle</content>
-	<content contentuid="h922e4665g6424g4d03gafffgd2c1ea37c374" version="2">Affected creature deals an additional [1] when damaging a non-allied target. This bonus does not apply to damage dealt with their off-hand weapon.</content>
+	<content contentuid="h922e4665g6424g4d03gafffgd2c1ea37c374" version="2">Affected creature deals an additional [1] when damaging a non-allied target.</content>
 	<content contentuid="h614c6e20gddcfg4e2fgb3c6g436212e66a45" version="2">Blasphemous Mantle</content>
-	<content contentuid="h922e4665g6424g4d03gafffgd2c1ea322d12" version="2">Affected creature deals an additional [1] when damaging a non-allied target. This bonus does not apply to damage dealt with their off-hand weapon.</content>
+	<content contentuid="h922e4665g6424g4d03gafffgd2c1ea322d12" version="2">Affected creature deals an additional [1] when damaging a non-allied target.</content>
 
 	<content contentuid="h9ba64edbge50ag4346gaf0egae2bfd63c7ac" version="1">Cure Wounds</content>
 	<content contentuid="h2f60bd3fg2adbg49e8gae4bgd6758a67a547" version="3">Heal a creature that you can touch.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Druid&lt;br&gt;Paladins&lt;br&gt;Rangers</content>
@@ -941,9 +941,9 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h3185083cgeb06g4b0ega181g073723ac88a6" version="6">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Charisma based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt;, and their Charisma has increased by 2.</content>
 
 	<content contentuid="hef0dde1egb9ffg4096ga58fgad0ab016b756" version="1">Enhanced Leap</content>
-	<content contentuid="he6b827afg3224g4283g8d78g07b8c063043f" version="2">Double the &lt;LSTag Type="Spell" Tooltip="Projectile_Jump"&gt;Jump&lt;/LSTag&gt; distance of yourself and all allies within [1].&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
+	<content contentuid="he6b827afg3224g4283g8d78g07b8c063043f" version="2">Quadruple the &lt;LSTag Type="Spell" Tooltip="Projectile_Jump"&gt;Jump&lt;/LSTag&gt; distance of yourself and all allies within [1].&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
 	<content contentuid="h66ad8706gaa29g499bg92aeg7b3499d11e0a" version="1">Enhanced Leap</content>
-	<content contentuid="h885674d8g69c4g446bg86d0ga187486b63f3" version="1">Affected creature's &lt;LSTag Type="Spell" Tooltip="Projectile_Jump"&gt;Jump&lt;/LSTag&gt; distance has been doubled.</content>
+	<content contentuid="h885674d8g69c4g446bg86d0ga187486b63f3" version="1">Affected creature's &lt;LSTag Type="Spell" Tooltip="Projectile_Jump"&gt;Jump&lt;/LSTag&gt; distance has been quadrupled.</content>
 
 	<content contentuid="h654c75bagd3a5g4f56g96b1g5b0fcd961705" version="3">Enlarge/Reduce</content>
 	<content contentuid="ha4d7dafag8092g4156g82d9gd0a6f0d835a5" version="6">Make a creature larger or smaller for three turns, affecting their physical capabilities, weapon damage, and unarmed damage.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Rogues&lt;br&gt;Sorcerers&lt;br&gt;Wizards</content>
@@ -952,9 +952,9 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="hf2b7f319g25fcg4c48gbe90gc4aa11810d53" version="2">Reduce</content>
 	<content contentuid="hff4eb999gf26eg445ag9492g1811bcee6bf4" version="10">Make a creature smaller, greatly decreasing both their size and musculature, reducing all of their physical capabilities and causing them to deal [1] less damage with all &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; and while unarmed.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Rogues&lt;br&gt;Sorcerers&lt;br&gt;Wizards</content>
 	<content contentuid="ha4ed2ee8g07cfg453bgbfabg88c053bf3f46" version="1">Enlarged</content>
-	<content contentuid="hb0f54d47g9b2ag46cegb2f4ga1eb301fe15c" version="4">Affected creature has greatly increased in both size and musculature, improving all of their physical capabilities and causing them to, if damaging a non-allied target, deal an additional [1] damage with main-hand &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; and while unarmed.</content>
+	<content contentuid="hb0f54d47g9b2ag46cegb2f4ga1eb301fe15c" version="4">Affected creature has greatly increased in both size and musculature, improving all of their physical capabilities and causing them to, if damaging a non-allied target, deal an additional [1] damage with &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; and while unarmed.</content>
 	<content contentuid="hc5971c8bg6827g4728g9411gf36616ac9f96" version="2">Reduced</content>
-	<content contentuid="h9a8eb147g036bg4ab8gad67g3e0e78ecfeab" version="5">Affected creature has greatly decreased in both size and musculature, reducing all of their physical capabilities and causing them to deal [1] less damage with main-hand &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; and while unarmed.</content>
+	<content contentuid="h9a8eb147g036bg4ab8gad67g3e0e78ecfeab" version="5">Affected creature has greatly decreased in both size and musculature, reducing all of their physical capabilities and causing them to deal [1] less damage with &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; and while unarmed.</content>
 
 	<content contentuid="heac6a8e1g6248g4146g8901g3651a219b8dc" version="1">Ensnaring Strike</content>
 	<content contentuid="h61f1d020g7de5g494bg96a6g746ccfa68fd5" version="2">Attack a creature and summon thorny vines that possibly &lt;LSTag Type="Status" Tooltip="ENSNARING_STRIKE"&gt;Ensnare&lt;/LSTag&gt; them.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Fighters&lt;br&gt;Rangers&lt;br&gt;Warlocks</content>
@@ -1014,7 +1014,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h972d4430gd95fg4ab3g9228gbfe997db736b" version="1">Affected creature has sunk into a magical coma deep enough to imitate death. They cannot act, and have &lt;LSTag Tooltip="Resistant"&gt;Resistance&lt;/LSTag&gt; to all damage, as well as status immunity to all forms of disease and poison.&lt;br&gt;&lt;br&gt;Removed when damaged or if &lt;LSTag Type="Spell" Tooltip="Target_Help"&gt;Helped&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h7cdde2cagd199g498bg8ae1gf693a97f57cc" version="1">Find Familiar</content>
-	<content contentuid="h90a8893dg8023g4be2gbcd2gfa1857d7c23f" version="2">Summon two fey spirits that take an animal form of your choosing. Familiar spirits are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
+	<content contentuid="h90a8893dg8023g4be2gbcd2gfa1857d7c23f" version="2">Summon two fey spirits that take an animal form of your choosing. Familiar spirits are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons, and lose their first turn if summoned during combat.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
 	<content contentuid="h3a15041bga873g4f1cgb45eg7774bac4a109" version="1">Find Familiar: Cat</content>
 	<content contentuid="h24633996g3e8ag4cb8ga616g141d6dad37af" version="3">Summon a cat familiar that can &lt;LSTag Type="Spell" Tooltip="Shout_Distract_Cat_Summon"&gt;Meow&lt;/LSTag&gt; to distract your enemies.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
 	<content contentuid="h24e4566cg132ag4dbegb355g6140a0dba1ea" version="1">Meow</content>
@@ -1077,12 +1077,12 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="hb6cc3a06gbe30g4fc9gada9gc8d15a7d9f8e" version="1">You deal [1] to all enemies who make a successful melee based &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against you.</content>
 
 	<content contentuid="h3b3917aagb11fg4270g8aa7gbdf9bd9f8841" version="1">Flaming Armament</content>
-	<content contentuid="ha4c12cf9g472fg47e4g8bfag79c9ab4e04e1" version="6">Cause a nearby group of weapons to erupt in flames. The armaments will deal an additional [1].&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Fighters&lt;br&gt;Sorcerers&lt;br&gt;Warlocks</content>
+	<content contentuid="ha4c12cf9g472fg47e4g8bfag79c9ab4e04e1" version="6">Cause a group of weapons to erupt in flames. The armaments base damage will increase by [1].&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Fighters&lt;br&gt;Sorcerers&lt;br&gt;Warlocks</content>
 	<content contentuid="h3b3917aagb11fg4270g8aa7gbdf9bd96a212" version="1">Flaming Armament</content>
-	<content contentuid="ha4c12cf9g472fg47e4g8bfag79c9ab46w954" version="6">Affected armament is coated in magical flames, causing it to deal an additional [1].</content>
+	<content contentuid="ha4c12cf9g472fg47e4g8bfag79c9ab46w954" version="6">Affected armament is coated in magical flames, causing its base damage to increase by [1].</content>
 
 	<content contentuid="hd4ec2718gb407g4201g840ag47ab5fb0d4e6" version="1">Flaming Sphere</content>
-	<content contentuid="h8a0d587cgc27ag46b7g97ffg10ee6c71cc81" version="4">Summon a luminous, flaming sphere that damages enemies and objects within [1] of it. You can move the sphere each turn.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Sorcerers</content>
+	<content contentuid="h8a0d587cgc27ag46b7g97ffg10ee6c71cc81" version="4">Summon a luminous, flaming sphere that damages enemies and objects within [1] of it. You can move the sphere each turn.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Sorcerers</content>
 	<content contentuid="hb2fe1c32g4892g4cdfgabc3gbea05f500163" version="1">Ram</content>
 	<content contentuid="h26423b41g1d19g4de1g8e78g4a47aa884268" version="2">Slam into a creature or object.</content>
 	<content contentuid="hbf621122g7c63g4ae3g85f3g637ad25cc737" version="2">Ablaze</content>
@@ -1141,7 +1141,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h3e09a3c1g3b61g4a4ag92ceg068ea103e647" version="4">Affected creature can &lt;LSTag Type="Spell" Tooltip="Projectile_Fly"&gt;Fly&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hdda2196eg94b4g425fgae29g25e62fbcc5e0" version="2">Grasping Vine</content>
-	<content contentuid="h67e74837g8af8g42d5g850bgc7a1c7fa8874" version="2">Summon a giant vine capable of dragging creatures toward itself.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Fighters&lt;br&gt;Rangers&lt;br&gt;Warlocks</content>
+	<content contentuid="h67e74837g8af8g42d5g850bgc7a1c7fa8874" version="2">Summon a giant vine capable of dragging creatures toward itself.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Fighters&lt;br&gt;Rangers&lt;br&gt;Warlocks</content>
 
 	<content contentuid="h242fcc04gb150g4189g8536g39b58871b18a" version="1">Grease</content>
 	<content contentuid="h42aaeb3cg28a1g41bag825bg4811a61d980c" version="2">Cover a [1] area in grease, slowing creatures within and possibly making them fall &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Barbarians&lt;br&gt;Rogues&lt;br&gt;Sorcerers&lt;br&gt;Wizards</content>
@@ -1161,7 +1161,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="ha4468dd2gdefeg4a52ga0c7g91ae57agreat" version="5">Affected creature has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;When interacting with items, casting Spells or dealing damage, the entity needs to succeed a Stealth based &lt;LSTag Tooltip="AbilityCheck"&gt;Skill Check&lt;/LSTag&gt; to maintain Invisibility. The check becomes harder with each successful attempt.</content>
 
 	<content contentuid="h78c3f53agf03cg43c0ga5d8g04beff40df7a" version="2">Guardian of Faith</content>
-	<content contentuid="h2c94df3eg44c7g4c50g8b64g5112ce1faf34" version="4">Call forth a divine guardian that attacks nearby enemies for three turns. Every time it deals damage, the guardian loses an equal amount of &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;. Guardians of Faith are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Fighters&lt;br&gt;Paladins&lt;br&gt;Warlocks</content>
+	<content contentuid="h2c94df3eg44c7g4c50g8b64g5112ce1faf34" version="4">Call forth a divine guardian that attacks nearby enemies for three turns. Every time it deals damage, the guardian loses an equal amount of &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;. Guardians of Faith are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Fighters&lt;br&gt;Paladins&lt;br&gt;Warlocks</content>
 	<content contentuid="h2f800c31g2c07g4507g9765g6735a97880d3" version="2">Strike of the Guardian</content>
 	<content contentuid="hbcaf38b5g8c2fg49ccga7d3ga4274a27a7c0" version="2">Channel the power of your deity into your sword and strike.</content>
 
@@ -1306,7 +1306,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="haabf0a81ge2d4g43a8gac70g95c1ablocker" version="3">Affected creature cannot become &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt;.</content>
 
 	<content contentuid="h90c7c73egf320g4a2dg97aag080c478075a9" version="2">Infernal Fury</content>
-	<content contentuid="h5484526eg3d0cg4d8agacd3g6d44b3e77561" version="4">Affected creature is fueled by the hatred and pain of a captured soul, spurring their infernal machine. Their weapon and unarmed attacks deal an additional [1].</content>
+	<content contentuid="h5484526eg3d0cg4d8agacd3g6d44b3e77561" version="4">Affected creature is fueled by the hatred and pain of a captured soul, spurring their infernal machine. They deal an additional [1].</content>
 
 	<content contentuid="h22bac5c4gd2a7g4e3bgb852gd61759c426c1" version="1">Latent Restoration</content>
 	<content contentuid="h3691c671gd321g4f64g9591g020d69232017" version="4">Cure a creature from any case of blindness, disease, intoxication, paralysis or poison.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Druid&lt;br&gt;Paladins&lt;br&gt;Rangers</content>
@@ -1567,7 +1567,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h9b24ab3fg7f90g4df5g8a23gdfe9ef69s8d7" version="2">Malevolent spirits assault the affected creature. While inside the area of effect, they will take [1] when the Spellcaster controlling the aura ends their turn.</content>
 
 	<content contentuid="h4c22e47fgdb52g4300g959eg7a7d1b07e562" version="2">Spiritual Weapon</content>
-	<content contentuid="h7d022f20g3f9eg465fg994cgc84bb0a8984b" version="2">Summon a floating, spectral weapon that attacks your enemies alongside you until the end of your next combat encounter. Spiritual Weapons are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Paladins&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
+	<content contentuid="h7d022f20g3f9eg465fg994cgc84bb0a8984b" version="2">Summon a floating, spectral weapon that attacks your enemies alongside you until the end of your next combat encounter. Spiritual Weapons are considered to be &lt;LSTag Type="Status" Tooltip="SUMMONING_SICKNESS"&gt;Horde-Based&lt;/LSTag&gt; summons, and lose their first turn if summoned during combat.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Summon Stack:&lt;br&gt;Standard&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Clerics&lt;br&gt;Paladins&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
 
 	<content contentuid="h942fc95bgcce4g4a58g8d6eg2af8037d7d9e" version="2">Stoneskin</content>
 	<content contentuid="hd2a07b10g06e7g4fc2ga9adg1845a45f8d64" version="4">Turn a creature's flesh hard as stone. It becomes &lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to Bludgeoning, Piercing, and Slashing damage.&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Image" Info="TutorialLearnSpell"/&gt; Learned By:&lt;br&gt;Druid&lt;br&gt;Rangers&lt;br&gt;Rogues&lt;br&gt;Wizards</content>
@@ -1803,6 +1803,8 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 
 	<content contentuid="hdaa552fdgfa13g49bdgbc02g2b63b4757bac" version="2">Prepare</content>
 	<content contentuid="hec9b71f9g1faeg487fgaa2eg85b0b9444976" version="7">For the rest of your turn, deal additional damage with your melee weapon equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Strength Modifier&lt;/LSTag&gt;.</content>
+	<content contentuid="hed41c98fgf1a2g43bcgaf56g463cbcc26da4" version="2">Prepared</content>
+	<content contentuid="h2acaaedcg6333g4ff5g9dfag520ba5ad1fd1" version="7">Affected creature deals additional damage with their melee weapon equal to their &lt;LSTag Tooltip="AbilityModifier"&gt;Strength Modifier&lt;/LSTag&gt;.</content>
 
 	<content contentuid="hb5df12c1gfa0ag4970ga525g0ea3925db6d9" version="2">Rush Attack</content>
 	<content contentuid="he15c60afgc19ag49a8g812bg9c0dc713a53e" version="3">Charge forward and attack the first creature in your way, possibly forcing them &lt;LSTag Type="Status" Tooltip="OFF_BALANCED"&gt;Off Balance&lt;/LSTag&gt;.</content>
@@ -1845,7 +1847,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h0bdd92afge500g4484g820dgbb22d5f13d53" version="2">Deflection</content>
 	<content contentuid="h65d96dbcg7697g4779g87c5g32dd6e9d8d53" version="4">Reduce damage taken by &lt;LSTag Tooltip="MeleeWeaponAttack"&gt;Melee Weapon Attacks&lt;/LSTag&gt; by an amount equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;.</content>
 	<content contentuid="h56473724ga6e4g4490gb397g1f83bf984d8c" version="2">Deflective Blows</content>
-	<content contentuid="h244342b5ge15eg44bfg8495gfe2d53029b3b" version="2">Gain the ability to defend yourself, reducing incoming &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; by an amount equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Constitution Modifier&lt;/LSTag&gt;, as well as the ability to retaliate against any failed roll made against you.&lt;Br&gt;&lt;Br&gt;In addition, while your armours &lt;LSTag Type="Status" Tooltip="DAMAGE_REDUCTION"&gt;Damage Reduction&lt;/LSTag&gt; is active, you are immune to being &lt;LSTag Tooltip="CriticalHit"&gt;Critically Hit&lt;/LSTag&gt;.</content>
+	<content contentuid="h244342b5ge15eg44bfg8495gfe2d53029b3b" version="2">Gain the ability to defend yourself, reducing incoming &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; by an amount equal to your &lt;LSTag Tooltip="AbilityModifier"&gt;Constitution Modifier&lt;/LSTag&gt;, as well as the ability to retaliate against any failed roll made against you.&lt;Br&gt;&lt;Br&gt;In addition, while your armours &lt;LSTag Type="Status" Tooltip="DAMAGE_REDUCTION"&gt;Damage Reduction&lt;/LSTag&gt; is active, you halve the damage of incoming &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hits&lt;/LSTag&gt;.</content>
 	<content contentuid="ha0b4f218g3fbfg44c8gb871g7508b6e84444" version="2">Deflective Blows: Shield Bash</content>
 	<content contentuid="h1e2b5e63ga607g41d7gb85cg361a99036ec6" version="2">When an enemy fails to damage you with a melee attack, bash them with your shield, forcing them to succeed a Strength based &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; or fall &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;, taking [1] in the process.</content>
 	<content contentuid="h56473724ga6e4g4490gb397g1f83bfweapon" version="2">Deflective Blows: Retaliatory Strike</content>
@@ -1883,13 +1885,13 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="hcb951227gdfa5g42f8g931cg154dac597e5f" version="1">No &lt;LSTag Tooltip="Thrown"&gt;Throwing&lt;/LSTag&gt; weapon equipped.&lt;br&gt;</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600001" version="1">Battle High</content>
-	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000a" version="3">While below 75% of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, you add your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to your weapons base damage.</content>
+	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000a" version="3">While below 75% of your total &lt;LSTag Tooltip="HitPoints"&gt;Hit Points&lt;/LSTag&gt;, you add your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to your weapons damage.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600002" version="1">Dazing Strikes</content>
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000b" version="3">When dealing damage with a weapon, you potentially &lt;LSTag Type="Status" Tooltip="DAZED"&gt;Daze&lt;/LSTag&gt; your target for one turn.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600003" version="1">Backstabber</content>
-	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000c" version="3">While damaging an enemy or item from behind with a weapon, you add your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to your damage roll.</content>
+	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000c" version="3">While damaging an enemy or item from behind with a weapon, you add your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt; to your weapon's damage roll.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600004" version="1">Disarming Chain</content>
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000d" version="3">Upon rolling a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt;, you potentially force your target to drop the weapons that they are holding.</content>
@@ -1898,7 +1900,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000e" version="3">When dealing damage with a melee weapon, you deal additional damage equal to your &lt;LSTag Tooltip="ProficiencyBonus"&gt;Proficiency Bonus&lt;/LSTag&gt;, however your &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; are reduced by the same amount. This can be toggled at any time.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600006" version="1">Throwing Expertise</content>
-	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000f" version="3">Once per turn, you may throw your javeline. Afterwards, it will return to you. Additionally, you may &lt;LSTag Type="Spell" Tooltip="Throw_Throw"&gt;Throw&lt;/LSTag&gt; objects and creatures as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;. This can be toggled at any time.</content>
+	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000f" version="3">You may throw your javelin at any time as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;. Afterwards, it will return to you. Additionally, you may &lt;LSTag Type="Spell" Tooltip="Throw_Throw"&gt;Throw&lt;/LSTag&gt; objects and creatures as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;. This can be toggled at any time.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600007" version="1">All in the Wrist</content>
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000g" version="3">When dealing damage with a weapon, you potentially inflict a &lt;LSTag Type="Status" Tooltip="HINDERED"&gt;Weak Grip&lt;/LSTag&gt; upon your target for one turn.</content>
@@ -1912,7 +1914,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000i" version="3">When damaging a &lt;LSTag Type="Status" Tooltip="DAZED"&gt;Dazed&lt;/LSTag&gt; creature, the number you need in order to roll a &lt;LSTag Tooltip="CriticalHit"&gt;Critical Hit&lt;/LSTag&gt; is reduced by 1.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600010" version="1">Piercing Strikes</content>
-	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000j" version="3">Your weapons deal an additional [1].</content>
+	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000j" version="3">Your melee weapon deals an additional [1].</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600011" version="1">Defensive Leverage</content>
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000k" version="3">Gain a +2 bonus to your &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt; while &lt;LSTag Type="Passive" Tooltip="FreeHandling"&gt;Free Handling&lt;/LSTag&gt;.</content>
@@ -1957,7 +1959,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000w" version="3">When dealing damage with a weapon, you potentially force your target &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600024" version="1">Blade Weaver</content>
-	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000x" version="3">Once per turn, as a free action, you may strike with this weapon's haft.</content>
+	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000x" version="3">Once per turn, as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt;, you may strike with this weapon's haft.</content>
 
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb600025" version="1">Opportune Stopping Power</content>
 	<content contentuid="8fb2fdabe5824cec92bf151467230bb60000y" version="3">Making an &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attack&lt;/LSTag&gt; with a weapon will immobilize your target.</content>
@@ -1979,7 +1981,7 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="d273c2a6f9f24f73b755b9c0092eb9fa0000d" version="3">You may make single target, basic &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt; as a &lt;LSTag Type="ActionResource" Tooltip="BonusActionPoint"&gt;Bonus Action&lt;/LSTag&gt; at the expense of firing with &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt;. This can be toggled at any time.</content>
 
 	<content contentuid="d273c2a6f9f24f73b755b9c0092eb9fa00005" version="1">Draw Strength</content>
-	<content contentuid="d273c2a6f9f24f73b755b9c0092eb9fa0000e" version="3">You add your &lt;LSTag Tooltip="AbilityModifier"&gt;Strength Modifier&lt;/LSTag&gt; to the damage you deal with all &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt;.</content>
+	<content contentuid="d273c2a6f9f24f73b755b9c0092eb9fa0000e" version="3">You add your &lt;LSTag Tooltip="AbilityModifier"&gt;Strength Modifier&lt;/LSTag&gt; to the damage you deal with &lt;LSTag Tooltip="RangedWeaponAttack"&gt;Ranged Weapon Attacks&lt;/LSTag&gt;.</content>
 
 	<content contentuid="d273c2a6f9f24f73b755b9c0092eb9fa00006" version="1">Abracadabra</content>
 	<content contentuid="d273c2a6f9f24f73b755b9c0092eb9fa0000f" version="3">Your &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; made with Spells and &lt;LSTag Tooltip="Cantrip"&gt;Cantrips&lt;/LSTag&gt;, as well as your &lt;LSTag Tooltip="DifficultyClass"&gt;Difficulty Class&lt;/LSTag&gt;, are both increased by [1].</content>
@@ -1993,8 +1995,8 @@ So long as the affected creature is not &lt;LSTag Type="Status" Tooltip="DOWNED_
 	<content contentuid="h4d0c77c3g56aag4077g80c4g3bkjdsiff6d8" version="1">Buffs applied to this summon due to the passive effects of their summoner.</content>
 	<content contentuid="h197f62bbgd1ddg4436g90df5s6s5d4f56f45" version="1">&lt;LSTag Type="Image" Info="SoftWarning"/&gt; This passive effect also applies to any creatures that you summon.</content>
 
-	<content contentuid="h7b5cbdbfg05acg4158ga1eeg382c44ffsick" version="1">For the Horde!</content>
-	<content contentuid="hefa4f2d8g4c9cg4d67gbb72g918e773esick" version="1">Horde-Based summons are not affected by all passives and boosts. In addition, they may be individually automated by through the &lt;LSTag Type="Spell" Tooltip="Shout_AssignAI_Summons_Horde"&gt;Relinquish Control&lt;/LSTag&gt; container.</content>
+	<content contentuid="h7b5cbdbfg05acg4158ga1eeg382c44ffsick" version="1">Horde-Based Summon</content>
+	<content contentuid="hefa4f2d8g4c9cg4d67gbb72g918e773esick" version="1">Horde-Based summons are summoned creatures who are effective due to their great numbers, rather than being effective on their own. They are not affected by all passives and boosts.</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">ON SAVE EVENTS</content>
 

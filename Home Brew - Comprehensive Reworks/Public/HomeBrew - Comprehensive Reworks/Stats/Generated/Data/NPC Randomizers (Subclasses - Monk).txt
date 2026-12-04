@@ -435,7 +435,7 @@ data "TickType" "StartTurn"
 data "RemoveConditions" "Party(context.Source) and not HasPassive('NPCConcentration_End', context.Source)"
 data "RemoveEvents" "OnApply;OnTurn;OnMove"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;IgnoreResting;ApplyToDead"
-data "Passives" "Unlock_OpenHandTechniques;Weaponized_Fists;Unlock_StunningStrikes;Manifestation_Display;Unlock_KiResonation"
+data "Passives" "Unlock_OpenHandTechniques;Weaponized_Fists;Unlock_StunningStrikes;Manifestation_Display;Unlock_KiResonation;Ki_Resonation"
 
 new entry "APPLY_OPENHAND_11"
 type "StatusData"
@@ -449,7 +449,7 @@ data "TickType" "StartTurn"
 data "RemoveConditions" "Party(context.Source) and not HasPassive('NPCConcentration_End', context.Source)"
 data "RemoveEvents" "OnApply;OnTurn;OnMove"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;IgnoreResting;ApplyToDead"
-data "Passives" "Unlock_OpenHandTechniques;Weaponized_Fists;Unlock_StunningStrikes;Manifestation_Display;Unlock_KiResonation;Dance_Macabre"
+data "Passives" "Unlock_OpenHandTechniques;Weaponized_Fists;Unlock_StunningStrikes;Manifestation_Display;Unlock_KiResonation;Ki_Resonation;Dance_Macabre"
 
 <!----------------------------------------------------------------------------------------------------SUBCLASS 5---------------------------------------------------------------------------------------------------->
 

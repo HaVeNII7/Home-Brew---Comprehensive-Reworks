@@ -2884,7 +2884,7 @@
         <node id="Progression">
 					<attribute id="Level" type="uint8" value="5" />
 					<attribute id="Name" type="LSString" value="SwordsCollege" />
-					<attribute id="PassivesAdded" type="LSString" value="InspirationalBlows" />
+					<attribute id="PassivesAdded" type="LSString" value="Performative_Edge" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="Selectors" type="LSString" value="SelectSpells(ffad33d2-e725-4655-ba80-0bc91e8002b3,1,0,BardCantrips);SelectSpells(4f8a545f-2a42-490b-a008-7276d5186b0a,1,1,BardSpells)" />
 					<attribute id="TableUUID" type="guid" value="68f61c89-be48-41aa-acb6-2f3bd15303c7" />
@@ -2901,7 +2901,7 @@
         <node id="Progression">
 					<attribute id="Level" type="uint8" value="7" />
 					<attribute id="Name" type="LSString" value="SwordsCollege" />
-					<attribute id="PassivesAdded" type="LSString" value="Performative_Edge" />
+					<attribute id="PassivesAdded" type="LSString" value="InspirationalBlows" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="Selectors" type="LSString" value="SelectSpells(4f8a545f-2a42-490b-a008-7276d5186b0a,1,1,BardSpells)" />
 					<attribute id="TableUUID" type="guid" value="68f61c89-be48-41aa-acb6-2f3bd15303c7" />
@@ -7142,6 +7142,7 @@
         <node id="Progression">
 					<attribute id="Level" type="uint8" value="9" />
 					<attribute id="Name" type="LSString" value="OpenHand" />
+					<attribute id="PassivesAdded" type="LSString" value="Ki_Resonation" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="Selectors" type="LSString" value="AddSpells(0ffe7be9-d826-42d7-b59e-d1924ad28ffc)" />
 					<attribute id="TableUUID" type="guid" value="5a9bf488-fda7-4e49-a3fa-e0aad24fbf43" />
@@ -8323,7 +8324,7 @@
 					<attribute id="UUID" type="guid" value="d0f159a6-8f2b-4b4b-81b8-f035ccd68d6c" />
 					</node>
 
-<!--PALADIN (RUNIC MYSTFIRE)-->
+<!--PALADIN (RUNIC MYSTFLAME)-->
 
         <node id="Progression">
 					<attribute id="Level" type="uint8" value="1" />
@@ -8609,7 +8610,7 @@
 					<attribute id="Boosts" type="LSString" value="Proficiency(HB_Ranger);Proficiency(LightArmor);Proficiency(MediumArmor);Proficiency(HeavyArmor);Proficiency(Shields);Proficiency(SimpleWeapons);Proficiency(MartialWeapons);ActionResource(GreaterAttunement,1,0);ActionResource(Attunement,13,0);ActionResource(NaturalRecoveryPoint,1,0);ActionResource(SpellSlot,2,1)" />
 					<attribute id="Level" type="uint8" value="1" />
 					<attribute id="Name" type="LSString" value="Ranger" />
-					<attribute id="PassivesAdded" type="LSString" value="Proficiency_Passives;Personality_Ranger;CompanionsBond;Nimble_Movement;Ranger_ArrowContainer" />
+					<attribute id="PassivesAdded" type="LSString" value="Proficiency_Passives;Personality_Ranger;CompanionsBond;Nimble_Movement_Ranger;Ranger_ArrowContainer" />
 					<attribute id="ProgressionType" type="uint8" value="0" />
 					<attribute id="Selectors" type="LSString" value="SelectPassives(4607f9c7-335c-443f-b075-a3f068c20a0d,1,Archetypes);SelectPassives(15eff335-46df-4268-9eea-aabcb6c13025,1,Traits);SelectPassives(90ef5746-b90d-4c75-a0a0-9ff4e6b63597,1,Diety);SelectPassives(cf44a7c1-3fcb-4fb6-8624-45dd433c11b1,1,Personality);SelectSkills(f974ebd6-3725-4b90-bb5c-2b647d41615d,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,3,1);SelectSpells(ffad33d2-e725-4655-ba80-0bc91e8002b3,2,0,Cantrips);SelectSpells(4174e244-89fb-46f8-a953-c73cad0a8c56,1,0,Spells);SelectPassives(20a80074-ba3e-412d-8f2d-ca3ea234cb94,1,FrontierBallistics)" />
 					<attribute id="TableUUID" type="guid" value="8f068974-ed32-43fc-a9d9-028be1c01a9c" />
@@ -8644,7 +8645,7 @@
 					<attribute id="Boosts" type="LSString" value="Proficiency(HB_Ranger);ActionResource(Attunement,1,0);ActionResource(NaturalRecoveryPoint,1,0);ActionResource(SpellSlot,2,1)" />
 					<attribute id="Level" type="uint8" value="1" />
 					<attribute id="Name" type="LSString" value="Ranger" />
-					<attribute id="PassivesAdded" type="LSString" value="CompanionsBond;Nimble_Movement;Ranger_ArrowContainer;MultiClassSpellSlotsFix" />
+					<attribute id="PassivesAdded" type="LSString" value="CompanionsBond;Nimble_Movement_Ranger;Ranger_ArrowContainer;MultiClassSpellSlotsFix" />
 					<attribute id="ProgressionType" type="uint8" value="0" />
 					<attribute id="Selectors" type="LSString" value="SelectSpells(ffad33d2-e725-4655-ba80-0bc91e8002b3,2,0,Cantrips);SelectSpells(4174e244-89fb-46f8-a953-c73cad0a8c56,1,0,Spells);SelectPassives(20a80074-ba3e-412d-8f2d-ca3ea234cb94,1,FrontierBallistics)" />
 					<attribute id="TableUUID" type="guid" value="8f068974-ed32-43fc-a9d9-028be1c01a9c" />
@@ -8678,7 +8679,7 @@
 					<attribute id="Boosts" type="LSString" value="Proficiency(LightArmor);Proficiency(MediumArmor);Proficiency(HeavyArmor);Proficiency(Shields);Proficiency(SimpleWeapons);Proficiency(MartialWeapons);ActionResource(GreaterAttunement,1,0);ActionResource(Attunement,13,0);ActionResource(NaturalRecoveryPoint,1,0);ActionResource(SpellSlot,2,1)" />
 					<attribute id="Level" type="uint8" value="1" />
 					<attribute id="Name" type="LSString" value="NPC_Ranger" />
-					<attribute id="PassivesAdded" type="LSString" value="NPC_Ranger_Subclass;NPCConcentration_End;RangerNPC_Summon_Enabler;CompanionsBond;Nimble_Movement" />
+					<attribute id="PassivesAdded" type="LSString" value="NPC_Ranger_Subclass;NPCConcentration_End;RangerNPC_Summon_Enabler;CompanionsBond;Nimble_Movement_Ranger" />
 					<attribute id="ProgressionType" type="uint8" value="0" />
 					<attribute id="Selectors" type="LSString" value="AddSpells(93ba8d5f-e25a-40d6-ab25-a19af93130c7)" />
 					<attribute id="TableUUID" type="guid" value="f0ede459-8b86-48fd-ac11-4432573566a5" />
@@ -9124,7 +9125,7 @@
         <node id="Progression">
 					<attribute id="Level" type="uint8" value="3" />
 					<attribute id="Name" type="LSString" value="GloomStalker" />
-					<attribute id="PassivesAdded" type="LSString" value="GloomstalkersDeceit" />
+					<attribute id="PassivesAdded" type="LSString" value="KillersAlacrity" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="TableUUID" type="guid" value="caa60bb8-8ca3-4871-b034-e10a6bc8ca29" />
 					<attribute id="UUID" type="guid" value="38240899-8a43-43e4-927c-9dd0d2fa0a50" />
@@ -9139,7 +9140,7 @@
         <node id="Progression">
 					<attribute id="Level" type="uint8" value="5" />
 					<attribute id="Name" type="LSString" value="GloomStalker" />
-					<attribute id="PassivesAdded" type="LSString" value="KillersAlacrity" />
+					<attribute id="PassivesAdded" type="LSString" value="GloomstalkersDeceit" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="TableUUID" type="guid" value="caa60bb8-8ca3-4871-b034-e10a6bc8ca29" />
 					<attribute id="UUID" type="guid" value="0593eba5-10a2-42a7-a5be-260cae52b0e0" />
@@ -10016,7 +10017,7 @@
 					<attribute id="Boosts" type="LSString" value="ActionResource(SpellSlot,2,2)" />
 					<attribute id="Level" type="uint8" value="5" />
 					<attribute id="Name" type="LSString" value="ArcaneTrickster" />
-					<attribute id="PassivesAdded" type="LSString" value="TrickoftheLight" />
+					<attribute id="PassivesAdded" type="LSString" value="EtherealCaster" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="Selectors" type="LSString" value="SelectSpells(ffad33d2-e725-4655-ba80-0bc91e8002b3,1,0,Cantrips);SelectSpells(8e57e7e8-af23-4621-a64a-3cf34b57676c,1,1,Spells)" />
 					<attribute id="TableUUID" type="guid" value="7205dbe2-5eef-4cd6-ad7f-45b3dc254f78" />
@@ -10034,7 +10035,7 @@
 					<attribute id="Boosts" type="LSString" value="ActionResource(SpellSlot,2,2)" />
 					<attribute id="Level" type="uint8" value="7" />
 					<attribute id="Name" type="LSString" value="ArcaneTrickster" />
-					<attribute id="PassivesAdded" type="LSString" value="EtherealCaster" />
+					<attribute id="PassivesAdded" type="LSString" value="TrickoftheLight" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="Selectors" type="LSString" value="SelectSpells(4f8a545f-2a42-490b-a008-7276d5186b0a,1,0,Spells)" />
 					<attribute id="TableUUID" type="guid" value="7205dbe2-5eef-4cd6-ad7f-45b3dc254f78" />
@@ -10120,7 +10121,7 @@
         <node id="Progression">
 					<attribute id="Level" type="uint8" value="5" />
 					<attribute id="Name" type="LSString" value="Assassin" />
-					<attribute id="PassivesAdded" type="LSString" value="MarkedforBlood" />
+					<attribute id="PassivesAdded" type="LSString" value="MarkedforBlood;MarkedforBlood_Kill" />
 					<attribute id="ProgressionType" type="uint8" value="1" />
 					<attribute id="TableUUID" type="guid" value="43c75b78-757b-4875-9932-427bc95278a0" />
 					<attribute id="UUID" type="guid" value="01adfdb6-6c5e-4c4d-aea2-05bc6c8339a1" />

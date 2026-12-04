@@ -8,7 +8,6 @@ data "ValueOverride" "500"
 data "Rarity" "Rare"
 data "PassivesOnEquip" "ARM_Medium_Constitution;ARM_Medium_Constitution_2;ARM_Medium_Charisma;ARM_Medium_Charisma_2;MAG_Githborn_MagicEating_HalfPlate_Passive"
 data "Unique" "1"
-data "ArmorClass" "15"
 data "UseCosts" "ReactionActionPoint:1;Attunement:2"
 data "StatusOnEquip" "ARM_MEDIUM_TECHNICAL;ATTUNEMENT2"
 

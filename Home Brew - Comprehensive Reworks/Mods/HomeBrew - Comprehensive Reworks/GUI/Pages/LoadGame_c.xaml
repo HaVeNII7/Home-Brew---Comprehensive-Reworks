@@ -378,22 +378,22 @@
 
                         <!-- HB: exact automatic titles use Honour Mode, not engine internal SingleSave. -->
                         <DataTrigger Binding="{Binding Title}" Value="SingleSave">
-                            <Setter TargetName="TitleName" Property="Text" Value="Honour Mode"/>
+                            <Setter TargetName="TitleName" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Title}" Value="Single Save">
-                            <Setter TargetName="TitleName" Property="Text" Value="Honour Mode"/>
+                            <Setter TargetName="TitleName" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Title}" Value="HonourMode">
-                            <Setter TargetName="TitleName" Property="Text" Value="Honour Mode"/>
+                            <Setter TargetName="TitleName" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Title.Str}" Value="SingleSave">
-                            <Setter TargetName="TitleName" Property="Text" Value="Honour Mode"/>
+                            <Setter TargetName="TitleName" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Title.Str}" Value="Single Save">
-                            <Setter TargetName="TitleName" Property="Text" Value="Honour Mode"/>
+                            <Setter TargetName="TitleName" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Title.Str}" Value="HonourMode">
-                            <Setter TargetName="TitleName" Property="Text" Value="Honour Mode"/>
+                            <Setter TargetName="TitleName" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
                         </DataTrigger>
 
                         <!-- Never replace the native Quicksave / Autosave type and index. -->
@@ -604,22 +604,22 @@
             <!-- The same exact engine-only title aliases used by the save-list
                  row must also normalize the large selected-save heading. -->
             <DataTrigger Binding="{Binding SelectedSave.Title}" Value="SingleSave">
-                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="Honour Mode"/>
+                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding SelectedSave.Title}" Value="Single Save">
-                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="Honour Mode"/>
+                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding SelectedSave.Title}" Value="HonourMode">
-                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="Honour Mode"/>
+                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding SelectedSave.Title.Str}" Value="SingleSave">
-                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="Honour Mode"/>
+                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding SelectedSave.Title.Str}" Value="Single Save">
-                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="Honour Mode"/>
+                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding SelectedSave.Title.Str}" Value="HonourMode">
-                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="Honour Mode"/>
+                <Setter TargetName="SelectedSaveTitle" Property="Text" Value="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00001', Converter={StaticResource TranslatedStringConverter}}"/>
             </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

@@ -1,3 +1,5 @@
+local HB_UILoc = Ext.Require("Shared/HB_UILocalization.lua")
+local HB_DifficultyPresets = Ext.Require("Client/CustomDifficultyPresets.lua")
 local REPORT = "HomeBrew/Diagnostics/HB_DifficultyMenu_Diagnostics.txt"
 local function SaveReport(text)
     if Ext.IO and Ext.IO.SaveFile then pcall(Ext.IO.SaveFile, REPORT, text) end
@@ -67,6 +69,82 @@ local HB_mcmCampaignConfirmed=false
 local HB_activeGameSession=false
 local HB_mcmAccessApplied=nil
 local HB_MCM_ACCESS_SETTING="hb_mcm_campaign_active"
+-- The native pause-menu sends edits to the authoritative server. The server
+-- returns its final applied MCM snapshot through the existing choice channel;
+-- update only known difficulty fields locally, without emitting MCM edits.
+local HB_mcmSnapshotPending=nil
+local HB_mcmSnapshotRetries=0
+local HB_mcmSnapshotNextRetry=0
+local HB_mcmSnapshotFields={}
+for _,category in ipairs(HB_CustomCatalog) do
+    for _,field in ipairs(category.settings) do
+        HB_mcmSnapshotFields[field.id]=field
+    end
+end
+local function HB_ValidMCMSnapshot(settings,choiceState)
+    if type(settings)~="table" then return false end
+    local preset=settings.hb_difficulty_preset
+    local known=false
+    for _,name in ipairs(HB_MCM_names) do
+        if preset==name then known=true;break end
+    end
+    if not known or (choiceState:sub(1,2)=="L|" and choiceState:sub(3)~=preset) then
+        return false
+    end
+    local count=0
+    for id,value in pairs(settings) do
+        count=count+1
+        if count>65 then return false end
+        if id~="hb_difficulty_preset" then
+            local field=HB_mcmSnapshotFields[id]
+            if not field then return false end
+            if field.kind=="checkbox" then
+                if type(value)~="boolean" then return false end
+            elseif field.kind=="slider_int" then
+                if type(value)~="number" or value~=math.floor(value)
+                    or value<field.min or value>field.max then return false end
+            elseif field.kind=="enum" then
+                local valid=false
+                if type(value)=="string" then
+                    for _,name in ipairs(field.choices) do
+                        if value==name then valid=true;break end
+                    end
+                end
+                if not valid then return false end
+            else return false end
+        end
+    end
+    return true
+end
+local function HB_ApplyServerMCMSettings()
+    if not HB_mcmSnapshotPending or not HB_activeGameSession
+        or not HB_mcmCampaignConfirmed then return end
+    if not (MCM and MCM.Get and MCM.Set) then return end
+    local allGood=true
+    -- A matching readback is a no-op: avoid unnecessary MCM profile writes.
+    -- No MCM_Setting_Saved event, so the server neither reapplies the preset
+    -- nor interprets a local UI refresh as a fresh Custom or Single Save edit.
+    for id,value in pairs(HB_mcmSnapshotPending) do
+        local readOK,current=pcall(MCM.Get,id)
+        if not readOK or current~=value then
+            local wrote,result=pcall(MCM.Set,id,value,nil,false)
+            local verified,actual=pcall(MCM.Get,id)
+            if not wrote or result==false or not verified or actual~=value then
+                allGood=false
+            end
+        end
+    end
+    if allGood then
+        HB_mcmSnapshotPending=nil
+        HB_mcmSnapshotRetries=0
+    else
+        HB_mcmSnapshotRetries=HB_mcmSnapshotRetries+1
+        if HB_mcmSnapshotRetries>=6 then
+            HB_Trace("authoritative MCM setting refresh failed after bounded retries")
+            HB_mcmSnapshotPending=nil
+        end
+    end
+end
 local function HB_ApplyMCMAccess()
     if not (MCM and MCM.Get and MCM.Set) then return end
     if HB_mcmAccessApplied==HB_mcmCampaignConfirmed then return end
@@ -95,6 +173,9 @@ local function HB_InvalidateMCMAccess()
     HB_mcmAccessApplied=nil
     HB_mcmChoicesState="N"
     HB_mcmChoicesLastApplied=nil
+    HB_mcmSnapshotPending=nil
+    HB_mcmSnapshotRetries=0
+    HB_mcmSnapshotNextRetry=0
     HB_ApplyMCMAccess()
 end
 local function HB_ApplyMCMChoiceState()
@@ -136,8 +217,21 @@ HB_MCMChoiceChannel:SetHandler(function(data)
         HB_mcmCampaignConfirmed=(payload~="N")
         HB_mcmAccessApplied=nil
         HB_mcmChoicesLastApplied=nil
+        if payload=="N" then
+            HB_mcmSnapshotPending=nil
+            HB_mcmSnapshotRetries=0
+        end
         HB_ApplyMCMAccess()
         HB_ApplyMCMChoiceState()
+        -- Ignore stale pre-session and front-end replies. The settings must
+        -- come from a valid server campaign state and a known field catalog.
+        if HB_activeGameSession and HB_mcmCampaignConfirmed
+            and HB_ValidMCMSnapshot(data.Settings,payload) then
+            HB_mcmSnapshotPending=data.Settings
+            HB_mcmSnapshotRetries=0
+            HB_mcmSnapshotNextRetry=0
+            HB_ApplyServerMCMSettings()
+        end
 end)
 local function HB_RequestMCMChoiceState()
     -- Avoid issuing network sends from the front-end before the host has
@@ -174,14 +268,20 @@ HB_InvalidateMCMAccess()
 local HB_mcmAccessNextRetry=0
 if Ext.Events.Tick and Ext.Timer and Ext.Timer.MonotonicTime then
     Ext.Events.Tick:Subscribe(function()
-        -- This state is already an authoritative early-return inside
-        -- HB_ApplyMCMAccess(). Once synchronized, skip even the idle clock
-        -- read. Session/menu/MCM changes invalidate the flag as before.
-        if HB_mcmAccessApplied==HB_mcmCampaignConfirmed then return end
+        -- Keep both optional MCM operations bounded. Neither polls UI state
+        -- once it has read back the desired setting values.
+        if HB_mcmAccessApplied==HB_mcmCampaignConfirmed
+            and not HB_mcmSnapshotPending then return end
         local now=Ext.Timer.MonotonicTime()
-        if now<HB_mcmAccessNextRetry then return end
-        HB_mcmAccessNextRetry=now+1500
-        HB_ApplyMCMAccess()
+        if HB_mcmAccessApplied~=HB_mcmCampaignConfirmed
+            and now>=HB_mcmAccessNextRetry then
+            HB_mcmAccessNextRetry=now+1500
+            HB_ApplyMCMAccess()
+        end
+        if HB_mcmSnapshotPending and now>=HB_mcmSnapshotNextRetry then
+            HB_mcmSnapshotNextRetry=now+1500
+            HB_ApplyServerMCMSettings()
+        end
     end)
 end
 local HB_assetSent = nil
@@ -595,7 +695,8 @@ if browserAvailable then
         HB_Native = { Type = "Object" }, HB_CanApply = { Type = "Bool" },
         HB_UnavailableText = { Type = "String" },
     })
-    Ext.UI.RegisterType(BROWSER, {
+    HB_DifficultyPresets.RegisterRow()
+    local browserFields = {
         HB_ViewToken = { Type = "String" },
         HB_Presets = { Type = "Collection" }, HB_Ready = { Type = "Bool", Notify = true },
         HB_CustomOnly = { Type = "Bool", Notify = true },
@@ -665,7 +766,9 @@ if browserAvailable then
         HB_ShowMCMControls = { Type = "Bool", Notify = true },
         HB_ShowCustomMCM = { Type = "Bool", Notify = true },
         HB_SelectedIndex = { Type = "Int32", Notify = true },
-    })
+    }
+    for name,field in pairs(HB_DifficultyPresets.Fields()) do browserFields[name]=field end
+    Ext.UI.RegisterType(BROWSER, browserFields)
     end)
     if not registered then
         lastFailure = tostring(reason)
@@ -725,10 +828,10 @@ local function SyncCustomView(view)
             end
         end
     end
-    local mirror = FindControl(view.Widget, "HB_CustomViewMode")
-    if mirror and Read(mirror, "IsChecked") ~= vm.HB_InCustomView then mirror.IsChecked = vm.HB_InCustomView end
-    local customOnly = FindControl(view.Widget, "HB_CustomOnlyView")
-    if customOnly and Read(customOnly, "IsChecked") ~= vm.HB_CustomOnly then customOnly.IsChecked = vm.HB_CustomOnly end
+    -- Both hidden toggle buttons are already bound by the native XAML
+    -- HB_Ready trigger (HB_InCustomView/HB_CustomOnly).  Do not access
+    -- IsChecked through Lua: Noesis exposes it as Nullable<Bool>, which the
+    -- Script Extender v33 UI bridge cannot parse and logs on every refresh.
 end
 
 local function SelectOpeningCard(view)
@@ -867,7 +970,7 @@ local function HB_CustomStoreVisible(view)
         st.pending[f.id]=value
         local shown=vm.HB_CustomSettings[st.setting or 1]
         if shown then
-            shown.Display=type(value)=="boolean" and (value and "On" or "Off") or tostring(value)
+            shown.Display=type(value)=="boolean" and HB_UILoc(value and "On" or "Off") or HB_UILoc(tostring(value))
         end
         if f.kind=="checkbox" then HB_CustomUpdateAvailability(view) end
     end
@@ -882,10 +985,10 @@ local function HB_CustomFillSettings(view)
     if cat then
         for _,field in ipairs(cat.settings) do
             local item=Ext.UI.Instantiate(CUSTOM_SETTING)
-            item.Name=field.name
+            item.Name=HB_UILoc(field.name)
             local value=st.pending[field.id]
             if value==nil then value=HB_CustomReadValue(field) end
-            item.Display=type(value)=="boolean" and (value and "On" or "Off") or tostring(value or "")
+            item.Display=type(value)=="boolean" and HB_UILoc(value and "On" or "Off") or HB_UILoc(tostring(value or ""))
             item.Disabled=field.kind=="slider_int" and not HB_CustomSliderActive(field,st.pending) or false
             vm.HB_CustomSettings[#vm.HB_CustomSettings+1]=item
         end
@@ -908,11 +1011,11 @@ local function HB_CustomLoadField(view)
     else
         vm.HB_CustomSliderEnabled=true
     end
-    vm.HB_CustomSelectedTitle=field and field.name or ""
-    vm.HB_CustomSelectedDescription=field and field.description or ""
+    vm.HB_CustomSelectedTitle=field and HB_UILoc(field.name) or ""
+    vm.HB_CustomSelectedDescription=field and HB_UILoc(field.description) or ""
     if st.readOnly then
         local value=field and st.pending[field.id]
-        vm.HB_CustomReadOnlyValue=type(value)=="boolean" and (value and "On" or "Off") or tostring(value or "")
+        vm.HB_CustomReadOnlyValue=type(value)=="boolean" and HB_UILoc(value and "On" or "Off") or HB_UILoc(tostring(value or ""))
     end
     if field then
         local v=st.pending[field.id]
@@ -925,7 +1028,7 @@ local function HB_CustomLoadField(view)
         elseif field.kind=="enum" then
             local index=1
             for i,choice in ipairs(field.choices) do if choice==v then index=i;break end end
-            st.enumIndex=index; vm.HB_CustomEnumName=field.choices[index]
+            st.enumIndex=index; vm.HB_CustomEnumName=HB_UILoc(field.choices[index])
         end
     end
     st.refreshing=false
@@ -972,13 +1075,13 @@ local function HB_CustomStart(view, detailsPreset)
     local vm=view.Browser
     vm.HB_CustomDetailMode=st.readOnly
     vm.HB_CustomEditMode=not st.readOnly
-    vm.HB_CustomDialogTitle=st.readOnly and ("Difficulty Details - "..detailsPreset) or "Custom Difficulty Settings"
-    vm.HB_CustomDialogHelp=st.readOnly and "Values are based on your currently selected difficulty preset. Select \"Custom\" to manually adjust each value."
-        or "Choose a category and setting, then adjust its value. Confirm saves all changes."
-    vm.HB_CustomCloseLabel=st.readOnly and "Back" or "Cancel"
+    vm.HB_CustomDialogTitle=st.readOnly and HB_UILoc("Difficulty Details - [1]", detailsPreset) or HB_UILoc("Custom Difficulty Settings")
+    vm.HB_CustomDialogHelp=st.readOnly and HB_UILoc("Values are based on your currently selected difficulty preset. Select \"Custom\" to manually adjust each value.")
+        or HB_UILoc("Choose a category and setting, then adjust its value. Confirm saves all changes.")
+    vm.HB_CustomCloseLabel=st.readOnly and HB_UILoc("Back") or HB_UILoc("Cancel")
     for i=#vm.HB_CustomCategories,1,-1 do vm.HB_CustomCategories[i]=nil end
     for _,cat in ipairs(HB_CustomCatalog) do
-        local item=Ext.UI.Instantiate(CUSTOM_CATEGORY);item.Name=cat.name
+        local item=Ext.UI.Instantiate(CUSTOM_CATEGORY);item.Name=HB_UILoc(cat.name)
         vm.HB_CustomCategories[#vm.HB_CustomCategories+1]=item
     end
     vm.HB_CustomCategoryIndex=0
@@ -1058,10 +1161,11 @@ local function BindBrowser(state, widget, context, presets)
         end
         -- Custom editing can be staged on the front end; Confirm writes it to
         -- an asset-scoped handoff, which the server verifies after new-game creation.
+        local currentPreset = vm.HB_ShowMCMControls and CurrentMCMPreset()
         vm.HB_ShowCustomMCM = vm.HB_ShowMCMControls and vm.HB_AllowMCM
-            and CurrentMCMPreset()=="Custom"
+            and currentPreset=="Custom"
         vm.HB_ShowPresetDetails = vm.HB_ShowMCMControls
-            and HB_PresetDetails.Presets[CurrentMCMPreset()]~=nil
+            and HB_PresetDetails.Presets[currentPreset]~=nil
         if #vm.HB_MCMPresets==0 then
             for _,name in ipairs(HB_MCM_names) do
                 local row=Ext.UI.Instantiate(MCM_ITEM)
@@ -1137,6 +1241,16 @@ local function BindBrowser(state, widget, context, presets)
         end
         if state.MainHandlersKey ~= handlerToken then
           state.MainHandlersKey = handlerToken
+          HB_DifficultyPresets.Bind(vm,function(callback)
+              -- Resolve the native UI again on each actual button press.
+              if state.BrowserKey~=handlerToken or states["main-menu"]~=state then return end
+              local current,native=HB_FreshMainMenuPanel()
+              if not current or not native then current,native=state.ActiveWidget,state.ActiveContext end
+              local currentHost=FindControl(current,"HB_DifficultyBrowserHost")
+              local live=Read(currentHost,"DataContext")
+              if Read(live,"HB_ViewToken")~=handlerToken then return end
+              callback(LiveView(state,current,native,currentHost,live))
+          end,HB_UILoc)
           HB_NewGameAudit("main-menu difficulty commands bound to live native widget")
           vm.HB_OpenMCM:SetHandler(function()
             HB_NewGameAudit("main-menu Adjust Difficulty pressed handler="..tostring(handlerToken)
@@ -1383,9 +1497,11 @@ local function BindBrowser(state, widget, context, presets)
         end
         existing.HB_ShowMCMControls = Read(context, "IsMainMenu") == false and Read(context, "IsHost") ~= false
         existing.HB_AllowMCM = Read(host, "Tag") ~= "SingleSave"
-        existing.HB_ShowCustomMCM = existing.HB_ShowMCMControls and existing.HB_AllowMCM and CurrentMCMPreset()=="Custom"
+        -- One live MCM read per refresh, shared by both presentation flags.
+        local currentPreset = existing.HB_ShowMCMControls and CurrentMCMPreset()
+        existing.HB_ShowCustomMCM = existing.HB_ShowMCMControls and existing.HB_AllowMCM and currentPreset=="Custom"
         existing.HB_ShowPresetDetails = existing.HB_ShowMCMControls
-            and HB_PresetDetails.Presets[CurrentMCMPreset()]~=nil
+            and HB_PresetDetails.Presets[currentPreset]~=nil
         local view = LiveView(state, widget, context, host, existing)
         if existing.HB_CustomOverlayOpen and HB_ReconcileCustomSelection then
             HB_ReconcileCustomSelection(view)
@@ -1441,6 +1557,7 @@ local function BindBrowser(state, widget, context, presets)
     local vm = Ext.UI.Instantiate(BROWSER)
     local key = HB_NewViewId()
     vm.HB_ViewToken = key
+    HB_DifficultyPresets.Bind(vm,function(callback) WithLiveBrowser(key,callback) end,HB_UILoc)
     if state.BrowserKey then
         HB_Trace("rebuilding difficulty browser: previous="..state.BrowserKey
             .." host-token="..tostring(existingKey)
@@ -1457,17 +1574,17 @@ local function BindBrowser(state, widget, context, presets)
     vm.HB_CustomOnly = false
     vm.HB_ShowMCMControls = Read(context, "IsMainMenu")==false and Read(context,"IsHost")~=false
     vm.HB_AllowMCM = Read(host, "Tag") ~= "SingleSave"
-    vm.HB_ShowCustomMCM = vm.HB_ShowMCMControls and vm.HB_AllowMCM and CurrentMCMPreset()=="Custom"
-    vm.HB_ShowPresetDetails = vm.HB_ShowMCMControls and HB_PresetDetails.Presets[CurrentMCMPreset()]~=nil
+    local currentPreset = CurrentMCMPreset()
+    vm.HB_ShowCustomMCM = vm.HB_ShowMCMControls and vm.HB_AllowMCM and currentPreset=="Custom"
+    vm.HB_ShowPresetDetails = vm.HB_ShowMCMControls and HB_PresetDetails.Presets[currentPreset]~=nil
     vm.HB_MCMOverlayOpen = false
     vm.HB_CustomOverlayOpen = false
     vm.HB_CustomIsSlider=false;vm.HB_CustomIsCheck=false;vm.HB_CustomIsEnum=false;vm.HB_CustomSliderEnabled=true
     vm.HB_CustomDetailMode=false;vm.HB_CustomEditMode=true
-    vm.HB_CustomDialogTitle="Custom Difficulty Settings"
-    vm.HB_CustomDialogHelp="Choose a category and setting, then adjust its value. Confirm saves all changes."
-    vm.HB_CustomCloseLabel="Cancel";vm.HB_CustomReadOnlyValue=""
+    vm.HB_CustomDialogTitle=HB_UILoc("Custom Difficulty Settings")
+    vm.HB_CustomDialogHelp=HB_UILoc("Choose a category and setting, then adjust its value. Confirm saves all changes.")
+    vm.HB_CustomCloseLabel=HB_UILoc("Cancel");vm.HB_CustomReadOnlyValue=""
     vm.HB_CustomSelectedTitle="";vm.HB_CustomSelectedDescription=""
-    local currentPreset = CurrentMCMPreset()
     HB_Trace("native difficulty="..tostring(state.CampaignAsset).." client MCM preset="..tostring(currentPreset))
     for _, name in ipairs(HB_MCM_names) do
         local item=Ext.UI.Instantiate(MCM_ITEM)
@@ -1627,6 +1744,15 @@ local function BindBrowser(state, widget, context, presets)
             end
         end)
     end)
+    -- Catalog text is consumed only when constructing cards. A stable live
+    -- browser never reads it, so enumerating static data every second cannot
+    -- update the displayed cards. Refresh on construction instead, retaining
+    -- the existing one-second throttle and fallback text on failed reads.
+    local scanned, reason = pcall(ScanCatalog, Ext.Timer.MonotonicTime())
+    if not scanned and not updateWarning then
+        updateWarning = true
+        Ext.Utils.Print("[HB Difficulty Browser] " .. tostring(reason))
+    end
     for _, asset in ipairs(order) do
         local original, data = native[asset], catalog[asset] or { Title = titles[asset], Description = "" }
         local card = Ext.UI.Instantiate(CARD)
@@ -1844,7 +1970,9 @@ local function Update()
                     local fallback = FindControl(widget, "HB_NativeDifficultyFallback")
                     if fallback then
                         if ready then
-                            if Read(fallback, "Tag") ~= "Prepared" then fallback.Tag = "Prepared" end
+                            -- Opacity is a native Double.  Tag expects a Noesis
+                            -- object pointer; assigning Lua strings throws.
+                            if Read(fallback, "Opacity") ~= 0 then fallback.Opacity = 0 end
                             if not state.hbReadyReported then
                                 HB_Trace("native-XAML difficulty cards prepared; released as one view")
                                 state.hbReadyReported = true
@@ -1854,8 +1982,8 @@ local function Update()
                             local now = Ext.Timer.MonotonicTime()
                             state.hbNotReadySince = state.hbNotReadySince or now
                             if now - state.hbNotReadySince >= 1500
-                                and Read(fallback, "Tag") ~= "Native" then
-                                fallback.Tag = "Native"
+                                and Read(fallback, "Opacity") ~= 0 then
+                                fallback.Opacity = 0
                                 HB_Trace("native difficulty fallback after HB preparation timeout")
                             end
                         end
@@ -2150,6 +2278,32 @@ local function HB_CharacterCreationVisible()
     return Search(content,0)
 end
 local HB_difficultyClosedSince=nil
+-- This cleanup only edits Lua bookkeeping, not Noesis objects. It must also
+-- run when the shared scope has already allowed the worker to go idle.
+local function HB_ObserveClosedDifficulty(now)
+    if not states["in-game"] then
+        HB_difficultyClosedSince=nil
+        return
+    end
+    HB_difficultyClosedSince=HB_difficultyClosedSince or now
+    if now-HB_difficultyClosedSince<4000 then return end
+    local previous=states["in-game"]
+    HB_Trace("difficulty scope closed for 4s; retiring in-game VM "..tostring(previous.BrowserKey))
+    states["in-game"]=nil
+    if previous.BrowserKey then browserStates[previous.BrowserKey]=nil end
+    HB_difficultyClosedSince=nil
+end
+local function HB_HasNewGameWork(now)
+    -- A completed handoff may retain its last highlighted card. Do not let
+    -- that stale highlight wake the campaign UI worker indefinitely. Keep
+    -- outstanding creation detection and candidate delivery intact.
+    -- Once posted, the already-scheduled retries and SessionLoaded handler
+    -- own delivery. A retained candidate is not a reason to scan UI again.
+    if HB_postCreationSent then return false end
+    if HB_newGameCandidate then return true end
+    if not HB_mainMenuHighlighted then return false end
+    return HB_pendingNewGameArmed or now-HB_mainMenuHighlightAt<=90000
+end
 local HB_nextMenuWorkTick=0
 local HB_menuUIQueued=false
 local HB_menuUICycle=0
@@ -2164,9 +2318,15 @@ Ext.Events.Tick:Subscribe(function()
     -- On a confirmed running campaign, the main-menu new-game probe has no
     -- work and the in-game browser only needs servicing while its page is up.
     -- Retain the entire original front-end capture path before SessionLoaded.
-    if HB_activeGameSession and not scopeOpen and not HB_mainMenuHighlighted
-        and (not HB_pendingNewGameArmed or HB_postCreationSent)
-        and not HB_newGameCandidate and not MenuScope.MaybeOpen('Difficulty') then return end
+    if HB_activeGameSession and not scopeOpen and not HB_HasNewGameWork(now) then
+        if not MenuScope.MaybeOpen('Difficulty') then
+            HB_ObserveClosedDifficulty(now)
+            return
+        end
+        -- A fresh positive shared snapshot interrupts the closed interval,
+        -- even before the deferred native scope read runs.
+        HB_difficultyClosedSince=nil
+    end
     if HB_menuUIQueued or not defer then return end
     HB_menuUIQueued=true
     local cycle=HB_menuUICycle
@@ -2184,7 +2344,7 @@ Ext.Events.Tick:Subscribe(function()
         and now-HB_mainMenuHighlightAt>90000 then
         HB_mainMenuHighlighted=nil
     end
-    if HB_mainMenuHighlighted and now>=HB_nextCreationProbe then
+    if HB_mainMenuHighlighted and not HB_postCreationSent and now>=HB_nextCreationProbe then
         HB_nextCreationProbe=now+(HB_pendingNewGameArmed and 1700 or 700)
         local visible=HB_CharacterCreationVisible()
         if visible then
@@ -2227,24 +2387,10 @@ Ext.Events.Tick:Subscribe(function()
     if not DifficultyMenuVisible(now) then
         -- Only a sustained *independent* closed state retires browser state.
         -- The generic widget traversal may fail while the screen is present.
-        HB_difficultyClosedSince = HB_difficultyClosedSince or now
-        if now-HB_difficultyClosedSince>=4000 then
-            local previous=states["in-game"]
-            if previous then
-                HB_Trace("difficulty scope closed for 4s; retiring in-game VM "
-                    ..tostring(previous.BrowserKey))
-                states["in-game"]=nil
-                if previous.BrowserKey then browserStates[previous.BrowserKey]=nil end
-            end
-        end
+        HB_ObserveClosedDifficulty(now)
         return
     end
     HB_difficultyClosedSince=nil
-    local scanned, reason = pcall(ScanCatalog, now)
-    if not scanned and not updateWarning then
-        updateWarning = true
-        Ext.Utils.Print("[HB Difficulty Browser] " .. tostring(reason))
-    end
     if queued or now - lastUpdate < interval then return end
     lastUpdate = now
     queued = true
@@ -2261,7 +2407,7 @@ Ext.Events.Tick:Subscribe(function()
                 local ctx = Read(widget,"DataContext")
                 if Read(ctx,"IsMainMenu") == false then
                     local fallback = FindControl(widget,"HB_NativeDifficultyFallback")
-                    if fallback then pcall(function() fallback.Tag="Native" end) end
+                    if fallback then pcall(function() fallback.Opacity=0 end) end
                 end
             end
         end
@@ -2294,6 +2440,7 @@ if Ext.Events.SessionLoaded then
     Ext.Events.SessionLoaded:Subscribe(function()
         HB_activeGameSession=true
         HB_nextMenuWorkTick=0
+        lastScopePoll,scopeOpen=-100000,false
         HB_menuUICycle=HB_menuUICycle+1
         HB_menuUIQueued=false
         -- A session transition revokes UI access until the server confirms

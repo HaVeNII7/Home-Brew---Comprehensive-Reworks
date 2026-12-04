@@ -15,7 +15,7 @@
                                          Slices="0,196,0,224" Width="1424"
                                          Padding="0,160,0,222" VerticalContentAlignment="Center">
                         <StackPanel Margin="0,36,0,66">
-                            <TextBlock x:Name="Title" Text="Game Over"
+                            <TextBlock x:Name="Title" Text="{Binding Source='h89815d33g47d6g5fc0g8b56g5659b2521918', Converter={StaticResource TranslatedStringConverter}}"
                                        HorizontalAlignment="Center" Margin="0,0,0,12"
                                        FontSize="{StaticResource ScaledMassiveFontSize}"
                                        Foreground="{StaticResource LS_tint100}" TextWrapping="Wrap"/>
@@ -25,7 +25,7 @@
                                 <ls:LSScrollViewer.Resources>
                                     <Style TargetType="ScrollBar" BasedOn="{StaticResource GoldScrollBar}"/>
                                 </ls:LSScrollViewer.Resources>
-                                <TextBlock ls:TextBlockFormatter.SourceText="Your party has been defeated…"
+                                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='b7635556ed8a4fb9a3b488e485c7152c00004', Converter={StaticResource TranslatedStringConverter}}"
                                            FontSize="{StaticResource ScaledDefaultFontSize}"
                                            Foreground="{StaticResource LS_accent100TxtColor}"
                                            TextWrapping="Wrap" TextAlignment="Center" Margin="20,0"/>

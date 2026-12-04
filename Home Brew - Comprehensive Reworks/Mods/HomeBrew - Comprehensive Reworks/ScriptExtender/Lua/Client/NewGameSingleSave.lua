@@ -149,16 +149,17 @@ local function QueueChoice(asset)
     if asset == "difficulty_04" or asset == "difficulty_07" or not resources[asset] then return end
     local enabled = choices[asset] == true
     if applied[asset] ~= enabled then
-        
-        
-        jobs[asset] = { Asset = asset, Enabled = enabled, Generation = generation }
+        local pending = jobs[asset]
+        if not pending or pending.Enabled ~= enabled or pending.Generation ~= generation then
+            jobs[asset] = { Asset = asset, Enabled = enabled, Generation = generation }
+        end
     else
         jobs[asset], errors[asset] = nil, nil
     end
 end
 
-local function CaptureFooter(state)
-    local toggle = FindControl(state.Widget, "HB_SingleSaveToggle")
+local function CaptureFooter(state, toggle)
+    toggle = toggle or FindControl(state.Widget, "HB_SingleSaveToggle")
     local vm = toggle and Read(toggle, "DataContext")
     local asset = Read(vm, "HB_Asset")
     if type(asset) ~= "string" or not asset:match("^difficulty_0[1-7]$") or asset == "difficulty_04" or asset == "difficulty_07" then return end
@@ -177,16 +178,16 @@ local function SelectedPreset(state, fallback)
     return fallback
 end
 
-local function RefreshFooter(state, fallback, captured)
-    if not captured then CaptureFooter(state) end
+local function RefreshFooter(state, fallback)
     local toggle = FindControl(state.Widget, "HB_SingleSaveToggle")
     if not toggle then return end
-    local preset = SelectedPreset(state, fallback)
-    local asset = Read(state.Native, "IsInCustomMode") == true and "difficulty_04" or Read(preset, "AssetName")
+    CaptureFooter(state, toggle)
+    local custom = Read(state.Native, "IsInCustomMode") == true
+    local asset = custom and "difficulty_04" or Read(SelectedPreset(state, fallback), "AssetName")
     local current = Read(toggle, "DataContext")
     if type(asset) ~= "string" or not asset:match("^difficulty_0[1-7]$") then
-        if Read(current, "HB_Asset") then current.HB_Ready = false end
-        return
+        if Read(current, "HB_Asset") and current.HB_Ready ~= false then current.HB_Ready = false end
+        return toggle
     end
     local vm = state.Checks[asset]
     if not vm then
@@ -196,16 +197,18 @@ local function RefreshFooter(state, fallback, captured)
         liveChecks[tostring(vm)] = generation
     end
     
-    vm.HB_Enabled = asset == "difficulty_07" or (asset ~= "difficulty_04" and choices[asset] == true)
-    vm.HB_Ready = asset ~= "difficulty_04" and asset ~= "difficulty_07"
-    vm.HB_Applied = asset == "difficulty_07" or (asset ~= "difficulty_04" and applied[asset] == true)
+    local enabled = asset == "difficulty_07" or (asset ~= "difficulty_04" and choices[asset] == true)
+    local ready = asset ~= "difficulty_04" and asset ~= "difficulty_07"
+    local appliedValue = asset == "difficulty_07" or (asset ~= "difficulty_04" and applied[asset] == true)
+    -- Read the live VM, rather than caching values across native rebuilds.
+    if vm.HB_Enabled ~= enabled then vm.HB_Enabled = enabled end
+    if vm.HB_Ready ~= ready then vm.HB_Ready = ready end
+    if vm.HB_Applied ~= appliedValue then vm.HB_Applied = appliedValue end
     if tostring(current) ~= tostring(vm) then toggle.DataContext = vm end
-    if Read(state.Native, "IsInCustomMode") == true or vm.HB_Enabled == vm.HB_Applied then
-        state.ViewModel.HB_SingleSaveStatus = ""
-    else
-        -- Normal asynchronous rule application is silent; real errors remain visible.
-        state.ViewModel.HB_SingleSaveStatus = errors[asset] or ""
-    end
+    -- Normal asynchronous rule application is silent; real errors remain visible.
+    local status = (custom or enabled == appliedValue) and "" or (errors[asset] or "")
+    if state.ViewModel.HB_SingleSaveStatus ~= status then state.ViewModel.HB_SingleSaveStatus = status end
+    return toggle
 end
 
 Ext.UI.RegisterType(CHECK_TYPE, {
@@ -242,12 +245,11 @@ local function BindActions(widget, native, host)
     vm.HB_ToggleSingleSave:SetHandler(function(_, preset)
         OnUI(function()
             if Read(native, "IsMainMenu") ~= true or Read(native, "IsInCustomMode") == true then return end
-            RefreshFooter(state, preset)
-            local toggle = FindControl(widget, "HB_SingleSaveToggle")
+            local toggle = RefreshFooter(state, preset)
             local check = toggle and Read(toggle, "DataContext")
             if Read(check, "HB_Ready") == true then
                 check.HB_Enabled = not check.HB_Enabled
-                CaptureFooter(state)
+                CaptureFooter(state, toggle)
             end
         end)
     end)
@@ -266,24 +268,27 @@ local function Update()
         local widget = content:Child(index)
         local name = PageName(widget)
         if pages[name] and Read(widget, "IsVisible") ~= false then
-            local key = tostring(widget)
             local context = Read(widget, "DataContext")
-            local host = FindControl(widget, "HB_SingleSaveHost")
-            local state = states[key]
-            if state and (tostring(context) ~= tostring(state.Native)
-                or not host or tostring(Read(host, "DataContext")) ~= tostring(state.ViewModel)) then state = nil end
-            if context and host and Read(context, "IsMainMenu") == true then
-                if not state then state = BindActions(widget, context, host) end
-                seen[key] = state
-                -- The same native New Game widget is the authoritative
-                -- attachment point for the HomeBrew preset-picker command.
-                -- DifficultyOrder's generic UI scan may miss this menu.
-                if _G.HB_DifficultyOrder_BindMain then
-                    local bound,reason=pcall(_G.HB_DifficultyOrder_BindMain,widget,context)
-                    if not bound then Report("difficulty Adjust binding: "..tostring(reason)) end
+            -- The footer is a new-game-only control. Never search the pause
+            -- difficulty tree for a host that cannot be used there.
+            if context and Read(context, "IsMainMenu") == true then
+                local host = FindControl(widget, "HB_SingleSaveHost")
+                if host then
+                    local key = tostring(widget)
+                    local state = states[key]
+                    if state and (tostring(context) ~= tostring(state.Native)
+                        or tostring(Read(host, "DataContext")) ~= tostring(state.ViewModel)) then state = nil end
+                    if not state then state = BindActions(widget, context, host) end
+                    seen[key] = state
+                    -- The same native New Game widget is the authoritative
+                    -- attachment point for the HomeBrew preset-picker command.
+                    -- DifficultyOrder's generic UI scan may miss this menu.
+                    if _G.HB_DifficultyOrder_BindMain then
+                        local bound,reason=pcall(_G.HB_DifficultyOrder_BindMain,widget,context)
+                        if not bound then Report("difficulty Adjust binding: "..tostring(reason)) end
+                    end
+                    RefreshFooter(state)
                 end
-                CaptureFooter(state)
-                RefreshFooter(state, nil, true)
             end
         end
     end
@@ -311,7 +316,9 @@ Ext.Events.Tick:Subscribe(function()
         and not scopeUIQueued and now-lastScopePoll >= (scopeOpen and 250 or 950)
         and Ext.UI and Ext.UI.Defer then
         scopeUIQueued=true
+        local expected = generation
         local ok,why=pcall(Ext.UI.Defer,function()
+            if expected ~= generation then return end
             scopeUIQueued=false
             local worked,err=pcall(DifficultyMenuVisible,now)
             if not worked then Report('SAFE_UI_SCOPE_ERROR '..tostring(err)) end
@@ -321,28 +328,30 @@ Ext.Events.Tick:Subscribe(function()
     -- Keep gameplay-stat changes and ruleset jobs on the normal Tick.
     local menuVisible = scopeOpen
     if not menuVisible and next(jobs)==nil then return end
-    if menuVisible then
+    if menuVisible and not scanReady and now >= nextScan then
         local ok, reason = pcall(ScanResources, now)
         if not ok then Report(tostring(reason)) end
     end
     -- Keep user-triggered jobs from being lost during a screen transition.
-    local batch = jobs
-    jobs = {}
-    for _, job in pairs(batch) do
-        if job.Generation == generation then
-            local changed, failure = pcall(ApplyRuleset, job.Asset, job.Enabled)
-            if not changed then
-                Report(tostring(failure))
-                errors[job.Asset] = "Honour Mode could not be applied. Toggle it off to keep the current setting."
-            else
-                applied[job.Asset], errors[job.Asset] = job.Enabled, nil
-                -- A difficulty screen can be destroyed between the server-
-                -- independent ruleset write and this deferred callback. Old
-                -- state.Checks contain expired Noesis VMs at that point.
-                -- RefreshFooter reads applied[] and updates only the current
-                -- live checkbox during the next ordinary deferred UI update.
-                -- No stale VM is accessed from this Tick callback.
-                lastUpdate = -150
+    if next(jobs) ~= nil then
+        local batch = jobs
+        jobs = {}
+        for _, job in pairs(batch) do
+            if job.Generation == generation then
+                local changed, failure = pcall(ApplyRuleset, job.Asset, job.Enabled)
+                if not changed then
+                    Report(tostring(failure))
+                    errors[job.Asset] = "Honour Mode could not be applied. Toggle it off to keep the current setting."
+                else
+                    applied[job.Asset], errors[job.Asset] = job.Enabled, nil
+                    -- A difficulty screen can be destroyed between the server-
+                    -- independent ruleset write and this deferred callback. Old
+                    -- state.Checks contain expired Noesis VMs at that point.
+                    -- RefreshFooter reads applied[] and updates only the current
+                    -- live checkbox during the next ordinary deferred UI update.
+                    -- No stale VM is accessed from this Tick callback.
+                    lastUpdate = -150
+                end
             end
         end
     end
@@ -367,4 +376,5 @@ Ext.Events.SessionLoaded:Subscribe(function()
     generation = generation + 1
     states, metadata, jobs, liveChecks, queued = {}, {}, {}, {}, false
     lastUpdate = -150
+    lastScopePoll, scopeOpen, scopeUIQueued = -100000, false, false
 end)

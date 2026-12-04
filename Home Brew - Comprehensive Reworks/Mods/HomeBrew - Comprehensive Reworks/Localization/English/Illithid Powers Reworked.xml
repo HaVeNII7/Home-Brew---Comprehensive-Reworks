@@ -83,7 +83,7 @@
 	<content contentuid="hc3c51cafgf599g4c0bg8bcbg7fa057d127af" version="2">Empowered Absorb Intellect</content>
 	<content contentuid="h3b6c70a6g0ec0g4fa5gad1bg6f94f61aaee3" version="6">Devour your foe's entirety, lowering both their &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and &lt;LSTag Tooltip="AttackRolls"&gt;Attack Rolls&lt;/LSTag&gt; by [1] per turn, and healing your wounds for [2] turns.</content>
 	<content contentuid="hf2b3e5e9g649ag4d64g87c1g6c5fdf02d060" version="2">Absolute Consumption</content>
-	<content contentuid="he2ca06e9gf27eg4c46g9001gb5e30db57a72" version="1">Affected creature's abilities are being reduced by [1].</content>
+	<content contentuid="he2ca06e9gf27eg4c46g9001gb5e30db57a72" version="1">Affected creature's &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and &lt;LSTag Tooltip="AttackRolls"&gt;Attack Rolls&lt;/LSTag&gt; are being reduced by [1].</content>
 
 <content contentuid="0000000000000000000000000000000000000" version="1">BLACK HOLE</content>
 	<content contentuid="he71b1f23gc2bdg45f0g99c1g9f476ec396b6" version="2">Black Hole</content>

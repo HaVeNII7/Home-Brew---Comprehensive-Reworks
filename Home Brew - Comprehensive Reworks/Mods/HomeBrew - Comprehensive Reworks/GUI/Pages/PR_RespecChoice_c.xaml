@@ -65,10 +65,10 @@
             <!-- PR_ModeHelp already contains this instruction. -->
             <StackPanel HorizontalAlignment="Center" Width="1030">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12">
-                    <ls:LSButton Content="Partial Respec" Style="{StaticResource BlueButtonStyle}" IsEnabled="{Binding PR_CanHistoricalRespec, FallbackValue=False}" SoundID="UI_Shared_Accept" Width="465" Margin="12,0"><b:Interaction.Triggers><b:EventTrigger EventName="Click"><b:InvokeCommandAction Command="{Binding PR_OpenPartialRespec}"/></b:EventTrigger></b:Interaction.Triggers></ls:LSButton>
-                    <ls:LSButton Content="Selective Respec" Style="{StaticResource BlueButtonStyle}" IsEnabled="{Binding PR_CanHistoricalRespec, FallbackValue=False}" SoundID="UI_Shared_Accept" Width="465" Margin="12,0"><b:Interaction.Triggers><b:EventTrigger EventName="Click"><b:InvokeCommandAction Command="{Binding PR_OpenBuildEditor}"/></b:EventTrigger></b:Interaction.Triggers></ls:LSButton>
+                    <ls:LSButton Content="{Binding Source='he7ce229egef85g5a1cgba96g5663bfbffc85', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BlueButtonStyle}" IsEnabled="{Binding PR_CanHistoricalRespec, FallbackValue=False}" SoundID="UI_Shared_Accept" Width="465" Margin="12,0"><b:Interaction.Triggers><b:EventTrigger EventName="Click"><b:InvokeCommandAction Command="{Binding PR_OpenPartialRespec}"/></b:EventTrigger></b:Interaction.Triggers></ls:LSButton>
+                    <ls:LSButton Content="{Binding Source='hc6a1ff77g0cddg5f24gb6a7g4d71528e1d91', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource BlueButtonStyle}" IsEnabled="{Binding PR_CanHistoricalRespec, FallbackValue=False}" SoundID="UI_Shared_Accept" Width="465" Margin="12,0"><b:Interaction.Triggers><b:EventTrigger EventName="Click"><b:InvokeCommandAction Command="{Binding PR_OpenBuildEditor}"/></b:EventTrigger></b:Interaction.Triggers></ls:LSButton>
                 </StackPanel>
-                <ls:LSButton Content="Full Respec" Command="{Binding PR_FullRespecCommand}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Width="465" HorizontalAlignment="Center"/>
+                <ls:LSButton Content="{Binding Source='h0f64d933ge32ag5f56g9064gdef6ad48736e', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_FullRespecCommand}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Width="465" HorizontalAlignment="Center"/>
                 <!-- Keep Mythic's 80%-scaled red button in the normal layout, but position it visually
                      just below the Save/Load Build controls and above the bottom-center ornament.
                      RenderTransform leaves the dialog and the other buttons at their verified positions. -->
@@ -79,7 +79,7 @@
                     <StackPanel.RenderTransform>
                         <TranslateTransform Y="145"/>
                     </StackPanel.RenderTransform>
-                    <ls:LSButton x:Name="PR_CancelRespecButton" Content="Cancel"
+                    <ls:LSButton x:Name="PR_CancelRespecButton" Content="{Binding Source='hdcb76cf8gb8dcg5deegb1f5ga330e9029288', Converter={StaticResource TranslatedStringConverter}}"
                         Command="{Binding PR_CancelRespecCommand}"
                         Style="{StaticResource SmallRedButtonStyle}"
                         SoundID="UI_Shared_Cancel" Width="420" MinWidth="0"
@@ -102,7 +102,7 @@
             </ls:LSSlider>
         </StackPanel>
         <StackPanel Visibility="{Binding PR_PartialViewVisible, Converter={StaticResource BoolToVisibleConverter}}" HorizontalAlignment="Center" Width="1190" Margin="0,2,0,10">
-            <TextBlock Text="Choose the first level you want to rebuild. Earlier levels will be preserved."
+            <TextBlock Text="{Binding Source='ha782514bg2285g5d4agaabegf64221cd2611', Converter={StaticResource TranslatedStringConverter}}"
                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                        FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="0,0,0,14"/>
             <ScrollViewer MaxHeight="590" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
@@ -111,7 +111,7 @@
                                HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_tint100}"/>
                     <StackPanel Visibility="{Binding PR_HasClassPassives, Converter={StaticResource BoolToVisibleConverter}}" HorizontalAlignment="Center" Margin="0,14,0,0">
-                        <TextBlock Text="Preserved class passives" HorizontalAlignment="Center"
+                        <TextBlock Text="{Binding Source='h725b2a79g3852g511fg99a6gb3cf6e189c1b', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                    FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_tint100}"/>
                         <WrapPanel HorizontalAlignment="Center" MaxWidth="1100">
                             <TextBlock Text="{Binding PR_Passive1Name}" Visibility="{Binding PR_Passive1Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive2Name}" Visibility="{Binding PR_Passive2Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive3Name}" Visibility="{Binding PR_Passive3Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive4Name}" Visibility="{Binding PR_Passive4Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive5Name}" Visibility="{Binding PR_Passive5Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive6Name}" Visibility="{Binding PR_Passive6Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive7Name}" Visibility="{Binding PR_Passive7Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive8Name}" Visibility="{Binding PR_Passive8Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive9Name}" Visibility="{Binding PR_Passive9Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive10Name}" Visibility="{Binding PR_Passive10Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive11Name}" Visibility="{Binding PR_Passive11Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/><TextBlock Text="{Binding PR_Passive12Name}" Visibility="{Binding PR_Passive12Visible, Converter={StaticResource BoolToVisibleConverter}}" FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}" Margin="6,2"/>
@@ -123,68 +123,68 @@
         <StackPanel Visibility="Collapsed" HorizontalAlignment="Center" Width="1240">
             <ScrollViewer MaxHeight="1040" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <StackPanel Width="1190" HorizontalAlignment="Center">
-                    <TextBlock Text="Choices at this level" HorizontalAlignment="Center" FontSize="{StaticResource ScaledDefaultFontSize}"
+                    <TextBlock Text="{Binding Source='hda426435g4a59g53a1g8adeg6c15f1952027', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center" FontSize="{StaticResource ScaledDefaultFontSize}"
                                Foreground="{StaticResource LS_tint100}" Margin="0,0,0,4"/>
                     <TextBlock ls:TextBlockFormatter.SourceText="{Binding PR_LevelChoices}"
                                HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}"
                                Margin="10,0,10,14"/>
                     <StackPanel Visibility="{Binding PR_ExtraEditVisible, Converter={StaticResource BoolToVisibleConverter}}" HorizontalAlignment="Center" Margin="0,2,0,12">
-                        <TextBlock Text="Extra Resource" HorizontalAlignment="Center" Foreground="{StaticResource LS_tint100}"
+                        <TextBlock Text="{Binding Source='h3cf30143g410eg5cb7gbdccga4a520d9eeac', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center" Foreground="{StaticResource LS_tint100}"
                                    FontSize="{StaticResource ScaledDefaultFontSize}" Margin="0,0,0,4"/>
                         <TextBlock Text="{Binding PR_ExtraEditSelected}" HorizontalAlignment="Center" TextAlignment="Center"
                                    FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_extraspecialTxtColor}"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
-                            <ls:LSButton Content="Action" Command="{Binding PR_EditAction}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
-                            <ls:LSButton Content="Bonus Action" Command="{Binding PR_EditBonusAction}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
-                            <ls:LSButton Content="Reaction" Command="{Binding PR_EditReaction}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h508f8417ged2dg5d80g80b4gd1022c5c3fe5', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_EditAction}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h6d6346d3gc4abg521aga8b5g8096891e5c05', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_EditBonusAction}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h9669d712g1a12g5c43ga1bcg88a721b4309f', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_EditReaction}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                         </StackPanel>
                     </StackPanel>
                     <StackPanel Visibility="{Binding PR_PassiveEditVisible, Converter={StaticResource BoolToVisibleConverter}}" HorizontalAlignment="Center" Margin="0,0,0,8">
-                        <TextBlock Text="Class passives and maneuvers" HorizontalAlignment="Center"
+                        <TextBlock Text="{Binding Source='h11c7f63dg4d0bg5371g90b3gb567906ebd87', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                    Foreground="{StaticResource LS_tint100}" FontSize="{StaticResource ScaledDefaultFontSize}" Margin="0,0,0,4"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <ls:LSButton Content="&lt;" Command="{Binding PR_PassiveTargetPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h85fe13d7g4c42g53fcg8116gf2116133b680', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_PassiveTargetPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                             <TextBlock Text="{Binding PR_PassiveEditTarget}" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                        Width="520" Foreground="{StaticResource LS_extraspecialTxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}"/>
-                            <ls:LSButton Content="&gt;" Command="{Binding PR_PassiveTargetNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h9cdeb5efg42cag5fd9g995cg20997f96b82c', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_PassiveTargetNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <ls:LSButton Content="&lt;" Command="{Binding PR_PassiveOptionPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h85fe13d7g4c42g53fcg8116gf2116133b680', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_PassiveOptionPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                             <TextBlock Text="{Binding PR_PassiveEditProposed}" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                        Width="520" Foreground="{StaticResource LS_extraspecialTxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}"/>
-                            <ls:LSButton Content="&gt;" Command="{Binding PR_PassiveOptionNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h9cdeb5efg42cag5fd9g995cg20997f96b82c', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_PassiveOptionNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
-                            <ls:LSButton Content="Stage Swap" Command="{Binding PR_PassiveStage}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
-                            <ls:LSButton Content="Clear Swap" Command="{Binding PR_PassiveReset}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='hf32c6283gf05ag5f33g92b3gc211f9e2d7dc', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_PassiveStage}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='haa074072gb5d5g5e33gad9dg4861f6e6f6a9', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_PassiveReset}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                         </StackPanel>
                         <TextBlock Text="{Binding PR_PassiveEditFeedback}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                    FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}" Margin="0,4,0,0"/>
                     </StackPanel>
                     <StackPanel Visibility="{Binding PR_OtherEditVisible, Converter={StaticResource BoolToVisibleConverter}}" HorizontalAlignment="Center" Margin="0,4,0,10">
-                        <TextBlock Text="Feats, Ability Scores, Spells &amp; Skills (Experimental)" HorizontalAlignment="Center"
+                        <TextBlock Text="{Binding Source='hccb81cb8g2207g588egbf6eg521ac815bcd6', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                    Foreground="{StaticResource LS_tint100}" FontSize="{StaticResource ScaledDefaultFontSize}" Margin="0,2,0,4"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <ls:LSButton Content="&lt;" Command="{Binding PR_OtherTargetPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h85fe13d7g4c42g53fcg8116gf2116133b680', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_OtherTargetPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                             <TextBlock Text="{Binding PR_OtherTarget}" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                        Width="660" Foreground="{StaticResource LS_extraspecialTxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}"/>
-                            <ls:LSButton Content="&gt;" Command="{Binding PR_OtherTargetNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h9cdeb5efg42cag5fd9g995cg20997f96b82c', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_OtherTargetNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <ls:LSButton Content="&lt;" Command="{Binding PR_OtherOptionPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h85fe13d7g4c42g53fcg8116gf2116133b680', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_OtherOptionPrevious}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                             <TextBlock Text="{Binding PR_OtherOption}" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                        Width="660" Foreground="{StaticResource LS_extraspecialTxtColor}" FontSize="{StaticResource ScaledDefaultFontSize}"/>
-                            <ls:LSButton Content="&gt;" Command="{Binding PR_OtherOptionNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='h9cdeb5efg42cag5fd9g995cg20997f96b82c', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_OtherOptionNext}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
-                            <ls:LSButton Content="Stage Swap" Command="{Binding PR_OtherStage}" IsEnabled="{Binding PR_OtherCanStage}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
-                            <ls:LSButton Content="Clear" Command="{Binding PR_OtherClear}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='hf32c6283gf05ag5f33g92b3gc211f9e2d7dc', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_OtherStage}" IsEnabled="{Binding PR_OtherCanStage}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+                            <ls:LSButton Content="{Binding Source='ha63834cfgfb7bg5eadgb145g25ad7bb78d8c', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_OtherClear}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
                         </StackPanel>
                         <TextBlock Text="{Binding PR_OtherFeedback}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                    FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}" Width="900" Margin="0,4,0,0"/>
                     </StackPanel>
-                    <TextBlock Text="Pending changes" HorizontalAlignment="Center"
+                    <TextBlock Text="{Binding Source='h9710fcd5gcb1dg5544g9bc0gd4d114d7481c', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                Foreground="{StaticResource LS_tint100}" FontSize="{StaticResource ScaledDefaultFontSize}" Margin="0,12,0,4"/>
                     <ScrollViewer MaxHeight="190" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                         <TextBlock Text="{Binding PR_EditorStagedText}" TextAlignment="Center" TextWrapping="Wrap"
@@ -201,18 +201,18 @@
                             <StackPanel Margin="0,18,0,0">
                                 <StackPanel HorizontalAlignment="Center" Margin="0,0,0,0">
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding PR_ModeSelectVisible, Converter={StaticResource BoolToVisibleConverter}}">
-            <ls:LSButton Content="Full Respec" Command="{Binding PR_FullRespecCommand}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" Visibility="Collapsed" />
+            <ls:LSButton Content="{Binding Source='h0f64d933ge32ag5f56g9064gdef6ad48736e', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_FullRespecCommand}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" Visibility="Collapsed" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding PR_PartialViewVisible, Converter={StaticResource BoolToVisibleConverter}}">
-            <ls:LSButton Content="Confirm Partial Respec" Command="{Binding PR_ConfirmCommand}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
-            <ls:LSButton Content="Back" Command="{Binding PR_BackToModes}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
-            <ls:LSButton Content="Full Respec" Command="{Binding PR_FullRespecCommand}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+            <ls:LSButton Content="{Binding Source='h63ac3444g59abg5a40ga81cg43b13276b3b5', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_ConfirmCommand}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+            <ls:LSButton Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_BackToModes}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+            <ls:LSButton Content="{Binding Source='h0f64d933ge32ag5f56g9064gdef6ad48736e', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_FullRespecCommand}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="Collapsed">
-            <ls:LSButton Content="Apply Selective Respec (Fallback)" Command="{Binding PR_EditorApplyCommand}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" IsEnabled="{Binding PR_EditorHasEdits}"/>
-            <ls:LSButton Content="Open Native Level Editor" Command="{Binding PR_OpenNativePreview}"
+            <ls:LSButton Content="{Binding Source='h677cd818g2422g522egbe17g75da21806920', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_EditorApplyCommand}" Style="{StaticResource BlueButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" IsEnabled="{Binding PR_EditorHasEdits}"/>
+            <ls:LSButton Content="{Binding Source='h60bdd68eg719dg5df6gaa82g65aee1569fe5', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_OpenNativePreview}"
                 Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
-            <ls:LSButton Content="Back" Command="{Binding PR_BackToModes}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
+            <ls:LSButton Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_BackToModes}" Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" Margin="-6,0" />
         </StackPanel>
     </StackPanel>
                             </StackPanel>
@@ -221,10 +221,10 @@
                 <!-- Preset buttons anchor to the bottom corners of the native-styled respec dialog. -->
                 <Grid Width="1450" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,220"
                       Visibility="{Binding PR_BuildButtonsVisible, Converter={StaticResource BoolToVisibleConverter}}">
-                    <ls:LSButton Content="Save Build" Command="{Binding PR_BuildOpenSave}"
+                    <ls:LSButton Content="{Binding Source='h2a5def93g31f9g5866g9beag9565fd4d4b17', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_BuildOpenSave}"
                         Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept"
                         MinWidth="345" MinHeight="76" HorizontalAlignment="Left" Margin="56,0,0,0"/>
-                    <ls:LSButton Content="Load Build" Command="{Binding PR_BuildOpenLoad}"
+                    <ls:LSButton Content="{Binding Source='h4a81ee24g3cf6g52cag9dc7g1f96ed285361', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_BuildOpenLoad}"
                         Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept"
                         MinWidth="345" MinHeight="76" HorizontalAlignment="Right" Margin="0,0,56,0"/>
                 </Grid>
@@ -240,7 +240,7 @@
                                 FontSize="{StaticResource ScaledHugeFontSize}" Foreground="{StaticResource LS_tint100}"
                                 HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,18"/>
                             <StackPanel Visibility="{Binding PR_BuildSaveMode, Converter={StaticResource BoolToVisibleConverter}}">
-                                <TextBlock Text="Build Name" HorizontalAlignment="Center"
+                                <TextBlock Text="{Binding Source='hf6c7246bg583fg5bdfgb336ge4e6958b6306', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"
                                     Foreground="{StaticResource LS_tint100}" FontSize="{StaticResource ScaledDefaultFontSize}"/>
                                 <ls:LSTextBox x:Name="PR_BuildName" Text="{Binding PR_BuildName, Mode=TwoWay}"
                                     TextImmediateSourceUpdate="True" MaxLength="64" MinHeight="70" Margin="160,12,160,0"
@@ -264,7 +264,7 @@
                                 </ls:LSTextBox>
                             </StackPanel>
                             <StackPanel Visibility="{Binding PR_BuildLoadMode, Converter={StaticResource BoolToVisibleConverter}}">
-                                <TextBlock Text="Select a matching Class and Subclass in order to load a build.&#10;If you are a higher level than the build you select, it cannot be loaded."
+                                <TextBlock Text="{Binding Source='hc707f80cgbf9eg5ac0gbf73gace1ef11d563', Converter={StaticResource TranslatedStringConverter}}"
                                     TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
                                     FontSize="{StaticResource ScaledDefaultFontSize}" Foreground="{StaticResource LS_accent100TxtColor}"
                                     Margin="0,0,0,16"/>
@@ -296,16 +296,16 @@
                                 Foreground="{StaticResource LS_accent100TxtColor}"
                                 FontSize="{StaticResource ScaledDefaultFontSize}" Margin="0,18,0,2"/>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
-                                <ls:LSButton Content="Back" Command="{Binding PR_BuildBack}"
+                                <ls:LSButton Content="{Binding Source='hd5257784ga45dg577fg8a3cg2bcbb7910060', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_BuildBack}"
                                     Style="{StaticResource BrownButtonStyle}" SoundID="UI_Shared_Accept" MinWidth="330" MinHeight="76" Margin="-5,0"/>
-                                <ls:LSButton Content="Delete" Command="{Binding PR_BuildDelete}"
+                                <ls:LSButton Content="{Binding Source='h125acc04gdaa5g530bg829egc8486df15598', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_BuildDelete}"
                                     IsEnabled="{Binding PR_BuildCanDelete}" Style="{StaticResource BrownButtonStyle}" MinWidth="330" MinHeight="76" Margin="-5,0"
                                     Visibility="{Binding PR_BuildLoadMode, Converter={StaticResource BoolToVisibleConverter}}"/>
                                 <ls:LSButton Content="{Binding PR_BuildSaveLabel}" Command="{Binding PR_BuildSave}"
                                     IsEnabled="{Binding PR_BuildCanSave}" Style="{StaticResource BlueButtonStyle}"
                                     MinWidth="330" MinHeight="76" Margin="-5,0"
                                     Visibility="{Binding PR_BuildSaveMode, Converter={StaticResource BoolToVisibleConverter}}"/>
-                                <ls:LSButton Content="Load" Command="{Binding PR_BuildLoad}"
+                                <ls:LSButton Content="{Binding Source='h496269b5g9c40g5eeegb985g39d46fefec8d', Converter={StaticResource TranslatedStringConverter}}" Command="{Binding PR_BuildLoad}"
                                     IsEnabled="{Binding PR_BuildCanLoad}" Style="{StaticResource BlueButtonStyle}"
                                     MinWidth="330" MinHeight="76" Margin="-5,0"
                                     Visibility="{Binding PR_BuildLoadMode, Converter={StaticResource BoolToVisibleConverter}}"/>
